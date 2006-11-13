@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.1 2006/11/13 05:13:32 rocky Exp $
+# $Id: cdio.rb,v 1.2 2006/11/13 21:44:31 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -41,21 +41,21 @@ class TrackError < DeviceException; end
 
 
 # Note: the keys below match those the names returned by
-# cdio_get_driver_name()
+# cdio_get_driver_name(). 
 def drivers()
   return {
-    "Unknown"   => Rubycdio::DRIVER_UNKNOWN,
-    "AIX"       => Rubycdio::DRIVER_AIX,
-    "BSDI"      => Rubycdio::DRIVER_BSDI,
-    "FreeBSD"   => Rubycdio::DRIVER_FREEBSD,
-    "GNU/Linux" => Rubycdio::DRIVER_LINUX,
-    "Solaris"   => Rubycdio::DRIVER_SOLARIS,
-    "OS X"      => Rubycdio::DRIVER_OSX,
-    "WIN32"     => Rubycdio::DRIVER_WIN32,
-    "CDRDAO"    => Rubycdio::DRIVER_CDRDAO,
-    "BINCUE"    => Rubycdio::DRIVER_BINCUE,
-    "NRG"       => Rubycdio::DRIVER_NRG,
-    "device" => Rubycdio::DRIVER_DEVICE
+    :"Unknown"   => Rubycdio::DRIVER_UNKNOWN,
+    :"AIX"       => Rubycdio::DRIVER_AIX,
+    :"BSDI"      => Rubycdio::DRIVER_BSDI,
+    :"FreeBSD"   => Rubycdio::DRIVER_FREEBSD,
+    :"GNU/Linux" => Rubycdio::DRIVER_LINUX,
+    :"Solaris"   => Rubycdio::DRIVER_SOLARIS,
+    :"OS X"      => Rubycdio::DRIVER_OSX,
+    :"WIN32"     => Rubycdio::DRIVER_WIN32,
+    :"CDRDAO"    => Rubycdio::DRIVER_CDRDAO,
+    :"BINCUE"    => Rubycdio::DRIVER_BINCUE,
+    :"NRG"       => Rubycdio::DRIVER_NRG,
+    :"device" => Rubycdio::DRIVER_DEVICE
   }
 end
 
@@ -190,6 +190,7 @@ def have_driver(driver_id)
   end
 end
 
+#   FIXME ? is not quite right
 #    binfile?(binfile_name)->cue_name
 #    
 #    Determine if binfile_name is the BIN file part of a CDRWIN CD
@@ -201,6 +202,7 @@ def binfile?(binfile_name)
   return Rubycdio::is_binfile(binfile_name)
 end
 
+#   FIXME ? is not quite right
 #    cuefile?(cuefile_name)->bin_name
 #    
 #    Determine if cuefile_name is the CUE file part of a CDRWIN CD
@@ -212,25 +214,25 @@ def cuefile?(cuefile_name)
   return Rubycdio::is_cuefile(cuefile_name)
 end
 
-#    is_device(source, driver_id=Rubycdio::DRIVER_UNKNOWN)->bool
+#    device?(source, driver_id=Rubycdio::DRIVER_UNKNOWN)->bool
 #    Return true if source refers to a real hardware CD-ROM.
 def device?(source, driver_id=Rubycdio::DRIVER_UNKNOWN)
   if not driver_id then driver_id=Rubycdio::DRIVER_UNKNOWN end
-  return Rubycdio::is_device(source, driver_id)
+  return Rubycdio::device?(source, driver_id)
 end
 
 #    nrg?(nrgfile_name)->bool
 #    
 #    Determine if nrgfile_name is a Nero CD disc image
 def nrg?(nrgfile_name)
-  return Rubycdio::is_nrg(nrgfile_name)
+  return Rubycdio::nrg?(nrgfile_name)
 end
 
 #    tocfile?(tocfile_name)->bool
 #    
 #    Determine if tocfile_name is a cdrdao CD disc image
 def tocfile?(tocfile_name)
-  return Rubycdio::is_tocfile(tocfile_name)
+  return Rubycdio::tocfile?(tocfile_name)
 end
 
 #    Convert bit mask for miscellaneous drive properties
@@ -743,7 +745,8 @@ class Device
     blocks = size / blocksize
     return [blocks, data]
   end
-  
+
+  # FIXME should be blocksize=
   # set_blocksize(blocksize)
   # Set the blocksize for subsequent reads.
   #  An exception is thrown on error.
@@ -752,6 +755,7 @@ class Device
     __possibly_raise_exception__(drc)
   end
   
+  # FIXME should be speed=
   # set_speed(speed)
   # Set the drive speed. An exception is thrown on error.
   def set_speed(speed)
@@ -901,9 +905,10 @@ class Track
     # sync - header - subheader
     # 12     4      -  8
     def green?()
-      return Rubycdio::is_track_green(@device, @track)
+      return Rubycdio::track_green?(@device, @track)
     end
-    
+
+    # FIXME should be track=
     # set_track(track_num)
     # 
     # Set a new track number.

@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: device.swg,v 1.1 2006/11/13 05:13:33 rocky Exp $
+    $Id: device.swg,v 1.2 2006/11/13 21:44:31 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@cpan.org>
 
@@ -334,9 +334,12 @@ have_driver (unsigned int driver_id)
 }
 %}
   
+%rename have_ATAPI "ATAPI?";
 %feature("autodoc", 
-"have_ATAPI(CdIo_t *p_cdio)->bool
+"ATAPI?(CdIo_t *p_cdio)->bool
 return True if CD-ROM understand ATAPI commands.");
+%typemap(out) bool have_ATAPI
+ "$result = ($1 != 0) ? Qtrue : Qfalse;";
 %inline %{
 /*! True if CD-ROM understand ATAPI commands. */
 bool 
@@ -347,7 +350,6 @@ have_ATAPI (CdIo_t *p_cdio)
 %}
 
 %newobject cdio_is_binfile; // free malloc'd return value
-%rename cdio_is_binfile is_binfile;
 %feature("autodoc",
 "is_binfile(binfile_name)->cue_name
 
@@ -370,41 +372,46 @@ Return the corresponding BIN file if bin_name is a CUE file or
 nil if not a CUE file.");
 char *cdio_is_cuefile(const char *cue_name);
 
-#if LIBCDIO_VERSION_NUM <= 76
-/* There is a bug in the 0.76 code when driver_id==DRIVER_UNKNOWN
-   or DRIVER_DEVICE, so here we'll use code from compat.swg.
-*/
-bool is_device(const char *psz_source, 
+%rename is_device "device?";
+%typemap(out) bool is_device
+ "$result = ($1 != 0) ? Qtrue : Qfalse;";
+bool cdio_is_device(const char *psz_source, 
 	       driver_id_t driver_id=DRIVER_UNKNOWN);
 
 %inline %{
 bool 
 is_device(const char *psz_source, driver_id_t driver_id)
 {
+#if LIBCDIO_VERSION_NUM <= 76
+/* There is a bug in the 0.76 code when driver_id==DRIVER_UNKNOWN
+   or DRIVER_DEVICE, so here we'll use code from compat.swg.
+*/
   if (DRIVER_UNKNOWN == driver_id || DRIVER_DEVICE == driver_id) {
     char *psz_drive = cdio_get_default_device_driver(&driver_id);
     /* We don't need the psz_drive, just the driver_id */
     free(psz_drive); 
   }
+#endif /* LIBCDIO_VERSION_NUM <= 76 */
   return cdio_is_device(psz_source, driver_id);
 }
 %}
-#else 
-%rename cdio_is_device is_device;
 bool cdio_is_device(const char *psz_source, 
 		    driver_id_t driver_id=DRIVER_UNKNOWN);
-#endif /* LIBCDIO_VERSION_NUM <= 76 */
 
-%rename cdio_is_nrg is_nrg;
+%typemap(out) bool is_nrg
+"$result = ($1 != 0) ? Qtrue : Qfalse;";
+%rename cdio_is_nrg "nrg?";
 %feature("autodoc",
-"is_nrg(cue_name)->bool
+"nrg?(cue_name)->bool
 
 Determine if nrg_name is a Nero CD disc image");
 bool cdio_is_nrg(const char *nrg_name);
 
-%rename cdio_is_tocfile is_tocfile;
+%typemap(out) bool is_tocfile
+"$result = ($1 != 0) ? Qtrue : Qfalse;";
+%rename cdio_is_tocfile "tocfile?";
 %feature("autodoc",
-"is_tocfile(tocfile_name)->bool
+"tocfile?(tocfile_name)->bool
 
 Determine if tocfile_name is a cdrdao CD disc image");
 bool cdio_is_tocfile(const char *tocfile_name);

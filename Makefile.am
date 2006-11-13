@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.1 2006/11/13 05:13:32 rocky Exp $
+#   $Id: Makefile.am,v 1.2 2006/11/13 21:44:31 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -27,11 +27,14 @@ SO   := @SO@
 EXTCONF = $(top_builddir)/lib/extconf.rb
 
 # Note rubydio.swg has to come first.
-CDIO_SRC = $(top_srcdir)/swig/rubycdio.swg     \
+CDIO_SRC = $(top_srcdir)/swig/rubycdio.swg   \
 	$(top_srcdir)/swig/Makefile          \
 	$(top_srcdir)/swig/audio.swg         \
 	$(top_srcdir)/swig/compat.swg        \
+	$(top_srcdir)/swig/device.swg        \
+	$(top_srcdir)/swig/device_const.swg  \
 	$(top_srcdir)/swig/disc.swg          \
+	$(top_srcdir)/swig/read.swg          \
 	$(top_srcdir)/swig/types.swg 
 
 ##ISO_SRC = $(top_srcdir)/swig/pyiso9660.swg   \

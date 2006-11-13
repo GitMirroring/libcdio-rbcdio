@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: track.swg,v 1.1 2006/11/13 05:13:33 rocky Exp $
+    $Id: track.swg,v 1.2 2006/11/13 21:44:31 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -102,9 +102,9 @@ track_flag_t cdio_get_track_copy_permit(const CdIo_t *p_cdio,
 Get the format (audio, mode2, mode1) of track. ");
 const char *get_track_format(const CdIo_t *p_cdio, track_t i_track);
 
-%rename cdio_get_track_green is_track_green;
+%rename cdio_get_track_green "track_green?";
 %feature("autodoc",
-"is_track_green(cdio, track) -> bool
+"track_green?(cdio, track) -> bool
 
 Return True if we have XA data (green, mode2 form1) or
 XA data (green, mode2 form2). That is track begins:

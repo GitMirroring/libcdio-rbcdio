@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: rubycdio.swg,v 1.1 2006/11/13 05:13:33 rocky Exp $
+    $Id: rubycdio.swg,v 1.2 2006/11/13 21:44:31 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 
@@ -45,10 +45,7 @@ use this library."
 %feature("autodoc", 1);
 
 %include "audio.swg"
-
-#if FINISHED
 %include "read.swg"
-#endif
 %include "track.swg"
 
 /* In the presence of the exception handling, the order is important. 

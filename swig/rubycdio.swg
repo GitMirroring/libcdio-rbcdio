@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: rubycdio.swg,v 1.1 2006/11/13 05:13:33 rocky Exp $
+    $Id: rubycdio.swg,v 1.1.1.1 2006/11/13 05:13:33 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: device.rb,v 1.1 2006/11/13 05:13:33 rocky Exp $
+#$Id: device.rb,v 1.1.1.1 2006/11/13 05:13:33 rocky Exp $
 # Program to show CD-ROM device information
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>

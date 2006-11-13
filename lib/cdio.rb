@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.1 2006/11/13 05:13:32 rocky Exp $
+# $Id: cdio.rb,v 1.1.1.1 2006/11/13 05:13:32 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #

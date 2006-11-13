@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.1 2006/11/13 05:13:32 rocky Exp $
+#   $Id: Makefile.am,v 1.1.1.1 2006/11/13 05:13:32 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #

@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: compat.swg,v 1.1 2006/11/13 05:13:32 rocky Exp $
+    $Id: compat.swg,v 1.1.1.1 2006/11/13 05:13:32 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 

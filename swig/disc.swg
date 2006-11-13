@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: disc.swg,v 1.1 2006/11/13 05:13:33 rocky Exp $
+    $Id: disc.swg,v 1.1.1.1 2006/11/13 05:13:33 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@cpan.org>
 

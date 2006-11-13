@@ -23,7 +23,7 @@ AC_INIT([rubycdio],[0.01],[libcdio-rubycdio-devel@gnu.org])
 ##
 ## Check for Python interpreter and make we have a recent version.
 ##
-AC_REVISION([$Id: configure.ac,v 1.1 2006/11/13 05:13:32 rocky Exp $])dnl
+AC_REVISION([$Id: configure.ac,v 1.1.1.1 2006/11/13 05:13:32 rocky Exp $])dnl
 
 ##
 ## In maintainer mode we produce a ChangeLog

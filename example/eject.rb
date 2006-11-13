@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: eject.rb,v 1.1 2006/11/13 05:13:33 rocky Exp $
+#$Id: eject.rb,v 1.1.1.1 2006/11/13 05:13:33 rocky Exp $
 # Program to Eject and close CD-ROM drive
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>

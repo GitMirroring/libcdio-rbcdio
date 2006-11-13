@@ -51,4 +51,4 @@ Standalone documentation is missing although many of the methods,
 classes and functions have some document strings. See also the
 programs in the example directory.
 
-$Id: README,v 1.1 2006/11/13 05:13:32 rocky Exp $
+$Id: README,v 1.1.1.1 2006/11/13 05:13:32 rocky Exp $

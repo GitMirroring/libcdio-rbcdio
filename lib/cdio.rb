@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.2 2006/11/13 21:44:31 rocky Exp $
+# $Id: cdio.rb,v 1.3 2006/11/15 00:01:53 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -184,9 +184,9 @@ def have_driver(driver_id)
     ret = Rubycdio::have_driver(drivers[driver_id])
     if ret == 0 then return false end
     if ret == 1 then return true end
-    raise ValueError('internal error: driver id came back %d' % ret)
+    raise ArgumentError
   else
-    raise ValueError('need either a number or string driver id')
+    raise ArgumentError
   end
 end
 
@@ -375,6 +375,12 @@ class Device
     end
   end
   
+  # ATAPI?()->bool
+  # return true if CD-ROM understand ATAPI commands.
+  def ATAPI?()
+    return Rubycdio::ATAPI?(@cd)
+  end
+  
   # audio_pause(cdio)->status
   # Pause playing CD through analog output.
   # A DeviceError exception may be raised.
@@ -465,7 +471,7 @@ class Device
   def get_disc_last_lsn()
     lsn = Rubycdio::get_disc_last_lsn(@cd)
     if lsn == Rubycdio::INVALID_LSN:
-        raise DriverError('Invalid LSN returned')
+        raise DriverError 
     end
     return lsn
   end
@@ -476,6 +482,7 @@ class Device
   # that we've got. The notion of 'CD' is extended a little to include
   # DVD's.
   def get_disc_mode()
+    if not @cd then return "Uninitialized Device" end
     return Rubycdio::get_disc_mode(@cd)
   end
   
@@ -517,6 +524,7 @@ class Device
   #        
   # An IOError exception is raised on error.
   def get_driver_name()
+    if not @cd then raise DriverUninitError end
     return Rubycdio::get_driver_name(@cd)
   end
   
@@ -604,7 +612,7 @@ class Device
   def get_num_tracks()
     track = Rubycdio::get_num_tracks(@cd)
     if track == Rubycdio::INVALID_TRACK:
-        raise TrackError('Invalid track returned')
+        raise TrackError
     end
     return track
   end
@@ -631,12 +639,6 @@ class Device
         return nil
     end
     return Track.new(@cd, track)
-  end
-  
-  # have_ATAPI()->bool
-  # return true if CD-ROM understand ATAPI commands.
-  def have_ATAPI()
-    return Rubycdio::have_ATAPI(@cd)
   end
   
   # lseek(offset, whence)->int
@@ -766,6 +768,8 @@ end # Device
 
 # CD Input and control track class
 class Track
+  
+  attr_accessor :track
   
   def initialize(device, track_num)
     
@@ -916,10 +920,6 @@ class Track
       @track = track_num
     end
 
-    # Return the track track number.
-    def track()
-      @track
-    end
   end # Track
 
 #

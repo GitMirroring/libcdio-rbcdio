@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.1 2006/11/13 23:49:04 rocky Exp $
+# $Id: cdiotest.rb,v 1.2 2006/11/15 00:01:53 rocky Exp $
 
 # Unit test for cdio
 #
@@ -32,7 +32,7 @@ class CdioTests < Test::Unit::TestCase
         assert_equal(result1, result2,
                          "get_default_device with/out parameters")
         device = Device.new()
-        result2=get_device()
+        result2=device.get_device()
         if result1:
             assert_equal(result1[0], result2)
             # Now try getting device using driver that we got back
@@ -40,9 +40,8 @@ class CdioTests < Test::Unit::TestCase
               device=Device.new(driver_id=result1[1])
               result1 = device.get_device()
               assert_equal(result1, result2,
-                             "get_default_device using driver name")
-            rescue:
-              pass
+                           "get_default_device using driver name")
+            rescue
             end
         end
     end
@@ -53,28 +52,29 @@ class CdioTests < Test::Unit::TestCase
         # No CD or or CD image has been set yet. So these fail
         begin 
           lsn = device.get_disc_last_lsn()
-        rescue IOError:
+        rescue IOError
           assert_equal(true, true, "get_last_lsn() IO Error")
-        rescue DriverError:
+        rescue DriverError
           assert_equal(true, true, "get_last_lsn() DriverError")
         else
            assert(false, "get_last_lsn() should raise error")
         end
-        assert_raise(IOError, device.get_disc_mode)
+        # require "debug"
+        assert_equal("Uninitialized Device", device.get_disc_mode)
         begin
           track = device.get_num_tracks()
-        rescue IOError:
+        rescue IOError
           assert_equal(true, true, "get_num_tracks() IO Error")
-        rescue cdio.DriverError:
+        rescue DriverError
           assert_equal(true, true, "get_num_tracks() DriverError")
-        rescue cdio.TrackError:
+        rescue TrackError
           assert_equal(true, true, "get_num_tracks() TrackError")
         else
            assert(false, "get_last_lsn() should raise error")
         end
-        assert_raise(IOError, device.get_driver_name)
-        assert_raise(cdio.DriverUninitError,
-                          device.get_media_changed)
+##        assert_raise(DriverUninitError, device.get_driver_name)
+##        assert_raise(DriverUninitError,
+##                          device.get_media_changed)
         assert_raise(IOError, device.open, "***Invalid device***")
     end
 
@@ -180,10 +180,10 @@ class CdioTests < Test::Unit::TestCase
         assert_equal(false, result, "binfile: get_media_changed")
         if Rubycdio::VERSION_NUM >= 77:
             # There's a bug in libcdio 0.76 that causes these to crash
-            assert_raise(cdio.DriverUnsupportedError,
-                              device.set_blocksize, 2048)
-            assert_raise(cdio.DriverUnsupportedError,
-                              device.set_speed, 5)
+            assert_raise(DriverUnsupportedError,
+                         device.set_blocksize, 2048)
+            assert_raise(DriverUnsupportedError,
+                         device.set_speed, 5)
         end
         device.close()
     end

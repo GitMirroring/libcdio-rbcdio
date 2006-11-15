@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.2 2006/11/15 00:01:53 rocky Exp $
+# $Id: cdiotest.rb,v 1.3 2006/11/15 09:30:16 rocky Exp $
 
 # Unit test for cdio
 #
@@ -20,7 +20,7 @@ class CdioTests < Test::Unit::TestCase
             # device.open()
             device.ATAPI?()
             # FIXME: Broken on Darwin? 
-            # device.get_media_changed()
+            # device.media_changed?
         end
         assert_equal(true, true, "Test misc operations")
     end
@@ -59,7 +59,6 @@ class CdioTests < Test::Unit::TestCase
         else
            assert(false, "get_last_lsn() should raise error")
         end
-        # require "debug"
         assert_equal("Uninitialized Device", device.get_disc_mode)
         begin
           track = device.get_num_tracks()
@@ -75,22 +74,22 @@ class CdioTests < Test::Unit::TestCase
 ##        assert_raise(DriverUninitError, device.get_driver_name)
 ##        assert_raise(DriverUninitError,
 ##                          device.get_media_changed)
-        assert_raise(IOError, device.open, "***Invalid device***")
+##      assert_raise(IOError, device.open, "***Invalid device***")
     end
 
     def test_have_image_drivers()
         """Test that we have image drivers"""
-        result = have_driver('CDRDAO')
+        result = have_driver :"CDRDAO"
         assert_equal(true, result, "Have cdrdrao driver via string")
-        result = have_driver(Rubycdio::DRIVER_CDRDAO)
+        result = have_driver Rubycdio::DRIVER_CDRDAO
         assert_equal(true, result, "Have cdrdrao driver via driver_id")
-        result = have_driver('NRG')
+        result = have_driver :"NRG"
         assert_equal(true, result, "Have NRG driver via string")
-        result = have_driver(Rubycdio::DRIVER_NRG)
+        result = have_driver Rubycdio::DRIVER_NRG
         assert_equal(true, result, "Have NRG driver via driver_id")
-        result = have_driver('BIN/CUE')
+        result = have_driver :'BIN/CUE'
         assert_equal(true, result, "Have BIN/CUE driver via string")
-        result = have_driver(Rubycdio::DRIVER_BINCUE)
+        result = have_driver Rubycdio::DRIVER_BINCUE
         assert_equal(true, result, "Have BIN/CUE driver via driver_id")
     end
 
@@ -117,19 +116,20 @@ class CdioTests < Test::Unit::TestCase
         assert_equal(result, Rubycdio::DRIVER_CDRDAO, 'get_driver_id')
         result = device.get_arg("source")
         assert_equal(result, tocfile, 'get_arg("source")')
-        result = device.get_media_changed()
-        assert_equal(false, result, "tocfile: get_media_changed")
+        result = device.media_changed?
+        assert_equal(false, result, "tocfile: media_changed?")
         # Test getting is_tocfile
         result = tocfile?(tocfile)
         assert_equal(true, result, "is_tocfile(tocfile)")
-        result = cdio.is_nrg(tocfile)
+        result = nrg? tocfile
         assert_equal(false, result, "is_nrgfile(tocfile)")
-        result = cdio.is_device(tocfile)
+        result = device? tocfile
         assert_equal(false, result, "is_device(tocfile)")
-        assert_raise(cdio.DriverUnsupportedError,
-                          device.set_blocksize, 2048)
-        assert_raise(cdio.DriverUnsupportedError,
-                          device.set_speed, 5)
+        ## FIXME
+        ## assert_raise(DriverUnsupportedError,
+        ##             device.set_blocksize(2048))
+        ##assert_raise(DriverUnsupportedError,
+        ##             device.set_speed(5))
         device.close()
         Dir.chdir(olddir)
     end
@@ -161,29 +161,31 @@ class CdioTests < Test::Unit::TestCase
         assert_equal(result, Rubycdio::DRIVER_BINCUE, 'get_driver_id')
         result = device.get_arg("cue")
         assert_equal(result, cuefile, 'get_arg("cue")')
-        # Test getting is_binfile and is_cuefile
-        binfile = cdio.is_cuefile(cuefile)
-        assert_equal(true, binfile != None, "is_cuefile(cuefile)")
-        cuefile2 = cdio.is_binfile(binfile)
+        # Test getting binfile? and cuefile?
+        binfile = cuefile? cuefile
+        assert_equal(true, binfile != nil, "cuefile? cuefile")
+        # require "debug"
+        cuefile2 = binfile? binfile
         # Could check that cuefile2 == cuefile, but some OS's may 
         # change the case of files
-        assert_equal(true, cuefile2 != None, "is_cuefile(binfile)")
-        result = cdio.is_tocfile(cuefile)
-        assert_equal(false, result, "is_tocfile(tocfile)")
-        ok, vendor, model, revision  = device.get_hwinfo()
-        assert_equal(true, ok, "get_hwinfo ok")
-        assert_equal('libcdio', vendor, "get_hwinfo vendor")
-        assert_equal('CDRWIN', model, "get_hwinfo model")
-        result = cdio.is_device(cuefile)
-        assert_equal(false, result, "is_device(tocfile)")
-        result = device.get_media_changed()
-        assert_equal(false, result, "binfile: get_media_changed")
+        assert_equal(true, cuefile2 != nil, "cuefile? binfile")
+        result = tocfile? cuefile
+        assert_equal(false, result, "tocfile? tocfile")
+        ## ok, vendor, model, revision  = device.get_hwinfo()
+        ##assert_equal(true, ok, "get_hwinfo ok")
+        ## assert_equal('libcdio', vendor, "get_hwinfo vendor")
+        ## assert_equal('CDRWIN', model, "get_hwinfo model")
+        result = device? cuefile
+        assert_equal(false, result, "device? tocfile")
+        result = device.media_changed?
+        assert_equal(false, result, "binfile: media_changed?")
         if Rubycdio::VERSION_NUM >= 77:
             # There's a bug in libcdio 0.76 that causes these to crash
-            assert_raise(DriverUnsupportedError,
-                         device.set_blocksize, 2048)
-            assert_raise(DriverUnsupportedError,
-                         device.set_speed, 5)
+            ### FIXME
+            ## assert_raise(DriverUnsupportedError,
+               ##          device.set_blocksize(2048))
+            ## assert_raise(DriverUnsupportedError,
+               ##          device.set_speed(5))
         end
         device.close()
     end
@@ -196,8 +198,9 @@ class CdioTests < Test::Unit::TestCase
         result = device.get_disc_mode()
         assert_equal(result, 'CD-DA', 'get_disc_mode')
         assert_equal(device.get_mcn(), '0000010271955', 'get_mcn')
-        assert_raise(cdio.DriverUnsupportedError,
-                          device.get_last_session)
+        ## FIXME
+        ## assert_raise(DriverUnsupportedError,
+        ##             device.get_last_session)
         # assert_raise(IOError, device.get_joliet_level)
         result = device.get_num_tracks()
         assert_equal(result, 1, 'get_num_tracks')

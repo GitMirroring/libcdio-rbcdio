@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.3 2006/11/15 00:01:53 rocky Exp $
+# $Id: cdio.rb,v 1.4 2006/11/15 09:30:16 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -53,7 +53,7 @@ def drivers()
     :"OS X"      => Rubycdio::DRIVER_OSX,
     :"WIN32"     => Rubycdio::DRIVER_WIN32,
     :"CDRDAO"    => Rubycdio::DRIVER_CDRDAO,
-    :"BINCUE"    => Rubycdio::DRIVER_BINCUE,
+    :"BIN/CUE"   => Rubycdio::DRIVER_BINCUE,
     :"NRG"       => Rubycdio::DRIVER_NRG,
     :"device" => Rubycdio::DRIVER_DEVICE
   }
@@ -179,8 +179,8 @@ end
 #    Return true if we have driver driver_id.
 def have_driver(driver_id)
   if driver_id.class == Fixnum
-    return Rubycdio::have_driver(driver_id)
-  elsif driver_id.class == String and drivers.member?(driver_id)
+    return Rubycdio::have_driver(driver_id) == 1
+  elsif driver_id.class == Symbol and drivers.member?(driver_id)
     ret = Rubycdio::have_driver(drivers[driver_id])
     if ret == 0 then return false end
     if ret == 1 then return true end
@@ -592,12 +592,12 @@ class Device
     return Rubycdio::get_mcn(@cd)
   end
 
-  # get_media_changed() -> bool
+  # media_changed? () -> bool
   #
   # Find out if media has changed since the last call.
   # Return true if media has changed since last call. An exception
   # Error is given on error.
-  def get_media_changed()
+  def media_changed?()
     drc = Rubycdio::get_media_changed(@cd)
     if drc == 0 then return false end
     if drc == 1 then return true end
@@ -611,7 +611,7 @@ class Device
   # A TrackError or IOError exception may be raised on error.
   def get_num_tracks()
     track = Rubycdio::get_num_tracks(@cd)
-    if track == Rubycdio::INVALID_TRACK:
+    if track == Rubycdio::INVALID_TRACK
         raise TrackError
     end
     return track

@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: device.swg,v 1.2 2006/11/13 21:44:31 rocky Exp $
+    $Id: device.swg,v 1.3 2006/11/15 09:30:16 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@cpan.org>
 
@@ -349,7 +349,7 @@ have_ATAPI (CdIo_t *p_cdio)
 }
 %}
 
-%newobject cdio_is_binfile; // free malloc'd return value
+%rename cdio_is_binfile is_binfile;
 %feature("autodoc",
 "is_binfile(binfile_name)->cue_name
 
@@ -358,9 +358,8 @@ image.
 
 Return the corresponding CUE file if bin_name is a BIN file or
 nil if not a BIN file.");
-char *cdio_is_binfile(const char *bin_name);
+buf_t cdio_is_binfile(const char *bin_name);
 
-%newobject cdio_is_cuefile; // free malloc'd return value
 %rename cdio_is_cuefile is_cuefile;
 %feature("autodoc",
 "is_cuefile(cuefile_name)->bin_name
@@ -370,7 +369,7 @@ image.
 
 Return the corresponding BIN file if bin_name is a CUE file or
 nil if not a CUE file.");
-char *cdio_is_cuefile(const char *cue_name);
+buf_t cdio_is_cuefile(const char *cue_name);
 
 %rename is_device "device?";
 %typemap(out) bool is_device
@@ -524,7 +523,7 @@ CdIo_t *open_cd(const char *psz_source,
   char *psz_source = psz_orig_source;
   char *psz_access_mode = psz_orig_access_mode;
     
-  if (psz_source || strlen(psz_source) == 0)
+  if (psz_source && strlen(psz_source) == 0)
     psz_source = NULL;
   if (psz_access_mode || strlen(psz_access_mode) == 0)
     psz_access_mode = NULL;

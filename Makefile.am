@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.2 2006/11/13 21:44:31 rocky Exp $
+#   $Id: Makefile.am,v 1.3 2006/11/15 09:42:15 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -37,41 +37,34 @@ CDIO_SRC = $(top_srcdir)/swig/rubycdio.swg   \
 	$(top_srcdir)/swig/read.swg          \
 	$(top_srcdir)/swig/types.swg 
 
-##ISO_SRC = $(top_srcdir)/swig/pyiso9660.swg   \
+##ISO_SRC = $(top_srcdir)/swig/rbiso9660.swg   \
 ##	  $(top_srcdir)/swig/compat.swg      \
 ##	  $(top_srcdir)/swig/types.swg 
 
-# TEST_FILES = \
-# 	test/Makefile \
-# 	test/cdda.bin \
-# 	test/cdda.cue \
-# 	test/cdda.cue \
-# 	test/cdda.toc \
-# 	test/cdiotest.py.in \
-# 	test/isofs-m1.bin \
-# 	test/isofs-m1.cue \
-# 	test/isocopy.py.in \
-# 	test/isotest.py.in
+ TEST_FILES = \
+	test/Makefile \
+	test/cdda.bin \
+	test/cdda.cue \
+	test/cdda.cue \
+	test/cdda.toc 
 
 # DATA_FILES = data/copying.iso data/isofs-m1.cue data/isofs-m1.bin
 
-# EXAMPLE_FILES = \
-# 	example/Makefile \
-# 	example/README \
-# 	example/audio.py.in \
-# 	example/cd-read.py.in \
-# 	example/cdchange.py.in \
-# 	example/device.py.in 
-# 	example/eject.py.in \
-# 	example/iso1.py.in \
-# 	example/iso2.py.in \
-# 	example/iso3.py.in \
-# 	example/tracks.py.in
+EXAMPLE_FILES = \
+	example/Makefile \
+	example/README \
+	example/audio.py \
+	example/cd-read.py.in \
+	example/device.py.in \
+	example/eject.py.in
 
 CDIO_C   := $(top_builddir)/lib/rubycdio_wrap.c
 CDIO_OBJ := $(top_builddir)/lib/rubycdio_wrap.o
 
 EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(EXTCONF)
+
+RUBY = @RUBY@
+RUBYCDIO = lib/rubycdio$(SO)
 
 dist-hook:
 	-rm $(top_distdir)/cdio.py $(top_distdir)/rubycdio.rb
@@ -79,7 +72,7 @@ dist-hook:
 
 .PHONY: test check ChangeLog
 
-all-am: rubycdio$(SO)
+all-am: $(RUBYCDIO)
 
 ## I just can't take all the crap associated with libtool any more.
 ## Testing for C++, Fortran, compile and link options to those, 
@@ -88,11 +81,15 @@ all-am: rubycdio$(SO)
 $(CDIO_C): $(CDIO_SRC)
 	$(SWIG) -o $(CDIO_C) -outdir $(top_builddir) -ruby $(SWIG_FLAGS) $<
 
-rubycdio$(SO): $(CDIO_C) $(EXTCONF)
+$(RUBYCDIO): $(CDIO_C) $(EXTCONF)
 	(cd lib && $(RUBY) extconf.rb && $(MAKE))
 
 $(ISO_C): $(ISO_SRC)
 	$(SWIG) -o $(ISO_C) -outdir $(top_builddir) -ruby $(SWIG_FLAGS) $<
+
+check: test
+test: test/cdiotest.rb $(RUBYCDIO)
+	(cd test && $(RUBY) cdiotest.rb --verbose)
 
 clean-generic: 
 	-rm $(CDIO_C) $(CDIO_OBJ) lib/rubycdio$(SO)
@@ -123,10 +120,10 @@ clean-generic:
 ## rubycdio_la_REVISION := 0
 ## rubycdio_la_AGE := 0
 
-## rubydio_libnum := $(pycdio_la_CURRENT):$(pycdio_la_REVISION):$(pycdio_la_AGE)
+## rubydio_libnum := $(rbcdio_la_CURRENT):$(rbcdio_la_REVISION):$(rbcdio_la_AGE)
 
 ##install-exec-hook:
-##	$(LN_S) ${prefix}/lib/libpycdio$(SO).$(pycdio_libnum) ${prefix}/lib/pycdio$(SO)
+##	$(LN_S) ${prefix}/lib/librbcdio$(SO).$(rbcdio_libnum) ${prefix}/lib/rbcdio$(SO)
 
 # cvs2cl
 MAINTAINERCLEANFILES = ChangeLog

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: device.rb,v 1.1 2006/11/13 05:13:33 rocky Exp $
+#$Id: device.rb,v 1.2 2006/11/18 18:45:30 rocky Exp $
 # Program to show CD-ROM device information
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
@@ -48,10 +48,12 @@ else
 end
 
 # Should there should be no "ok"?
-ok, vendor, model, release = d.get_hwinfo()
+hw  = d.get_hwinfo()
 
-puts "drive: %s, vendor: %s, model: %s, release: %s" \
-      % [drive_name, vendor, model, release]
+if hw then
+  puts "drive: %s, vendor: %s, model: %s, revision: %s" \
+  % [drive_name, hw["vendor"], hw["model"], hw["revision"]]
+end
 
 read_cap, write_cap, misc_cap = d.get_drive_cap()
 puts "Drive Capabilities for %s..." % drive_name

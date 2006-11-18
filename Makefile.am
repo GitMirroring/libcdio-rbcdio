@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.3 2006/11/15 09:42:15 rocky Exp $
+#   $Id: Makefile.am,v 1.4 2006/11/18 16:48:28 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -51,12 +51,12 @@ CDIO_SRC = $(top_srcdir)/swig/rubycdio.swg   \
 # DATA_FILES = data/copying.iso data/isofs-m1.cue data/isofs-m1.bin
 
 EXAMPLE_FILES = \
-	example/Makefile \
-	example/README \
-	example/audio.py \
-	example/cd-read.py.in \
-	example/device.py.in \
-	example/eject.py.in
+	example/README     \
+	example/audio.rb   \
+	example/device.rb  \
+	example/drivers.rb \
+	example/eject.rb   \
+	example/tracks.rb
 
 CDIO_C   := $(top_builddir)/lib/rubycdio_wrap.c
 CDIO_OBJ := $(top_builddir)/lib/rubycdio_wrap.o

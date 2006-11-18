@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.4 2006/11/15 09:30:16 rocky Exp $
+# $Id: cdio.rb,v 1.5 2006/11/18 16:48:28 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -156,8 +156,6 @@ end
 #    dereferencing the the value is NULL. This also means nothing was
 #    found.
 def get_devices_with_cap(capabilities, any=false)
-  # FIXME: SWIG code is not removing a parameter properly, hence the [1:]
-  # at the end
   return Rubycdio::get_devices_with_cap(capabilities, any)
 end
 
@@ -169,8 +167,6 @@ end
 #    and then *open* it afterwards. Giving the driver back facilitates this,
 #      and speeds things up for libcdio as well.
 def get_devices_with_cap_ret(capabilities, any=false)
-  # FIXME: SWIG code is not removing a parameter properly, hence the [1:]
-  # at the end
   return Rubycdio::get_devices_with_cap_ret(capabilities, any)
 end
 
@@ -748,11 +744,10 @@ class Device
     return [blocks, data]
   end
 
-  # FIXME should be blocksize=
-  # set_blocksize(blocksize)
+  # blocksize=(blocksize)
   # Set the blocksize for subsequent reads.
   #  An exception is thrown on error.
-  def set_blocksize(blocksize)
+  def blocksize=(blocksize)
     drc = Rubycdio::set_blocksize(@cd, blocksize)
     __possibly_raise_exception__(drc)
   end

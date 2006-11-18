@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.3 2006/11/15 09:30:16 rocky Exp $
+# $Id: cdiotest.rb,v 1.4 2006/11/18 16:48:28 rocky Exp $
 
 # Unit test for cdio
 #
@@ -127,9 +127,9 @@ class CdioTests < Test::Unit::TestCase
         assert_equal(false, result, "is_device(tocfile)")
         ## FIXME
         ## assert_raise(DriverUnsupportedError,
-        ##             device.set_blocksize(2048))
+        ##             (deviceblocksize= 2048))
         ##assert_raise(DriverUnsupportedError,
-        ##             device.set_speed(5))
+        ##             (device.speed = 5))
         device.close()
         Dir.chdir(olddir)
     end

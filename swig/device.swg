@@ -1,7 +1,7 @@
 /* -*- c -*-
-    $Id: device.swg,v 1.3 2006/11/15 09:30:16 rocky Exp $
+    $Id: device.swg,v 1.4 2006/11/18 16:48:28 rocky Exp $
 
-    Copyright (C) 2006 Rocky Bernstein <rocky@cpan.org>
+    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -31,30 +31,23 @@
 typedef char ** DeviceList_t;
 %}
 
-#ifdef DEVICELIST_FINISHED
-%typemap(perl5,out) DeviceList_t {   
+%typemap(out) DeviceList_t {   
     // $1 is of type DeviceList_t
     char **p   = result;
     unsigned int num = 0;
 
-    if (!result) goto out;
-
-    /* Figure out how many items in the array */
-    for (p = $1; *p; p++) {
-      num++;
+    if (result) {
+      VALUE           aDevices;
+      aDevices = rb_ary_new();
+      for (p = $1; *p; p++) {
+	rb_ary_push(aDevices, rb_str_new2(*p));
+      }
+      cdio_free_device_list($1);
+      return aDevices;
+    } else {
+      return Qnil;
     }
-
-    /* For each element in the array of strings, create a new
-     * mortalscalar, and stuff it into the above array. */
-    for (p = $1; *p; p++) {
-      /* Have perl compute the length of the string using strlen() */
-      XPUSHs(sv_2mortal(newSVpv(*p, 0)));
-    }
-    argvi += num;
-    cdio_free_device_list($1);
- out: ;
 }
-#endif
 
 %rename cdio_close_tray close_tray;
 %feature("autodoc", 
@@ -181,7 +174,6 @@ get_default_device_driver(driver_id_t driver_id, driver_id_t *p_out_driver_id)
 }
 %}
 
-#ifdef DEVICELIST_FINISHED
 %rename cdio_get_devices get_devices; 
 /*! Return an array of device names. If you want a specific
   devices for a driver, give that device. If you want hardware
@@ -239,7 +231,6 @@ get_devices_with_cap (unsigned int capabilities, bool b_any) {
 				    b_any);
  }
 %}
-#endif /* DEVICELIST_FINISHED */
 
 %apply driver_id_t *OUTPUT { driver_id_t *p_out_driver_id };
 %newobject get_devices_with_cap_ret;
@@ -250,7 +241,6 @@ and then *open* it afterwards. Giving the driver back facilitates this,
   and speeds things up for libcdio as well.");
 DeviceList_t get_devices_with_cap_ret (unsigned int capabilities, bool b_any,
 				       driver_id_t *p_out_driver_id);
-#ifdef DEVICELIST_FINISHED
 %inline %{
 DeviceList_t
 get_devices_with_cap_ret (unsigned int capabilities, bool b_any,
@@ -262,7 +252,6 @@ get_devices_with_cap_ret (unsigned int capabilities, bool b_any,
 					p_out_driver_id);
  }
 %}
-#endif /* DEVICELIST_FINISHED */
 
 %rename cdio_get_drive_cap get_drive_cap;
 %feature("autodoc",

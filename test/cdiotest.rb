@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.4 2006/11/18 16:48:28 rocky Exp $
+# $Id: cdiotest.rb,v 1.5 2006/11/18 18:39:37 rocky Exp $
 
 # Unit test for cdio
 #
@@ -101,10 +101,10 @@ class CdioTests < Test::Unit::TestCase
         Dir.chdir('.')
         tocfile="cdda.toc"
         device = Device.new(tocfile, Rubycdio::DRIVER_CDRDAO)
-#         ok, vendor, model, revision  = device.get_hwinfo()
-#         assert_equal(true, ok, "get_hwinfo ok")
-#         assert_equal('libcdio', vendor, "get_hwinfo vendor")
-#         assert_equal('cdrdao', model, "get_hwinfo cdrdao")
+        hw  = device.get_hwinfo()
+        assert_equal(true, hw != nil, "get_hwinfo ok")
+        assert_equal('libcdio', hw["vendor"], "get_hwinfo vendor")
+        assert_equal('cdrdao', hw["model"], "get_hwinfo cdrdao")
         # Test known values of various access parameters:
         # access mode, driver name via string and via driver_id
         # and cue name
@@ -171,10 +171,10 @@ class CdioTests < Test::Unit::TestCase
         assert_equal(true, cuefile2 != nil, "cuefile? binfile")
         result = tocfile? cuefile
         assert_equal(false, result, "tocfile? tocfile")
-        ## ok, vendor, model, revision  = device.get_hwinfo()
-        ##assert_equal(true, ok, "get_hwinfo ok")
-        ## assert_equal('libcdio', vendor, "get_hwinfo vendor")
-        ## assert_equal('CDRWIN', model, "get_hwinfo model")
+        hw  = device.get_hwinfo()
+        assert_equal(true, hw != nil, "get_hwinfo ok")
+        assert_equal('libcdio', hw["vendor"], "get_hwinfo vendor")
+        assert_equal('CDRWIN', hw["model"], "get_hwinfo model")
         result = device? cuefile
         assert_equal(false, result, "device? tocfile")
         result = device.media_changed?

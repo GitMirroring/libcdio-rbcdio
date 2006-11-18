@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: device.swg,v 1.4 2006/11/18 16:48:28 rocky Exp $
+    $Id: device.swg,v 1.5 2006/11/18 18:39:37 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -416,33 +416,30 @@ int cdio_get_media_changed(CdIo_t *p_cdio);
 /* Set up to allow returning hardware info. We'll use a typedef so we
    can make sure to isolate this. 
 */
+
 %inline %{
-typedef char ** HWInfo_t;
+typedef struct {
+  cdio_hwinfo_t hw;
+  bool result;
+}  HWInfo_t;
 %}
+ 
 
-%typemap(perl5,out) HWInfo_t {   // All functions returning char ** 
-                                // get this typemap
-    // $1 is of type char **
-    char **p   = $1;
-    unsigned int num = 0;
-
-    /* Figure out how many items in the array */
-    for (p = $1; *p; p++) {
-      num++;
-    }
-
-    if (argvi >= items) {            
-      /* Extend the stack by num objects */
-      EXTEND(sp, num);
-    }
-    /* For each element in the array of strings, create a new
-     * mortalscalar, and stuff it into the above array. */
-    for (p = $1; *p; p++) {
-      /* Have perl compute the length of the string using strlen() */
-      PUSHs(sv_2mortal(newSVpv(*p, 0)));
-    }
-    /* FIXME: the + 1 is because p_cdio is still on the stack. */
-    argvi += num + 1;
+%typemap(out) HWInfo_t { 
+  // $1 is of type HWInfo_t
+  VALUE           ret;
+  if ($1.result == 0) 
+    return Qnil;
+  else {
+    ret = rb_hash_new();
+    rb_hash_aset(ret, rb_str_new2("vendor"),
+		 rb_str_new2($1.hw.psz_vendor));
+    rb_hash_aset(ret, rb_str_new2("model"),
+		 rb_str_new2($1.hw.psz_model));
+    rb_hash_aset(ret, rb_str_new2("revision"),
+		 rb_str_new2($1.hw.psz_revision));
+    return ret;
+  }
 }
 
 /* 
@@ -450,24 +447,15 @@ get_hwinfo(p_cdio)->[vendor, model, release]
 Get the CD-ROM hardware info via a SCSI MMC INQUIRY command.
 An exception is raised if we had an error. 
 */
-%apply int *OUTPUT { int *drc };
-const HWInfo_t get_hwinfo ( const CdIo_t *p_cdio, int *drc);
+const HWInfo_t get_hwinfo ( const CdIo_t *p_cdio);
 
 %inline %{
-static cdio_hwinfo_t hw_info;
 const 
-HWInfo_t get_hwinfo ( const CdIo_t *p_cdio, int *drc)
+HWInfo_t get_hwinfo ( const CdIo_t *p_cdio)
 {
-  static const char *hwinfo[4] = {
-    hw_info.psz_vendor,
-    hw_info.psz_model,
-    hw_info.psz_revision,
-    NULL
-    };
-  bool b_got_hwinfo = cdio_get_hwinfo(p_cdio, &hw_info);
-
-  *drc = b_got_hwinfo;
-  return (const HWInfo_t) hwinfo;
+  static HWInfo_t info;
+  info.result = cdio_get_hwinfo(p_cdio, &info.hw);
+  return info;
 }
 %}
 

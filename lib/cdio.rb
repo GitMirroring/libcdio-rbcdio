@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.5 2006/11/18 16:48:28 rocky Exp $
+# $Id: cdio.rb,v 1.6 2006/11/18 18:39:37 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -545,7 +545,7 @@ class Device
     return Track.new(@cd, track)
   end
   
-  # get_hwinfo()->[vendor, model, release]
+  # get_hwinfo()-> {"vendor"=>??, "model"=>??, "release"=>??]
   # Get the CD-ROM hardware info via a SCSI MMC INQUIRY command.
   def get_hwinfo()
     return Rubycdio::get_hwinfo(@cd)

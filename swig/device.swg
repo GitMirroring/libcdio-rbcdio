@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: device.swg,v 1.5 2006/11/18 18:39:37 rocky Exp $
+    $Id: device.swg,v 1.6 2006/11/19 23:04:09 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -34,11 +34,9 @@ typedef char ** DeviceList_t;
 %typemap(out) DeviceList_t {   
     // $1 is of type DeviceList_t
     char **p   = result;
-    unsigned int num = 0;
 
     if (result) {
-      VALUE           aDevices;
-      aDevices = rb_ary_new();
+      VALUE aDevices = rb_ary_new();
       for (p = $1; *p; p++) {
 	rb_ary_push(aDevices, rb_str_new2(*p));
       }
@@ -336,6 +334,10 @@ have_ATAPI (CdIo_t *p_cdio)
 {
   return cdio_have_atapi(p_cdio) == yep;
 }
+%}
+
+%inline %{
+typedef char * buf_t;
 %}
 
 %rename cdio_is_binfile is_binfile;

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.6 2006/11/18 18:39:37 rocky Exp $
+# $Id: cdio.rb,v 1.7 2006/11/19 23:04:09 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -59,14 +59,15 @@ def drivers()
   }
 end
 
-
-read_mode2blocksize = {
-  :READ_MODE_AUDIO => Rubycdio::CD_FRAMESIZE_RAW,
-  :READ_MODE_M1F1  =>  Rubycdio::M2RAW_SECTOR_SIZE,
-  :READ_MODE_M1F2  =>  Rubycdio::CD_FRAMESIZE,
-  :READ_MODE_M2F1  =>  Rubycdio::M2RAW_SECTOR_SIZE,
-  :READ_MODE_M2F2  =>  Rubycdio::CD_FRAMESIZE
-}
+def read_mode2blocksize()
+  return {
+    Rubycdio::READ_MODE_AUDIO => Rubycdio::CD_FRAMESIZE_RAW,
+    Rubycdio::READ_MODE_M1F1  =>  Rubycdio::M2RAW_SECTOR_SIZE,
+    Rubycdio::READ_MODE_M1F2  =>  Rubycdio::CD_FRAMESIZE,
+    Rubycdio::READ_MODE_M2F1  =>  Rubycdio::M2RAW_SECTOR_SIZE,
+    Rubycdio::READ_MODE_M2F2  =>  Rubycdio::CD_FRAMESIZE
+  }
+end
 
 
 # Raise a Driver Error exception on error as determined by drc
@@ -701,11 +702,13 @@ class Device
   # A DeviceError exception may be raised.
   def read_data_blocks(lsn, blocks=1)
     size = Rubycdio::ISO_BLOCKSIZE*blocks
-    size, data = Rubycdio::read_data_bytes(@cd, size, lsn,
-                                           Rubycdio::ISO_BLOCKSIZE)
-    if size < 0
-      __possibly_raise_exception__(size)
+    triple  = Rubycdio::read_data_bytes(@cd, lsn,
+                                        Rubycdio::ISO_BLOCKSIZE, size) 
+    if not triple
+      return nil
     end
+    data, size, drc = triple
+    __possibly_raise_exception__(drc)
     return [size, data]
   end
   
@@ -731,15 +734,17 @@ class Device
   # A DeviceError exception may be raised.
   def read_sectors(lsn, read_mode, blocks=1)
     begin
-      blocksize = read_mode2blocksize[read_mode]
+      blocksize = read_mode2blocksize()[read_mode]
       size = blocks * blocksize
-    rescue KeyError
-      raise DriverBadParameterError('Bad read mode %d' % read_mode)
+    rescue
+      return nil
     end
-    size, data = Rubycdio::read_sectors(@cd, size, lsn, read_mode)
-    if size < 0
-      __possibly_raise_exception__(size)
+    triple = Rubycdio::read_sectors(@cd, lsn, read_mode, size)
+    if not triple
+      return nil
     end
+    data, size, drc = triple
+    __possibly_raise_exception__(drc)
     blocks = size / blocksize
     return [blocks, data]
   end

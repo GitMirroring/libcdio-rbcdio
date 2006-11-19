@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: read.swg,v 1.1 2006/11/13 21:44:31 rocky Exp $
+    $Id: read.swg,v 1.2 2006/11/19 23:04:09 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -26,51 +26,59 @@
 %constant long int READ_MODE_M2F1  = CDIO_READ_MODE_M2F1;
 %constant long int READ_MODE_M2F2  = CDIO_READ_MODE_M2F2;
 
-typedef char * buf_t;
 %inline %{
-  typedef long int my_ssize_t;
+typedef struct {
+  char *data;
+  size_t size;
+  driver_return_code_t drc;
+} BUF_t;
 %}
-%apply my_ssize_t *OUTPUT { my_ssize_t *pi_size };
 
 %rename cdio_lseek lseek;
 off_t cdio_lseek(const CdIo_t *p_cdio, off_t offset, int whence=SEEK_SET);
 
-%typemap(out) buf_t 
-"$result = rb_str_new2($1); free($1);";
+%typemap(out) BUF_t 
+{
+  if (!$1.data) 
+    return Qnil;
+  else {
+    VALUE data_triple = rb_ary_new();
+    rb_ary_push(data_triple, rb_str_new($1.data, $1.size)); 
+    rb_ary_push(data_triple, INT2NUM($1.size)); 
+    rb_ary_push(data_triple, INT2NUM($1.drc)); 
+    free($1.data);
+    return data_triple;
+  }
+  
+}
 
-#ifdef READCD_FIXED
-buf_t read_cd(const CdIo_t *p_cdio, my_ssize_t i_size, 
-	      /*out*/ my_ssize_t *pi_size);
+BUF_t read_cd(const CdIo_t *p_cdio, size_t i_size);
 
 %inline %{
-buf_t
-read_cd(const CdIo_t *p_cdio, my_ssize_t i_size, 
-	/*out*/ my_ssize_t *pi_size) {
-  buf_t p_buf = calloc(1, i_size);
-  *pi_size = cdio_read(p_cdio, p_buf, i_size);
-  return p_buf;
+BUF_t read_cd(const CdIo_t *p_cdio, size_t i_size)
+{
+  BUF_t buf;
+  buf.data = calloc(1, i_size);
+  buf.size = cdio_read(p_cdio, buf.data, i_size);
+  if (buf.size == -1) {
+    free(buf.data);
+    buf.drc  = DRIVER_OP_ERROR;
+    buf.data = NULL;
+  }
+  return buf;
 }
 %}
-#endif
 
-%apply long unsigned int *OUTPUT { long unsigned int *drc };
 /* NOTE: arg 4 *must* be the size of the buf for the buf_t typemap. */
-buf_t read_sectors(const CdIo_t *p_cdio, lsn_t i_lsn, 
-		       cdio_read_mode_t read_mode, my_ssize_t i_size, 
-		       /*out*/ my_ssize_t *pi_size, 
-		       /*out*/ long unsigned int *drc);
-
+BUF_t read_sectors(const CdIo_t *p_cdio, lsn_t i_lsn, 
+		   cdio_read_mode_t read_mode, size_t i_size);
 %inline %{
-typedef char *buf_t;
 /* NOTE: arg 4 *must* be the size of the buf for the buf_t typemap. */
-buf_t
-read_sectors(const CdIo_t *p_cdio, lsn_t i_lsn, 
-	     cdio_read_mode_t read_mode,  my_ssize_t i_size, 
-	     /*out*/ my_ssize_t *pi_size, 
-	     /*out*/ long unsigned int *drc)
+BUF_t
+read_sectors(const CdIo_t *p_cdio, lsn_t i_lsn, cdio_read_mode_t read_mode,
+	     size_t i_size)
 {
-
-  char *p_buf;
+  BUF_t buf;
   uint32_t i_blocks;
   uint16_t i_blocksize;
   switch (read_mode) {
@@ -90,68 +98,67 @@ read_sectors(const CdIo_t *p_cdio, lsn_t i_lsn,
     i_blocksize = M2F2_SECTOR_SIZE;
     break;
   default: 
-    pi_size = NULL;
-    *drc = DRIVER_OP_BAD_PARAMETER;
-    return NULL;
+    buf.data = NULL;
+    buf.drc = DRIVER_OP_BAD_PARAMETER;
+    buf.size = -1;
+    return buf;
   }
-  p_buf = calloc(1, i_size);
-  
+  buf.data = calloc(1, i_size);
   i_blocks = i_size / i_blocksize;
-  *drc = cdio_read_sectors(p_cdio, p_buf, i_lsn, read_mode, i_blocks);
-  if (*drc < 0) {
-    pi_size = NULL;
-    return NULL;
+  buf.drc = cdio_read_sectors(p_cdio, buf.data, i_lsn, read_mode, i_blocks);
+  if (buf.drc < 0) {
+    free(buf.data);
+    buf.data = NULL;
+    buf.size = -1;
+  } else {
+    buf.size = i_size;
   }
-  *pi_size = i_size;
-  return p_buf;
+  return buf;
+  
 }
  %}
 
-/* NOTE: arg 4 *must* be the size of the buf for the buf_t typemap. */
-buf_t
-read_data_bytes(const CdIo_t *p_cdio, lsn_t i_lsn, int16_t i_blocksize, 
-		my_ssize_t i_size, 
-		/*out*/ my_ssize_t *pi_size,
-		long unsigned int *drc);
-
+BUF_t
+read_data_bytes(const CdIo_t *p_cdio, lsn_t i_lsn, int16_t i_blocksize,
+		size_t i_size);
 %inline %{
-/* NOTE: arg 4 *must* be the size of the buf for the buf_t typemap. */
-buf_t
-read_data_bytes(const CdIo_t *p_cdio, lsn_t i_lsn, 
-		int16_t i_blocksize, my_ssize_t i_size, 
-		/*out*/ my_ssize_t *pi_size,
-		/*out*/ long unsigned int *drc) {
-  uint32_t i_blocks = i_size / i_blocksize;
-  char *p_buf;
+BUF_t
+read_data_bytes(const CdIo_t *p_cdio, lsn_t i_lsn, int16_t i_blocksize,
+		size_t i_size)
+  {
+    uint32_t i_blocks = i_size / i_blocksize;
+    BUF_t buf;
+    
+    switch (i_blocksize) {
+    case CDIO_CD_FRAMESIZE:
+    case CDIO_CD_FRAMESIZE_RAW:
+    case M2F2_SECTOR_SIZE:
+    case M2RAW_SECTOR_SIZE:
+      break;
+    default:
+      /* Don't know about these block sizes */
+      buf.data = NULL;
+      buf.drc  = DRIVER_OP_BAD_PARAMETER;
+      buf.size = -1;
+      return buf;
+    }
+    buf.data = calloc(1, i_size);
 
-  switch (i_blocksize) {
-  case CDIO_CD_FRAMESIZE:
-  case CDIO_CD_FRAMESIZE_RAW:
-  case M2F2_SECTOR_SIZE:
-  case M2RAW_SECTOR_SIZE:
-    break;
-  default:
-    /* Don't know about these block sizes */
-    pi_size = NULL;
-    *drc = DRIVER_OP_BAD_PARAMETER;
-    return NULL;
-  }
-  p_buf = calloc(1, i_size);
-
-#if DEBUGGING  
+#if 1
   printf("p_cdio: %x, i_size: %d, lsn: %d, blocksize %d, blocks %d\n",
 	 p_cdio, i_size, i_lsn, i_blocksize, i_blocks);
 #endif
-  *drc = cdio_read_data_sectors (p_cdio, p_buf, i_lsn, 
+  buf.drc = cdio_read_data_sectors (p_cdio, buf.data, i_lsn, 
 				 i_blocksize, i_blocks);
-#if DEBUGGING  
-  printf("drc: %d\n", drc);
+#if 1
+  printf("drc: %d\n", buf.drc);
 #endif
-  if (*drc < 0) {
-    pi_size = NULL;
-    return NULL;
+  if (buf.drc < 0) {
+    buf.data = NULL;
+    buf.size = -1;
+  } else {
+    buf.size = i_size;
   }
-  *pi_size = i_size;
-  return p_buf;
+  return buf;
 }
 %}

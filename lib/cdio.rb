@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.7 2006/11/19 23:04:09 rocky Exp $
+# $Id: cdio.rb,v 1.8 2006/11/20 05:09:53 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -705,7 +705,7 @@ class Device
     triple  = Rubycdio::read_data_bytes(@cd, lsn,
                                         Rubycdio::ISO_BLOCKSIZE, size) 
     if not triple
-      return nil
+      return [-1, nil]
     end
     data, size, drc = triple
     __possibly_raise_exception__(drc)
@@ -737,11 +737,11 @@ class Device
       blocksize = read_mode2blocksize()[read_mode]
       size = blocks * blocksize
     rescue
-      return nil
+      return [-1, nil]
     end
     triple = Rubycdio::read_sectors(@cd, lsn, read_mode, size)
     if not triple
-      return nil
+      return [-1, nil]
     end
     data, size, drc = triple
     __possibly_raise_exception__(drc)

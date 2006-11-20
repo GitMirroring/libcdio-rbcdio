@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.4 2006/11/18 16:48:28 rocky Exp $
+#   $Id: Makefile.am,v 1.5 2006/11/20 05:09:53 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -41,12 +41,14 @@ CDIO_SRC = $(top_srcdir)/swig/rubycdio.swg   \
 ##	  $(top_srcdir)/swig/compat.swg      \
 ##	  $(top_srcdir)/swig/types.swg 
 
- TEST_FILES = \
-	test/Makefile \
-	test/cdda.bin \
-	test/cdda.cue \
-	test/cdda.cue \
-	test/cdda.toc 
+ TEST_FILES =             \
+	test/Makefile     \
+	test/cdda.bin     \
+	test/cdda.cue     \
+	test/cdda.cue     \
+	test/cdda.toc     \
+	test/isofs-m1.bin \
+	test/isofs-m1.cue
 
 # DATA_FILES = data/copying.iso data/isofs-m1.cue data/isofs-m1.bin
 

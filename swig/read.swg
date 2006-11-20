@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: read.swg,v 1.2 2006/11/19 23:04:09 rocky Exp $
+    $Id: read.swg,v 1.3 2006/11/20 05:09:53 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -144,13 +144,13 @@ read_data_bytes(const CdIo_t *p_cdio, lsn_t i_lsn, int16_t i_blocksize,
     }
     buf.data = calloc(1, i_size);
 
-#if 1
+#if DEBUGGING
   printf("p_cdio: %x, i_size: %d, lsn: %d, blocksize %d, blocks %d\n",
 	 p_cdio, i_size, i_lsn, i_blocksize, i_blocks);
 #endif
   buf.drc = cdio_read_data_sectors (p_cdio, buf.data, i_lsn, 
 				 i_blocksize, i_blocks);
-#if 1
+#if DEBUGGING
   printf("drc: %d\n", buf.drc);
 #endif
   if (buf.drc < 0) {

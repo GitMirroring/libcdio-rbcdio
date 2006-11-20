@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: audio.rb,v 1.1 2006/11/13 21:44:31 rocky Exp $
+#$Id: audio.rb,v 1.2 2006/11/20 05:09:53 rocky Exp $
 
 # A program to show use of audio controls. See cdda-player from the
 # libcdio distribution for a more complete program.
@@ -94,7 +94,7 @@ end
 if ARGV.length() > 0
     begin
         d = Device.new(ARGV.first)
-    rescue IOError:
+    rescue IOError
         puts "Problem opening CD-ROM: %s" % device_name
         exit(1)
     end

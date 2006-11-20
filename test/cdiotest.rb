@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.5 2006/11/18 18:39:37 rocky Exp $
+# $Id: cdiotest.rb,v 1.6 2006/11/20 05:09:53 rocky Exp $
 
 # Unit test for cdio
 #
@@ -9,11 +9,11 @@ require "cdio"
 
 class CdioTests < Test::Unit::TestCase
 
+    # Test running miscellaneous operations
+    # No assumption about the CD-ROM drives is made, so
+    # we're just going to run operations and see that they
+    # don't crash.
     def test_ops()
-        """Test running miscellaneous operations
-        No assumption about the CD-ROM drives is made, so
-        we're just going to run operations and see that they
-        don't crash."""
         device = Device.new()
         if Rubycdio::VERSION_NUM >= 76:
             # FIXME: Broken on Darwin? 
@@ -25,8 +25,8 @@ class CdioTests < Test::Unit::TestCase
         assert_equal(true, true, "Test misc operations")
     end
 
+    # Test getting default device
     def test_device_default()
-        """Test getting default device"""
         result1=get_default_device_driver(Rubycdio::DRIVER_DEVICE)
         result2=get_default_device_driver()
         assert_equal(result1, result2,
@@ -46,8 +46,8 @@ class CdioTests < Test::Unit::TestCase
         end
     end
 
+    # Test that various routines raise proper exceptions
     def test_exceptions()
-        """Test that various routines raise proper exceptions"""
         device = Device.new()
         # No CD or or CD image has been set yet. So these fail
         begin 
@@ -77,8 +77,8 @@ class CdioTests < Test::Unit::TestCase
 ##      assert_raise(IOError, device.open, "***Invalid device***")
     end
 
+    # Test that we have image drivers
     def test_have_image_drivers()
-        """Test that we have image drivers"""
         result = have_driver :"CDRDAO"
         assert_equal(true, result, "Have cdrdrao driver via string")
         result = have_driver Rubycdio::DRIVER_CDRDAO
@@ -93,8 +93,8 @@ class CdioTests < Test::Unit::TestCase
         assert_equal(true, result, "Have BIN/CUE driver via driver_id")
     end
 
+    # Test functioning of cdrdao image routines
     def test_tocfile()
-        """Test functioning of cdrdao image routines"""
         ## TOC reading needs to be done in the directory where the
         ## TOC/BIN files reside.
         olddir=Dir.pwd()
@@ -134,20 +134,20 @@ class CdioTests < Test::Unit::TestCase
         Dir.chdir(olddir)
     end
 
-#     def test_read()
-#         """Test functioning of read routines"""
-#         cuefile="./isofs-m1.cue"
-#         device = cdio.Device(source=cuefile)
-#         # Read the ISO Primary Volume descriptor
-#         blocks, data=device.read_sectors(16, Rubycdio::READ_MODE_M1F1)
-#         assert_equal(data[1:6], 'CD001')
-#         assert_equal(blocks, 1)
-#         blocks, data=device.read_data_blocks(26)
-#         assert_equal(data[6:32], 'GNU GENERAL PUBLIC LICENSE')
-#     end
+    # Test functioning of read routines
+    def test_read()
+        cuefile="./isofs-m1.cue"
+        device = Device.new(cuefile)
+        # Read the ISO Primary Volume descriptor
+        blocks, data=device.read_sectors(16, Rubycdio::READ_MODE_M1F1)
+        assert_equal(data[1..5], 'CD001')
+        assert_equal(blocks, 1)
+        blocks, data=device.read_data_blocks(26)
+        assert_equal(data[6..31], 'GNU GENERAL PUBLIC LICENSE')
+    end
 
+    # Test functioning of BIN/CUE image routines
     def test_bincue()
-        """Test functioning of BIN/CUE image routines"""
         cuefile="./cdda.cue"
         device = Device.new(source=cuefile)
         # Test known values of various access parameters:
@@ -190,8 +190,8 @@ class CdioTests < Test::Unit::TestCase
         device.close()
     end
 
+    # Test functioning CD-DA
     def test_cdda()
-        """Test functioning CD-DA"""
         device = Device.new()
         cuefile="./cdda.cue"
         device.open(cuefile)

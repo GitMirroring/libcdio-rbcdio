@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.8 2006/11/20 05:09:53 rocky Exp $
+# $Id: cdio.rb,v 1.1 2006/11/27 10:08:24 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -599,7 +599,7 @@ class Device
     if drc == 0 then return false end
     if drc == 1 then return true end
     __possibly_raise_exception__(drc)
-    raise DeviceException('Unknown return value %d' % drc)
+    raise DeviceException
   end
   
   # get_num_tracks()->int

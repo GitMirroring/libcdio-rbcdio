@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: drivers.rb,v 1.1 2006/11/18 16:48:28 rocky Exp $
+#$Id: drivers.rb,v 1.2 2006/11/27 10:08:24 rocky Exp $
 
 # Program to read CD blocks. See read-cd from the libcdio distribution
 # for a more complete program.
@@ -21,7 +21,7 @@
 #    along with this program; if not, write to the Free Software
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
-$: << File.dirname(__FILE__) + '/../lib/'
+$: << File.dirname(__FILE__) + '/../lib/cdio'
 require "cdio"
 
 def print_drive_class(msg, bitmask, any)

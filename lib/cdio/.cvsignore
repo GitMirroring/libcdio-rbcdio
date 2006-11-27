@@ -1,0 +1,4 @@
+Makefile
+rubycdio.so
+rubycdio_wrap.c
+rubycdio_wrap.o

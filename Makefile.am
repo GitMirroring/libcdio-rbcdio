@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.5 2006/11/20 05:09:53 rocky Exp $
+#   $Id: Makefile.am,v 1.6 2006/11/27 10:08:24 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -24,7 +24,8 @@
 SWIG := @SWIG@
 SWIG_FLAGS := @SWIG_FLAGS@
 SO   := @SO@
-EXTCONF = $(top_builddir)/lib/extconf.rb
+CDIO_EXTCONF = $(top_builddir)/lib/cdio/extconf.rb
+ISO_EXTCONF = $(top_builddir)/lib/iso9660/extconf.rb
 
 # Note rubydio.swg has to come first.
 CDIO_SRC = $(top_srcdir)/swig/rubycdio.swg   \
@@ -37,11 +38,11 @@ CDIO_SRC = $(top_srcdir)/swig/rubycdio.swg   \
 	$(top_srcdir)/swig/read.swg          \
 	$(top_srcdir)/swig/types.swg 
 
-##ISO_SRC = $(top_srcdir)/swig/rbiso9660.swg   \
-##	  $(top_srcdir)/swig/compat.swg      \
-##	  $(top_srcdir)/swig/types.swg 
+ISO_SRC = $(top_srcdir)/swig/rubyiso9660.swg  \
+	  $(top_srcdir)/swig/compat.swg       \
+	  $(top_srcdir)/swig/types.swg 
 
- TEST_FILES =             \
+TEST_FILES =             \
 	test/Makefile     \
 	test/cdda.bin     \
 	test/cdda.cue     \
@@ -60,13 +61,18 @@ EXAMPLE_FILES = \
 	example/eject.rb   \
 	example/tracks.rb
 
-CDIO_C   := $(top_builddir)/lib/rubycdio_wrap.c
-CDIO_OBJ := $(top_builddir)/lib/rubycdio_wrap.o
+CDIO_C   := $(top_builddir)/lib/cdio/rubycdio_wrap.c
+CDIO_OBJ := $(top_builddir)/lib/cdio/rubycdio_wrap.o
 
-EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(EXTCONF)
+ISO_C   := $(top_builddir)/lib/iso9660/rubyiso9660_wrap.c
+ISO_OBJ := $(top_builddir)/lib/iso9660/rubyiso9660_wrap.o
 
 RUBY = @RUBY@
-RUBYCDIO = lib/rubycdio$(SO)
+RUBYCDIO = lib/cdio/rubycdio$(SO)
+RUBYISO9660 = lib/iso9660/rubyiso9660$(SO)
+
+EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(ISO_SRC) $(ISO_C) $(CDIO_EXTCONF) \
+             $(ISO_EXTCONF) lib/cdio/cdio.rb lib/iso9660/iso9660.rb
 
 dist-hook:
 	-rm $(top_distdir)/cdio.py $(top_distdir)/rubycdio.rb
@@ -74,7 +80,7 @@ dist-hook:
 
 .PHONY: test check ChangeLog
 
-all-am: $(RUBYCDIO)
+all-am: $(RUBYCDIO) $(RUBYISO9660)
 
 ## I just can't take all the crap associated with libtool any more.
 ## Testing for C++, Fortran, compile and link options to those, 
@@ -83,18 +89,22 @@ all-am: $(RUBYCDIO)
 $(CDIO_C): $(CDIO_SRC)
 	$(SWIG) -o $(CDIO_C) -outdir $(top_builddir) -ruby $(SWIG_FLAGS) $<
 
-$(RUBYCDIO): $(CDIO_C) $(EXTCONF)
-	(cd lib && $(RUBY) extconf.rb && $(MAKE))
+$(RUBYCDIO): $(CDIO_C) $(CDIO_EXTCONF)
+	(cd lib/cdio && $(RUBY) extconf.rb && $(MAKE))
+
+$(RUBYISO9660): $(ISO_C) $(ISO_EXTCONF)
+	(cd lib/iso9660 && $(RUBY) extconf.rb && $(MAKE))
 
 $(ISO_C): $(ISO_SRC)
 	$(SWIG) -o $(ISO_C) -outdir $(top_builddir) -ruby $(SWIG_FLAGS) $<
 
 check: test
-test: test/cdiotest.rb $(RUBYCDIO)
+test: test/cdiotest.rb test/isotest.rb $(RUBYCDIO) $(RUBYISO9660)
 	(cd test && $(RUBY) cdiotest.rb --verbose)
+	(cd test && $(RUBY) isotest.rb --verbose)
 
 clean-generic: 
-	-rm $(CDIO_C) $(CDIO_OBJ) lib/rubycdio$(SO)
+	-rm $(CDIO_C) $(ISO_C) $(CDIO_OBJ) $(ISO_OBJ) lib/rubycdio$(SO)
 
 # From libtool documentation amended with guidance from N. Boullis: 
 #

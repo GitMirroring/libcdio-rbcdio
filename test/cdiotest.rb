@@ -1,10 +1,10 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.6 2006/11/20 05:09:53 rocky Exp $
+# $Id: cdiotest.rb,v 1.7 2006/11/27 10:08:24 rocky Exp $
 
 # Unit test for cdio
 #
 require "test/unit"
-$: << File.dirname(__FILE__) + '/../lib/'
+$: << File.dirname(__FILE__) + '/../lib/cdio'
 require "cdio"
 
 class CdioTests < Test::Unit::TestCase
@@ -136,7 +136,7 @@ class CdioTests < Test::Unit::TestCase
 
     # Test functioning of read routines
     def test_read()
-        cuefile="./isofs-m1.cue"
+        cuefile="../data/isofs-m1.cue"
         device = Device.new(cuefile)
         # Read the ISO Primary Volume descriptor
         blocks, data=device.read_sectors(16, Rubycdio::READ_MODE_M1F1)

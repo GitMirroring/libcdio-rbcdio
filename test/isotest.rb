@@ -1,0 +1,182 @@
+#!/usr/bin/env ruby
+# $Id: isotest.rb,v 1.1 2006/11/27 10:08:24 rocky Exp $
+# Unit test for iso9660
+
+# Test some low-level ISO9660 routines
+# This is basically the same thing as libcdio's testiso9660.c
+
+require "test/unit"
+$: << File.dirname(__FILE__) + '/../lib/cdio'
+$: << File.dirname(__FILE__) + '/../lib/iso9660'
+require "iso9660"
+
+def eq?(a, b)
+    if a.length() != b.length() then return false end
+    
+    for i in 0 .. a.length() - 1
+        if a[i] != b[i]
+            puts "position %d: %d != %d\n" % [i, a[i], b[i]]
+            return false
+        end
+    end
+    return true
+end
+    
+class ISO9660Tests < Test::Unit::TestCase
+
+    @@achars = ['!', '"', '%', '&', '(', ')', '*', '+', ',', '-', '.',
+                '/', '?', '<', '=', '>']
+
+    # ACHAR and DCHAR
+    def test_chars()
+        bad = 0
+        c = ?A
+        while c<= ?Z
+            if not dchar?(c)
+                puts "Failed iso9660_achar? test on %c" % c
+                bad += 1
+            end
+            if not achar?(c):
+                puts "Failed iso9660_achar? test on %c" % c
+                bad += 1
+            end
+            c += 1
+        end
+
+        assert_equal(true, bad==0, 'dchar? & achar? A..Z')
+        bad=0
+        c= ?0
+        while c<= ?9
+            if not dchar?(c)
+                puts "Failed iso9660_dchar? test on %c" % c
+                bad += 1
+            end
+            if not achar?(c)
+                puts "Failed iso9660_achar? test on %c" % c
+                bad += 1
+            end
+            c += 1
+        end
+        assert_equal(true, bad==0, 'dchar? & achar? 0..9')
+
+        bad=0
+        i=0
+        while i<=13
+            c = @@achars[i][0]
+            if dchar?(c)
+                puts "Should not pass dchar? test on %c" % c
+                bad += 1
+            end
+            if not achar?(c)
+                puts "Failed achar? test on symbol %c" % c
+                bad += 1
+            end
+            i += 1
+        end
+
+        assert_equal(true, bad==0, 'dchar? & achar? symbols')
+    end # test_chars
+
+    # Test rbiso9660.strncpy_pad
+    def test_strncpy_pad()
+
+        dst = strncpy_pad("1_3", 5, :dchars)
+        assert_equal(dst, "1_3  ", "strncpy_pad DCHARS")
+    
+        dst = strncpy_pad("ABC!123", 2, :achars)
+        assert_equal(dst, "AB", "strncpy_pad ACHARS truncation")
+    end
+
+    # Test pyiso9660.dirname_valid?
+    def test_dirname()
+        
+        assert_equal(false, dirname_valid?("/NOGOOD"),
+                     "dirname_valid? - /NOGOOD is no good.")
+
+        assert_equal(false, 
+                     dirname_valid?("LONGDIRECTORY/NOGOOD"),
+                     "pyiso9660.dirname_valid? - too long directory")
+
+        assert_equal(true, dirname_valid?("OKAY/DIR"),
+                     "dirname_valid? - OKAY/DIR should pass ")
+
+        assert_equal(false, dirname_valid?("OKAY/FILE.EXT"),
+                     "dirname_valid? - OKAY/FILENAME.EXT")
+    end # test_dirname
+
+#     # Test retrieving image information
+#     def test_image_info()
+        
+#         require "debug"
+#         # The test ISO 9660 image
+#         image_path="../data"
+#         image_fname=os.path.join(image_path, "copying.iso")
+#         iso = ISO9660::IFS(source=image_fname)
+#         self.assertNotEqual(iso, None, "Opening %s" % image_fname)
+
+#         assert_equal(iso.get_application_id(),
+# "MKISOFS ISO 9660/HFS FILESYSTEM BUILDER & CDRECORD CD-R/DVD CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING",
+#         "get_application_id()")
+
+#         assert_equal(iso.get_system_id(), "LINUX",
+#         "get_system_id() eq 'LINUX'")
+#         assert_equal(iso.get_volume_id(), "CDROM",
+#         "get_volume_id() eq 'CDROM'")
+
+#         file_stats = iso.readdir('/')
+
+#         okay_stats = [
+#           ['.', 23, 2048, 1, 2],
+#           ['..', 23, 2048, 1, 2],
+#           ['COPYING.;1', 24, 17992, 9, 1]
+#           ]
+#         assert_equal(file_stats, okay_stats, "file stat info")
+#     end # test_image_info
+
+#     # Test pathname_valid?
+#     def test_pathname_valid()
+#         require "debug"
+#         assert_equal(true, pathname_valid?("OKAY/FILE.EXT"),
+#                      "pyiso9660.dirname_valid? - OKAY/FILE.EXT ")
+#         assert_equal(false, 
+#                      pathname_valid?("OKAY/FILENAMELONG.EXT"),
+#                      'invalid pathname, long basename')
+
+#         assert_equal(false, 
+#                      pathname_valid?("OKAY/FILE.LONGEXT"),
+#                      "pathname_valid? - long extension" )
+
+#         dst = pathname_isofy("this/file.ext", 1)
+#         assert(dst != "this/file.ext1", "iso9660_pathname_isofy")
+#     end # test_pathname_valid
+
+#     # Test time
+#     def test_time()
+#         import time
+
+#         tm = time.localtime(0)
+#         dtime = pyiso9660.set_dtime(tm[0], tm[1], tm[2], tm[3], tm[4], tm[5])
+#         new_tm =  pyiso9660.get_dtime(dtime, true)
+
+#         ### FIXME Don't know why the discrepancy, but there is an hour
+#         ### difference, perhaps daylight savings time.
+#         ### Versions before 0.77 have other bugs.
+#         if new_tm
+#             # if pyiso9660.VERSION_NUM < 77: new_tm[3] = tm[3]
+#             new_tm[3] = tm[3]
+#             assert_equal(true, eq?(new_tm, tm), 'get_dtime(set_dtime())')
+#         else
+#             assert_equal(true, false, 'get_dtime is None')
+#         end
+
+# #        if pyiso9660.VERSION_NUM >= 77:
+# #            tm = time.gmtime(0)
+# #            ltime = pyiso9660.set_ltime(tm[0], tm[1], tm[2], tm[3], tm[4],
+# #                                        tm[5])
+# #            new_tm =  pyiso9660.get_ltime(ltime)
+# #            assert_equal(true, eq?(new_tm, tm), 
+# #                             'get_ltime(set_ltime())')
+#     end
+
+end # ISO9660Tests
+

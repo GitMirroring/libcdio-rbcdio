@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: rubyiso9660.swg,v 1.1 2006/11/27 10:09:27 rocky Exp $
+    $Id: rubyiso9660.swg,v 1.2 2006/11/28 03:19:25 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -83,7 +83,6 @@ typedef unsigned int iso_extension_mask_t;
 %constant long int MAX_APPLICATION_ID   = ISO_MAX_APPLICATION_ID;
 %constant long int MAX_VOLUME_ID        = ISO_MAX_VOLUME_ID;
 %constant long int MAX_VOLUMESET_ID     = ISO_MAX_VOLUMESET_ID;
-%constant long int STANDARD_ID          = ISO_STANDARD_ID;
 
 %constant long int NOCHECK              = ISO9660_NOCHECK;
 %constant long int SEVEN_BIT            = ISO9660_7BIT;
@@ -416,15 +415,25 @@ struct tm *get_ltime (const iso9660_ltime_t *p_ltime)
 " Return true if c is a DCHAR - a character that can appear in an an
  ISO-9600 level 1 directory name. These are the ASCII capital
  letters A-Z, the digits 0-9 and an underscore.");
+#if LIBCDIO_VERSION_NUM <= 76
 %rename iso9660_isdchar "dchar?";
 bool iso9660_isdchar (int c);
+#else
+%rename iso9660_is_dchar "dchar?";
+bool iso9660_is_dchar (int c);
+#endif
 
 %feature("autodoc",
 "Return true if c is an ACHAR - 
  These are the DCHAR's plus some ASCII symbols including the space 
  symbol.");
+#if LIBCDIO_VERSION_NUM <= 76
 %rename iso9660_isachar "achar?";
 bool iso9660_isachar (int c);
+#else
+%rename iso9660_is_achar "achar?";
+bool iso9660_is_achar (int c);
+#endif
 
 %feature("autodoc",
 "Convert an ISO-9660 file name that stored in a directory entry into 
@@ -614,13 +623,22 @@ None is returned if there is some problem in getting this.");
 %rename iso9660_get_application_id get_application_id;
 char * iso9660_get_application_id(iso9660_pvd_t *p_pvd);
   
+typedef char * string_or_nil_t;
+
+%typemap(out) string_or_nil_t{   
+  if (result == NULL) return Qnil;
+  vresult = rb_str_new2(result);
+}
+
+
 %feature("autodoc",
 "Get the application ID.  Return None if there
 is some problem in getting this.");
-%newobject get_application_id; // free malloc'd return value
-char *ifs_get_application_id(iso9660_t *p_iso);
+%newobject ifs_get_application_id; // free malloc'd return value
+string_or_nil_t ifs_get_application_id(iso9660_t *p_iso);
 %inline %{
-char *
+typedef char * string_or_nil_t;
+string_or_nil_t
 ifs_get_application_id(iso9660_t *p_iso) {
   char *psz;
   bool ok = iso9660_ifs_get_application_id(p_iso, &psz);
@@ -661,9 +679,9 @@ char *iso9660_get_preparer_id(const iso9660_pvd_t *p_pvd);
 "Get the preparer ID.  Return None if there is some problem in
  getting this.");
 %newobject ifs_get_preparer_id; // free malloc'd return value
-char *ifs_get_preparer_id(iso9660_t *p_iso);
+string_or_nil_t ifs_get_preparer_id(iso9660_t *p_iso);
 %inline %{
-char *
+string_or_nil_t
 ifs_get_preparer_id(iso9660_t *p_iso) {
   char *psz;
   bool ok = iso9660_ifs_get_preparer_id(p_iso, &psz);
@@ -682,9 +700,9 @@ char *iso9660_get_publisher_id(const iso9660_pvd_t *p_pvd);
 "Get the publisher ID. Return None if there
 is some problem in getting this.");
 %newobject ifs_get_publisher_id; // free malloc'd return value
-char *ifs_get_publisher_id(iso9660_t *p_iso);
+string_or_nil_t ifs_get_publisher_id(iso9660_t *p_iso);
 %inline %{
-char *
+string_or_nil_t
 ifs_get_publisher_id(iso9660_t *p_iso) {
   char *psz;
   bool ok = iso9660_ifs_get_publisher_id(p_iso, &psz);
@@ -770,9 +788,9 @@ char *iso9660_get_volumeset_id(const iso9660_pvd_t *p_pvd);
 "Get the volumeset ID.  None is returned if there
 is some problem in getting this.");
 %newobject ifs_get_volumeset_id; // free malloc'd return value
-char *ifs_get_volumeset_id(iso9660_t *p_iso);
+string_or_nil_t ifs_get_volumeset_id(iso9660_t *p_iso);
 %inline %{
-char *
+string_or_nil_t
 ifs_get_volumeset_id(iso9660_t *p_iso) {
   char *psz;
   bool ok = iso9660_ifs_get_volumeset_id(p_iso, &psz);

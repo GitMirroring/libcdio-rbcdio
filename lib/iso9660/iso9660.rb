@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#    $Id: iso9660.rb,v 1.1 2006/11/27 10:08:24 rocky Exp $
+#    $Id: iso9660.rb,v 1.2 2006/11/28 03:19:25 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -258,11 +258,11 @@ class ISO9660
             return Rubyiso9660::ifs_get_volumeset_id(@iso9660)
         end
         
-        # is_open()->bool
+        # open?()->bool
         # Return true if we have an ISO9660 image open.
         #
-        def is_open()
-            return @iso9660
+        def open?()
+            return @iso9660 != nil
         end
 
         # open(source, iso_mask=Rubyiso9660::EXTENSION_NONE)->bool

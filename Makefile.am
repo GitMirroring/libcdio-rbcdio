@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.6 2006/11/27 10:08:24 rocky Exp $
+#   $Id: Makefile.am,v 1.7 2006/11/28 03:19:25 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -59,6 +59,7 @@ EXAMPLE_FILES = \
 	example/device.rb  \
 	example/drivers.rb \
 	example/eject.rb   \
+	example/iso1.rb    \
 	example/tracks.rb
 
 CDIO_C   := $(top_builddir)/lib/cdio/rubycdio_wrap.c

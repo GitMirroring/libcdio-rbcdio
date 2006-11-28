@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#    $Id: iso9660.rb,v 1.2 2006/11/28 03:19:25 rocky Exp $
+#    $Id: iso9660.rb,v 1.3 2006/11/28 14:33:48 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -414,18 +414,6 @@ class ISO9660
 
     # ISO 9660 CD reading
     class FS < Device
-
-        # Create a new ISO 9660 object.  If source is given, open()
-        # is called using that and the optional iso_mask parameter;
-        # iso_mask is used only if source is specified.  If source is
-        # given but opening fails, nil is returned.  If source is not
-        # given, an object is always returned.
-
-        def initialize(source=nil, driver_id=nil,
-                     access_mode=nil)
-            Device::initialize(source, driver_id, access_mode)
-        end
-
 
         # find_lsn(lsn)->[stat_href]
         # 

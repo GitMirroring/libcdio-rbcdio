@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: iso1.rb,v 1.1 2006/11/28 03:19:25 rocky Exp $
+#$Id: iso1.rb,v 1.2 2006/11/28 14:33:48 rocky Exp $
 
 # A simple program to show using libiso9660 to list files in a directory of
 # an ISO-9660 image.
@@ -28,7 +28,6 @@ $: << File.dirname(__FILE__) + '/../lib/cdio'
 $: << File.dirname(__FILE__) + '/../lib/iso9660'
 
 require "cdio"
-require "getoptlong"
 require "iso9660"
 
 # The default ISO 9660 image if none given

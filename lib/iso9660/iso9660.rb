@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#    $Id: iso9660.rb,v 1.3 2006/11/28 14:33:48 rocky Exp $
+#    $Id: iso9660.rb,v 1.4 2006/11/29 10:29:00 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -112,8 +112,8 @@ end
 #    pathname.  (That's just the pathname followed by ';' and the version
 #    number. For example, mydir/file.ext -> MYDIR/FILE.EXT;1 for version
 #    1. The resulting ISO-9660 pathname is returned.
-def pathname_isofy(args)
-    return Rubyiso9660::pathname_isofy(path)
+def pathname_isofy(path, version=1)
+    return Rubyiso9660::pathname_isofy(path, version)
 end
 
 # name_translate(name, joliet_level=0)->str

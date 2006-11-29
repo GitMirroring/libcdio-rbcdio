@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: isotest.rb,v 1.1 2006/11/27 10:08:24 rocky Exp $
+# $Id: isotest.rb,v 1.2 2006/11/29 10:29:00 rocky Exp $
 # Unit test for iso9660
 
 # Test some low-level ISO9660 routines
@@ -104,51 +104,53 @@ class ISO9660Tests < Test::Unit::TestCase
                      "dirname_valid? - OKAY/FILENAME.EXT")
     end # test_dirname
 
-#     # Test retrieving image information
-#     def test_image_info()
+    # Test retrieving image information
+    def test_image_info()
         
-#         require "debug"
-#         # The test ISO 9660 image
-#         image_path="../data"
-#         image_fname=os.path.join(image_path, "copying.iso")
-#         iso = ISO9660::IFS(source=image_fname)
-#         self.assertNotEqual(iso, None, "Opening %s" % image_fname)
+        # The test ISO 9660 image
+        image_path="../data"
+        image_fname=image_path +  "/copying.iso"
+        iso = ISO9660::IFS::new(image_fname)
+        assert(iso != nil, "Opening %s" % image_fname)
 
-#         assert_equal(iso.get_application_id(),
-# "MKISOFS ISO 9660/HFS FILESYSTEM BUILDER & CDRECORD CD-R/DVD CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING",
-#         "get_application_id()")
+        assert_equal(iso.get_application_id(),
+"MKISOFS ISO 9660/HFS FILESYSTEM BUILDER & CDRECORD CD-R/DVD CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING",
+        "get_application_id()")
 
-#         assert_equal(iso.get_system_id(), "LINUX",
-#         "get_system_id() eq 'LINUX'")
-#         assert_equal(iso.get_volume_id(), "CDROM",
-#         "get_volume_id() eq 'CDROM'")
+        assert_equal(iso.get_system_id(), "LINUX",
+        "get_system_id() eq 'LINUX'")
+        assert_equal(iso.get_volume_id(), "CDROM",
+        "get_volume_id() eq 'CDROM'")
 
-#         file_stats = iso.readdir('/')
+        file_stats = iso.readdir('/')
 
-#         okay_stats = [
-#           ['.', 23, 2048, 1, 2],
-#           ['..', 23, 2048, 1, 2],
-#           ['COPYING.;1', 24, 17992, 9, 1]
-#           ]
-#         assert_equal(file_stats, okay_stats, "file stat info")
-#     end # test_image_info
+        okay_stats = [
+                      {"size"=>2048, "type"=>2, "secsize"=>1, "lsn"=>23, 
+                        "filename"=>"."},
+                      {"size"=>2048, "type"=>2, "secsize"=>1, "lsn"=>23, 
+                        "filename"=>".."},
+                      {"size"=>17992, "type"=>1, "secsize"=>9, "lsn"=>24, 
+                        "filename"=>"COPYING.;1"}
+                     ] 
+        assert_equal(file_stats, okay_stats, "file stat info")
+    end # test_image_info
 
-#     # Test pathname_valid?
-#     def test_pathname_valid()
-#         require "debug"
-#         assert_equal(true, pathname_valid?("OKAY/FILE.EXT"),
-#                      "pyiso9660.dirname_valid? - OKAY/FILE.EXT ")
-#         assert_equal(false, 
-#                      pathname_valid?("OKAY/FILENAMELONG.EXT"),
-#                      'invalid pathname, long basename')
+    # Test pathname_valid?
+    def test_pathname_valid()
+        # require "debug"
+        assert_equal(true, pathname_valid?("OKAY/FILE.EXT"),
+                     "pyiso9660.dirname_valid? - OKAY/FILE.EXT ")
+        assert_equal(false, 
+                     pathname_valid?("OKAY/FILENAMELONG.EXT"),
+                     'invalid pathname, long basename')
 
-#         assert_equal(false, 
-#                      pathname_valid?("OKAY/FILE.LONGEXT"),
-#                      "pathname_valid? - long extension" )
+        assert_equal(false, 
+                     pathname_valid?("OKAY/FILE.LONGEXT"),
+                     "pathname_valid? - long extension" )
 
-#         dst = pathname_isofy("this/file.ext", 1)
-#         assert(dst != "this/file.ext1", "iso9660_pathname_isofy")
-#     end # test_pathname_valid
+        dst = pathname_isofy("this/file.ext", 1)
+        assert(dst != "this/file.ext1", "iso9660_pathname_isofy")
+    end # test_pathname_valid
 
 #     # Test time
 #     def test_time()
@@ -162,7 +164,7 @@ class ISO9660Tests < Test::Unit::TestCase
 #         ### difference, perhaps daylight savings time.
 #         ### Versions before 0.77 have other bugs.
 #         if new_tm
-#             # if pyiso9660.VERSION_NUM < 77: new_tm[3] = tm[3]
+#             # if Rubyiso9660::VERSION_NUM < 77 then new_tm[3] = tm[3] end
 #             new_tm[3] = tm[3]
 #             assert_equal(true, eq?(new_tm, tm), 'get_dtime(set_dtime())')
 #         else

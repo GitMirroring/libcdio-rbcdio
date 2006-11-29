@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.8 2006/11/29 01:43:28 rocky Exp $
+#   $Id: Makefile.am,v 1.9 2006/11/29 10:29:00 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -42,12 +42,16 @@ ISO_SRC = $(top_srcdir)/swig/rubyiso9660.swg  \
 	  $(top_srcdir)/swig/compat.swg       \
 	  $(top_srcdir)/swig/types.swg 
 
-TEST_FILES =             \
+TEST_FILES =              \
 	test/Makefile     \
 	test/cdda.bin     \
 	test/cdda.cue     \
 	test/cdda.cue     \
-	test/cdda.toc
+	test/cdda.toc     \
+	test/cdiotest.rb  \
+	test/isocopy.rb   \
+	test/isotest.rb
+
 
 DATA_FILES = data/copying.iso data/isofs-m1.cue data/isofs-m1.bin
 
@@ -73,7 +77,7 @@ RUBYCDIO = lib/cdio/rubycdio$(SO)
 RUBYISO9660 = lib/iso9660/rubyiso9660$(SO)
 
 EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(ISO_SRC) $(ISO_C) $(CDIO_EXTCONF) \
-             $(EXAMPLE_FILES) $(DATA_FILES) \
+             $(EXAMPLE_FILES) $(DATA_FILES) $(TEST_FILES) \
              $(ISO_EXTCONF) lib/cdio/cdio.rb lib/iso9660/iso9660.rb
 
 dist-hook:
@@ -104,6 +108,7 @@ check: test
 test: test/cdiotest.rb test/isotest.rb $(RUBYCDIO) $(RUBYISO9660)
 	(cd test && $(RUBY) cdiotest.rb --verbose)
 	(cd test && $(RUBY) isotest.rb --verbose)
+	(cd test && $(RUBY) isocopy.rb --verbose)
 
 clean-generic: 
 	-rm $(CDIO_C) $(ISO_C) $(CDIO_OBJ) $(ISO_OBJ) lib/rubycdio$(SO)

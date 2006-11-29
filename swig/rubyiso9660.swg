@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: rubyiso9660.swg,v 1.3 2006/11/29 01:43:28 rocky Exp $
+    $Id: rubyiso9660.swg,v 1.4 2006/11/29 10:29:00 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -183,39 +183,6 @@ typedef iso9660_stat_t IsoStat_t;
       return resultobj;
     }
 }
-
-#ifdef FINISHED
-%typemap(out) IsoStatList_t *{   
-    // $1 is of type IsoStatList_t
-    CdioList_t *p_entlist   = result;
-    CdioListNode_t *p_entnode;
-    unsigned int num = 0;
-
-    if (!result) goto out;
-
- PPCODE:
-    /* Figure out how many items in the array */
-    _CDIO_LIST_FOREACH (p_entnode, p_entlist) {
-      num +=5;
-    }
-
-    /* For each element in the array of strings, create a new
-     * mortalscalar, and stuff it into the above array. */
-    _CDIO_LIST_FOREACH (p_entnode, p_entlist) {
-      iso9660_stat_t *p_statbuf = 
-	(iso9660_stat_t *) _cdio_list_node_data (p_entnode);
-      /* Have perl compute the length of the string using strlen() */
-      XPUSHs(sv_2mortal(newSVpv(p_statbuf->filename, 0)));
-      XPUSHs(sv_2mortal(newSViv(p_statbuf->lsn)));
-      XPUSHs(sv_2mortal(newSViv(p_statbuf->size)));
-      XPUSHs(sv_2mortal(newSViv(p_statbuf->secsize)));
-      XPUSHs(sv_2mortal(newSViv(p_statbuf->type)));
-    }
-    _cdio_list_free (p_entlist, true);
-    argvi += num + 2;
- out: ;
-}
-#endif
 
 %feature("autodoc",
 "open_iso(path)
@@ -540,7 +507,7 @@ number. For example, mydir/file.ext -> MYDIR/FILE.EXT;1 for version
 1. The resulting ISO-9660 pathname is returned.");
 %rename iso9660_pathname_isofy pathname_isofy;
 %newobject iso9660_pathname_isofy; // free malloc'd return value
-char *iso9660_pathname_isofy (const char psz_path[], uint16_t i_version);
+char *iso9660_pathname_isofy (const char psz_path[], uint16_t i_version=1);
 
 %feature("autodoc",
 "Check that psz_path is a valid ISO-9660 pathname.  

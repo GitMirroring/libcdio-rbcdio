@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: read.swg,v 1.3 2006/11/20 05:09:53 rocky Exp $
+    $Id: read.swg,v 1.4 2006/11/29 01:43:28 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -31,13 +31,13 @@ typedef struct {
   char *data;
   size_t size;
   driver_return_code_t drc;
-} BUF_t;
+} Buf_triple_t;
 %}
 
 %rename cdio_lseek lseek;
 off_t cdio_lseek(const CdIo_t *p_cdio, off_t offset, int whence=SEEK_SET);
 
-%typemap(out) BUF_t 
+%typemap(out) Buf_triple_t 
 {
   if (!$1.data) 
     return Qnil;
@@ -52,12 +52,12 @@ off_t cdio_lseek(const CdIo_t *p_cdio, off_t offset, int whence=SEEK_SET);
   
 }
 
-BUF_t read_cd(const CdIo_t *p_cdio, size_t i_size);
+Buf_triple_t read_cd(const CdIo_t *p_cdio, size_t i_size);
 
 %inline %{
-BUF_t read_cd(const CdIo_t *p_cdio, size_t i_size)
+Buf_triple_t read_cd(const CdIo_t *p_cdio, size_t i_size)
 {
-  BUF_t buf;
+  Buf_triple_t buf;
   buf.data = calloc(1, i_size);
   buf.size = cdio_read(p_cdio, buf.data, i_size);
   if (buf.size == -1) {
@@ -70,15 +70,15 @@ BUF_t read_cd(const CdIo_t *p_cdio, size_t i_size)
 %}
 
 /* NOTE: arg 4 *must* be the size of the buf for the buf_t typemap. */
-BUF_t read_sectors(const CdIo_t *p_cdio, lsn_t i_lsn, 
+Buf_triple_t read_sectors(const CdIo_t *p_cdio, lsn_t i_lsn, 
 		   cdio_read_mode_t read_mode, size_t i_size);
 %inline %{
 /* NOTE: arg 4 *must* be the size of the buf for the buf_t typemap. */
-BUF_t
+Buf_triple_t
 read_sectors(const CdIo_t *p_cdio, lsn_t i_lsn, cdio_read_mode_t read_mode,
 	     size_t i_size)
 {
-  BUF_t buf;
+  Buf_triple_t buf;
   uint32_t i_blocks;
   uint16_t i_blocksize;
   switch (read_mode) {
@@ -118,16 +118,16 @@ read_sectors(const CdIo_t *p_cdio, lsn_t i_lsn, cdio_read_mode_t read_mode,
 }
  %}
 
-BUF_t
+Buf_triple_t
 read_data_bytes(const CdIo_t *p_cdio, lsn_t i_lsn, int16_t i_blocksize,
 		size_t i_size);
 %inline %{
-BUF_t
+Buf_triple_t
 read_data_bytes(const CdIo_t *p_cdio, lsn_t i_lsn, int16_t i_blocksize,
 		size_t i_size)
   {
     uint32_t i_blocks = i_size / i_blocksize;
-    BUF_t buf;
+    Buf_triple_t buf;
     
     switch (i_blocksize) {
     case CDIO_CD_FRAMESIZE:

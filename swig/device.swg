@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: device.swg,v 1.6 2006/11/19 23:04:09 rocky Exp $
+    $Id: device.swg,v 1.7 2006/11/29 01:43:28 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -499,8 +499,8 @@ CdIo_t *open_cd(const char *psz_source,
   CdIo_t *open_cd(const char *psz_orig_source, driver_id_t driver_id,
 		  const char *psz_orig_access_mode)
 {
-  char *psz_source = psz_orig_source;
-  char *psz_access_mode = psz_orig_access_mode;
+  const char *psz_source = psz_orig_source;
+  const char *psz_access_mode = psz_orig_access_mode;
     
   if (psz_source && strlen(psz_source) == 0)
     psz_source = NULL;

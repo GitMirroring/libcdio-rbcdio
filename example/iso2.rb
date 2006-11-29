@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: iso2.rb,v 1.1 2006/11/28 14:33:48 rocky Exp $
+#$Id: iso2.rb,v 1.2 2006/11/29 01:43:28 rocky Exp $
 #
 #  Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #  
@@ -40,7 +40,7 @@ local_filename="COPYING"
 
 if ARGV.length() > 1
     cd_image_fname = ARGV[0]
-    if ARGV.length() > 2:
+    if ARGV.length() > 2
         local_filename = ARGV[1]
         if ARGV.length() > 3
             puts "\nusage: %s [CD-ROM-or-image [filename]]\nExtracts filename from CD-ROM-or-image." % $0

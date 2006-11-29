@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.7 2006/11/28 03:19:25 rocky Exp $
+#   $Id: Makefile.am,v 1.8 2006/11/29 01:43:28 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -47,19 +47,19 @@ TEST_FILES =             \
 	test/cdda.bin     \
 	test/cdda.cue     \
 	test/cdda.cue     \
-	test/cdda.toc     \
-	test/isofs-m1.bin \
-	test/isofs-m1.cue
+	test/cdda.toc
 
-# DATA_FILES = data/copying.iso data/isofs-m1.cue data/isofs-m1.bin
+DATA_FILES = data/copying.iso data/isofs-m1.cue data/isofs-m1.bin
 
 EXAMPLE_FILES = \
 	example/README     \
 	example/audio.rb   \
 	example/device.rb  \
-	example/drivers.rb \
+	example/drives.rb \
 	example/eject.rb   \
 	example/iso1.rb    \
+	example/iso2.rb    \
+	example/iso3.rb    \
 	example/tracks.rb
 
 CDIO_C   := $(top_builddir)/lib/cdio/rubycdio_wrap.c
@@ -73,6 +73,7 @@ RUBYCDIO = lib/cdio/rubycdio$(SO)
 RUBYISO9660 = lib/iso9660/rubyiso9660$(SO)
 
 EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(ISO_SRC) $(ISO_C) $(CDIO_EXTCONF) \
+             $(EXAMPLE_FILES) $(DATA_FILES) \
              $(ISO_EXTCONF) lib/cdio/cdio.rb lib/iso9660/iso9660.rb
 
 dist-hook:

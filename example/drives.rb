@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: drivers.rb,v 1.2 2006/11/27 10:08:24 rocky Exp $
+#$Id: drives.rb,v 1.1 2006/11/29 01:43:28 rocky Exp $
 
 # Program to read CD blocks. See read-cd from the libcdio distribution
 # for a more complete program.

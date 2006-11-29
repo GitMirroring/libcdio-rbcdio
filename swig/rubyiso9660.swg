@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: rubyiso9660.swg,v 1.2 2006/11/28 03:19:25 rocky Exp $
+    $Id: rubyiso9660.swg,v 1.3 2006/11/29 01:43:28 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -276,24 +276,41 @@ be returned.");
 %rename iso9660_close close;
 bool iso9660_close (iso9660_t * p_iso);
 
-#if CONVERTED
+%inline %{
+typedef struct {
+  char   *data;
+  size_t i_size;
+} Buf_tuple_t;
+%}
+
+%typemap(out) Buf_tuple_t 
+{
+  if (!$1.data) 
+    return Qnil;
+  else {
+    VALUE data_tuple = rb_ary_new();
+    rb_ary_push(data_tuple, INT2NUM($1.i_size)); 
+    rb_ary_push(data_tuple, rb_str_new($1.data, $1.i_size)); 
+    free($1.data);
+    return data_tuple;
+  }
+}
+
 %feature("autodoc",
 "Seek to a position and then read n bytes. (buffer, size) are
  returned.");
-%cstring_output_withsize(char *p_buf, ssize_t *pi_size);
-ssize_t seek_read (const iso9660_t *p_iso, 
-		   lsn_t start, char *p_buf, ssize_t *pi_size);
+Buf_tuple_t seek_read (const iso9660_t *p_iso, lsn_t start, ssize_t i_size);
 %inline %{
-ssize_t 
-seek_read (const iso9660_t *p_iso, lsn_t start, char *p_buf, 
-	   ssize_t *pi_size) 
+Buf_tuple_t 
+seek_read (const iso9660_t *p_iso, lsn_t start, ssize_t i_size) 
 {
-  *pi_size = iso9660_iso_seek_read(p_iso, p_buf, start, 
-				   (*pi_size) / ISO_BLOCKSIZE);
-  return *pi_size;
+  Buf_tuple_t buf_tuple;
+  buf_tuple.data   = calloc(1, i_size);
+  buf_tuple.i_size = iso9660_iso_seek_read(p_iso, buf_tuple.data, start, 
+					   (i_size) / ISO_BLOCKSIZE);
+  return buf_tuple;
  }
 %}
-#endif
 
 
 %feature("autodoc",

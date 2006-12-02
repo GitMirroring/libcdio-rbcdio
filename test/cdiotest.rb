@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.7 2006/11/27 10:08:24 rocky Exp $
+# $Id: cdiotest.rb,v 1.8 2006/12/02 04:16:25 rocky Exp $
 
 # Unit test for cdio
 #
@@ -79,17 +79,17 @@ class CdioTests < Test::Unit::TestCase
 
     # Test that we have image drivers
     def test_have_image_drivers()
-        result = have_driver :"CDRDAO"
+        result = driver? :"CDRDAO"
         assert_equal(true, result, "Have cdrdrao driver via string")
-        result = have_driver Rubycdio::DRIVER_CDRDAO
+        result = driver? Rubycdio::DRIVER_CDRDAO
         assert_equal(true, result, "Have cdrdrao driver via driver_id")
-        result = have_driver :"NRG"
+        result = driver? :"NRG"
         assert_equal(true, result, "Have NRG driver via string")
-        result = have_driver Rubycdio::DRIVER_NRG
+        result = driver? Rubycdio::DRIVER_NRG
         assert_equal(true, result, "Have NRG driver via driver_id")
-        result = have_driver :'BIN/CUE'
+        result = driver? :'BIN/CUE'
         assert_equal(true, result, "Have BIN/CUE driver via string")
-        result = have_driver Rubycdio::DRIVER_BINCUE
+        result = driver? Rubycdio::DRIVER_BINCUE
         assert_equal(true, result, "Have BIN/CUE driver via driver_id")
     end
 
@@ -183,9 +183,9 @@ class CdioTests < Test::Unit::TestCase
             # There's a bug in libcdio 0.76 that causes these to crash
             ### FIXME
             ## assert_raise(DriverUnsupportedError,
-               ##          device.set_blocksize(2048))
+            ##          device.blocksize= 2048)
             ## assert_raise(DriverUnsupportedError,
-               ##          device.set_speed(5))
+            ##          device.speed = 5)
         end
         device.close()
     end

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: device.rb,v 1.3 2006/11/27 10:08:24 rocky Exp $
+#$Id: device.rb,v 1.4 2006/12/02 04:16:25 rocky Exp $
 # Program to show CD-ROM device information
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
@@ -65,7 +65,7 @@ puts "Drive Capabilities for %s..." % drive_name
 puts "\nDriver Availabiliity..."
 drivers.each_pair { |driver_name, driver_id|
     begin 
-        if Rubycdio::have_driver(driver_id) == 1:
+        if driver?(driver_id):
             puts "Driver %s is installed." % driver_name
         end
     rescue ValueError

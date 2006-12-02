@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#    $Id: iso9660.rb,v 1.4 2006/11/29 10:29:00 rocky Exp $
+#    $Id: iso9660.rb,v 1.1 2006/12/02 13:39:21 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #

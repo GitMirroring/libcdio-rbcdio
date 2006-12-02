@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: audio.rb,v 1.3 2006/11/27 10:08:24 rocky Exp $
+#$Id: audio.rb,v 1.4 2006/12/02 13:39:21 rocky Exp $
 
 # A program to show use of audio controls. See cdda-player from the
 # libcdio distribution for a more complete program.
@@ -22,6 +22,7 @@
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 $: << File.dirname(__FILE__) + '/../lib/cdio'
+$: << File.dirname(__FILE__) + '/../lib'
 require "cdio"
 require 'getoptlong'
 

@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.9 2006/11/29 10:29:00 rocky Exp $
+#   $Id: Makefile.am,v 1.10 2006/12/02 13:39:21 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -80,6 +80,9 @@ EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(ISO_SRC) $(ISO_C) $(CDIO_EXTCONF) \
              $(EXAMPLE_FILES) $(DATA_FILES) $(TEST_FILES) \
              $(ISO_EXTCONF) lib/cdio/cdio.rb lib/iso9660/iso9660.rb
 
+doc:
+	rdoc --exclude data --exclude test
+
 dist-hook:
 	-rm $(top_distdir)/cdio.py $(top_distdir)/rubycdio.rb
 
@@ -111,7 +114,8 @@ test: test/cdiotest.rb test/isotest.rb $(RUBYCDIO) $(RUBYISO9660)
 	(cd test && $(RUBY) isocopy.rb --verbose)
 
 clean-generic: 
-	-rm $(CDIO_C) $(ISO_C) $(CDIO_OBJ) $(ISO_OBJ) lib/rubycdio$(SO)
+	-rm $(CDIO_C) $(ISO_C) $(CDIO_OBJ) $(ISO_OBJ) \
+	lib/cdio/rubycdio$(SO) lib/iso9660/rubyiso9660$(SO)
 
 # From libtool documentation amended with guidance from N. Boullis: 
 #

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: tracks.rb,v 1.2 2006/11/27 10:08:24 rocky Exp $
+#$Id: tracks.rb,v 1.3 2006/12/02 13:39:21 rocky Exp $
 # Program to show CD information
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
@@ -18,6 +18,7 @@
 #    along with this program; if not, write to the Free Software
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
+$: << File.dirname(__FILE__) + '/../lib'
 $: << File.dirname(__FILE__) + '/../lib/cdio'
 require "cdio"
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env ruby
-#$Id: drives.rb,v 1.1 2006/11/29 01:43:28 rocky Exp $
+#$Id: drives.rb,v 1.2 2006/12/02 13:39:21 rocky Exp $
 
 # Program to read CD blocks. See read-cd from the libcdio distribution
 # for a more complete program.
 
 #
-#    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
+#    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
 #    This program is free software; you can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by

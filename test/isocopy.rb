@@ -1,9 +1,10 @@
 #!/usr/bin/env ruby
-# $Id: isocopy.rb,v 1.1 2006/11/29 10:29:00 rocky Exp $
+# $Id: isocopy.rb,v 1.2 2006/12/02 13:39:22 rocky Exp $
 
 # Unit test of ISO 9660 file extraction.
 
 require "test/unit"
+$: << File.dirname(__FILE__) + '/../lib'
 $: << File.dirname(__FILE__) + '/../lib/cdio'
 $: << File.dirname(__FILE__) + '/../lib/iso9660'
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: device.rb,v 1.4 2006/12/02 04:16:25 rocky Exp $
+#$Id: device.rb,v 1.5 2006/12/02 13:39:21 rocky Exp $
 # Program to show CD-ROM device information
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
@@ -19,6 +19,7 @@
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 $: << File.dirname(__FILE__) + '/../lib/cdio'
+$: << File.dirname(__FILE__) + '/../lib'
 require "cdio"
 
 # Return sorted keys of a dictionary.

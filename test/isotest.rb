@@ -1,11 +1,12 @@
 #!/usr/bin/env ruby
-# $Id: isotest.rb,v 1.2 2006/11/29 10:29:00 rocky Exp $
+# $Id: isotest.rb,v 1.3 2006/12/02 13:39:22 rocky Exp $
 # Unit test for iso9660
 
 # Test some low-level ISO9660 routines
 # This is basically the same thing as libcdio's testiso9660.c
 
 require "test/unit"
+$: << File.dirname(__FILE__) + '/../lib'
 $: << File.dirname(__FILE__) + '/../lib/cdio'
 $: << File.dirname(__FILE__) + '/../lib/iso9660'
 require "iso9660"

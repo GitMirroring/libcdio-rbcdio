@@ -1,10 +1,11 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.8 2006/12/02 04:16:25 rocky Exp $
+# $Id: cdiotest.rb,v 1.9 2006/12/02 13:39:22 rocky Exp $
 
 # Unit test for cdio
 #
 require "test/unit"
 $: << File.dirname(__FILE__) + '/../lib/cdio'
+$: << File.dirname(__FILE__) + '/../lib'
 require "cdio"
 
 class CdioTests < Test::Unit::TestCase

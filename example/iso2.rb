@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: iso2.rb,v 1.2 2006/11/29 01:43:28 rocky Exp $
+#$Id: iso2.rb,v 1.3 2006/12/02 13:39:21 rocky Exp $
 #
 #  Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #  
@@ -24,6 +24,7 @@
 # use in the extraction. Otherwise a compiled in default ISO 9660
 # image name (that comes with the libcdio distribution) will be used.
 
+$: << File.dirname(__FILE__) + '/../lib'
 $: << File.dirname(__FILE__) + '/../lib/cdio'
 $: << File.dirname(__FILE__) + '/../lib/iso9660'
 

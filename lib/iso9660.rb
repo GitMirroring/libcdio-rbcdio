@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#    $Id: iso9660.rb,v 1.5 2006/12/03 03:15:55 rocky Exp $
+# $Id: iso9660.rb,v 1.6 2006/12/03 03:20:29 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -78,7 +78,7 @@ end
 # have no more than 8 characters in a directory component 
 # which is separated by a /, and consist of only DCHARs. 
 #
-# true is returned if path is valid."""
+# true is returned if path is valid.
 def dirname_valid?(path)
     return Rubyiso9660::dirname_valid?(path)
 end
@@ -143,8 +143,8 @@ end
 
 # Take path and a version number and turn that into a ISO-9660
 # pathname.  (That's just the pathname followed by ';' and the version
-# number. For example, mydir/file.ext -> MYDIR/FILE.EXT;1 for version
-# 1. The resulting ISO-9660 pathname is returned.
+# number. For example, mydir/file.ext -> MYDIR/FILE.EXT;1 for version 1.
+# The resulting ISO-9660 pathname is returned.
 def pathname_isofy(path, version=1)
     return Rubyiso9660::pathname_isofy(path, version)
 end
@@ -241,7 +241,7 @@ class ISO9660
         # 
         # Close previously opened ISO 9660 image and free resources
         # associated with ISO9660.  Call this when done using using
-        # an ISO 9660 image."""
+        # an ISO 9660 image.
         def close()
             if @iso9660
                 Rubyiso9660::close(@iso9660)
@@ -269,7 +269,7 @@ class ISO9660
         # Returns: id
         #    
         # Get the application ID stored in the Primary Volume Descriptor.
-        # nil is returned if there is some problem."""
+        # nil is returned if there is some problem.
         def application_id()
             return Rubyiso9660::ifs_get_application_id(@iso9660)
         end
@@ -277,7 +277,7 @@ class ISO9660
         # Returns: id
         # 
         # Get the preparer ID stored in the Primary Volume Descriptor.
-        # nil is returned if there is some problem."""
+        # nil is returned if there is some problem.
         def preparer_id()
             return Rubyiso9660::ifs_get_preparer_id(@iso9660)
         end
@@ -293,7 +293,7 @@ class ISO9660
         # Returns: lsn
         #    
         #    Get the Root LSN stored in the Primary Volume Descriptor.
-        #    nil is returned if there is some problem."""
+        #    nil is returned if there is some problem.
         def root_lsn()
             return Rubyiso9660::ifs_get_root_lsn(@iso9660)
         end
@@ -310,7 +310,7 @@ class ISO9660
         # Returns; id
         #    
         # Get the Volume ID stored in the Primary Volume Descriptor.
-        # nil is returned if there is some problem."""
+        # nil is returned if there is some problem.
         def volume_id()
             return Rubyiso9660::ifs_get_volume_id(@iso9660)
         end
@@ -318,7 +318,7 @@ class ISO9660
         # Returns: id
         #    
         # Get the Volume ID stored in the Primary Volume Descriptor.
-        # nil is returned if there is some problem."""
+        # nil is returned if there is some problem.
         def volumeset_id()
             return Rubyiso9660::ifs_get_volumeset_id(@iso9660)
         end
@@ -376,7 +376,7 @@ class ISO9660
         # Read the Super block of an ISO 9660 image but determine
         # framesize and datastart and a possible additional
         # offset. Generally here we are not reading an ISO 9660 image
-        # but a CD-Image which contains an ISO 9660 filesystem."""
+        # but a CD-Image which contains an ISO 9660 filesystem.
         def read_fuzzy_superblock(iso_mask=Rubyiso9660::EXTENSION_NONE,
                                   fuzz=20)
             if fuzz.class != Fixnum

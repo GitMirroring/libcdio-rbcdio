@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.13 2006/12/03 03:15:55 rocky Exp $
+# $Id: cdio.rb,v 1.14 2006/12/03 03:57:49 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -165,7 +165,7 @@ end
 #    Returns: [device1, device2, ...]
 #
 #    Get an list of device names.
-def devices(driver_id=nil)
+def devices(driver_id=Rubycdio::DRIVER_UNKNOWN)
     return Rubycdio::get_devices(driver_id)
 end
 
@@ -177,7 +177,7 @@ end
 #    often one wants to get a drive name and then *open* it
 #    afterwards. Giving the driver back facilitates this, and speeds things
 #    up for libcdio as well.
-def devices_ret(driver_id=nil)
+def devices_ret(driver_id=Rubycdio::DRIVER_UNKNOWN)
   devices = Rubycdio::get_devices_ret(driver_id)
 end
 
@@ -523,7 +523,7 @@ class Device
   
   # Returns: String
   #   
-  # Get disc mode - the kind of CD (CD-DA, CD-ROM mode 1, CD-MIXED, etc.
+  # Get disc mode - the kind of CD (CD-DA, CD-ROM mode 1, CD-MIXED, ...)
   # that we've got. The notion of 'CD' is extended a little to include
   # DVD's.
   def disc_mode()
@@ -665,20 +665,20 @@ class Device
   
   # Returns: track 
   #    
-  #    Return a track object for the given track number.
+  # Return a track object for the given track number.
   def track(track_num)
     return Track.new(@cd, track_num)
   end
   
   # Returns: track
   #    
-  #    Find the track which contains lsn.
-  #    nil is returned if the lsn outside of the CD or
-  #    if there was some error. 
+  # Find the track which contains lsn.
+  # nil is returned if the lsn outside of the CD or
+  # if there was some error. 
   #    
-  #    If the lsn is before the pregap of the first track,
-  #    A track object with a 0 track is returned.
-  #    Otherwise we return the track that spans the lsn.
+  # If the lsn is before the pregap of the first track,
+  # A track object with a 0 track is returned.
+  # Otherwise we return the track that spans the lsn.
   def track_for_lsn(lsn)
     track = Rubycdio::get_last_track_num(@cd)
     if track == Rubycdio::INVALID_TRACK:
@@ -688,21 +688,18 @@ class Device
   end
   
   # Returns: Fixnum
-  #     Reposition read offset
-  #    Similar to (if not the same as) libc's fseek()
+  # Reposition read offset
+  # Similar to (if not the same as) libc's fseek()
   #    
-  #    cdio is object to get adjested, offset is amount to seek and 
-  #    whence is like corresponding parameter in libc's lseek, e.g. 
-  #    it should be SEEK_SET or SEEK_END.
+  # cdio is object to get adjested, offset is amount to seek and 
+  # whence is like corresponding parameter in libc's lseek, e.g. 
+  # it should be SEEK_SET or SEEK_END.
   #    
-  #    the offset is returned or -1 on error.
+  # the offset is returned or -1 on error.
   def lseek(offset, whence)
     return Rubycdio::lseek(@cd, offset, whence)
   end
   
-  # open(source=nil, driver_id=Rubycdio::DRIVER_UNKNOWN,
-  #      access_mode=nil)
-  #        
   # Sets up to read from place specified by source, driver_id and
   # access mode. This should be called before using any other routine
   # except those that act on a CD-ROM drive by name. 

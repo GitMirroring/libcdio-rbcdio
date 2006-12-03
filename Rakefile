@@ -1,5 +1,4 @@
 require 'rubygems'
-require 'rake/gempackagetask'
 require 'rake/rdoctask'
 
 SO_NAME = "rubcdio.so"
@@ -22,10 +21,10 @@ FILES = FileList[
   'lib/Makefile',
   'lib/cdio.rb',
   'lib/iso9660.rb',
-  'swig/*',
-  'test/*'
+  'swig/*'
 ]
 
+require 'rake/gempackagetask'
 # Default GEM Specification
 default_spec = Gem::Specification.new do |spec|
   spec.name = "rbcdio"
@@ -51,6 +50,7 @@ EOF
   spec.extensions = ["lib/cdio/extconf.rb", "lib/iso9660/extconf.rb"]
   spec.autorequire = "rubycdio"
   spec.files = FILES.to_a  
+  spec.test_files = FileList['tests/**/*']
 
   spec.required_ruby_version = '>= 1.8.2'
   spec.date = DateTime.now
@@ -62,7 +62,7 @@ end
 
 # Rake task to build the default package
 Rake::GemPackageTask.new(default_spec) do |pkg|
-  pkg.need_tar = true
+  pkg.need_zip = true
   pkg.need_tar = true
 end
 
@@ -128,3 +128,10 @@ Rake::RDocTask.new("rdoc") do |rdoc|
                            'example/README',
                            'README')
 end
+# ---------  Regression tests ------
+desc "Run regression tests"
+old_dir=Dir.pwd
+Dir.chdir("test")
+sh "rake test"
+Dir.chdir(old_dir)
+

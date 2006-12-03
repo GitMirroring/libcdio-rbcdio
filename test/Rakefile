@@ -1,3 +1,4 @@
+task :default => [:test]
 # ---------  Regression tests ------
 require 'rake/testtask'
 desc "Run regression tests"

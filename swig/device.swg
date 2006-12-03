@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: device.swg,v 1.8 2006/12/03 00:14:04 rocky Exp $
+    $Id: device.swg,v 1.9 2006/12/03 00:20:03 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -325,8 +325,6 @@ have_driver (unsigned int driver_id)
 %feature("autodoc", 
 "ATAPI?(CdIo_t *p_cdio)->bool
 return True if CD-ROM understand ATAPI commands.");
-%typemap(out) bool have_ATAPI
- "$result = ($1 != 0) ? Qtrue : Qfalse;";
 %inline %{
 /*! True if CD-ROM understand ATAPI commands. */
 bool 
@@ -363,8 +361,7 @@ nil if not a CUE file.");
 buf_t cdio_is_cuefile(const char *cue_name);
 
 %rename is_device "device?";
-%typemap(out) bool device?
- "$result = ($1 != 0) ? Qtrue : Qfalse;";
+
 bool cdio_is_device(const char *psz_source, 
 	       driver_id_t driver_id=DRIVER_UNKNOWN);
 
@@ -388,8 +385,6 @@ is_device(const char *psz_source, driver_id_t driver_id)
 bool cdio_is_device(const char *psz_source, 
 		    driver_id_t driver_id=DRIVER_UNKNOWN);
 
-%typemap(out) bool is_nrg
-"$result = ($1 != 0) ? Qtrue : Qfalse;";
 %rename cdio_is_nrg "nrg?";
 %feature("autodoc",
 "nrg?(cue_name)->bool
@@ -397,8 +392,6 @@ bool cdio_is_device(const char *psz_source,
 Determine if nrg_name is a Nero CD disc image");
 bool cdio_is_nrg(const char *nrg_name);
 
-%typemap(out) bool is_tocfile
-"$result = ($1 != 0) ? Qtrue : Qfalse;";
 %rename cdio_is_tocfile "tocfile?";
 %feature("autodoc",
 "tocfile?(tocfile_name)->bool

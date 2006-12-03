@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: track.swg,v 1.3 2006/12/03 00:14:04 rocky Exp $
+    $Id: track.swg,v 1.4 2006/12/03 00:20:03 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -87,8 +87,6 @@ for error.  Not meaningful if track is not an audio track.");
 int cdio_get_track_channels(const CdIo_t *p_cdio, track_t i_track);
 
 %rename cdio_get_track_copy_permit "track_copy_permit?";
-%typemap(out) bool "track_copy_permit?"
- "$result = ($1 != 0) ? Qtrue : Qfalse;";
 %feature("autodoc",
 "copy_permit?(cdio, track)->bool
 
@@ -113,8 +111,6 @@ XA data (green, mode2 form2). That is track begins:
 12     4      -  8
     
 FIXME: there's gotta be a better design for this and get_track_format?");
-%typemap(out) bool "track_green?"
- "$result = ($1 != 0) ? Qtrue : Qfalse;";
 bool cdio_get_track_green(const CdIo_t *p_cdio, track_t i_track);
 
 %rename cdio_get_track_last_lsn  get_track_last_lsn;

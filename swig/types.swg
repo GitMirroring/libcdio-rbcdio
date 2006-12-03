@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: types.swg,v 1.1 2006/11/13 05:13:33 rocky Exp $
+    $Id: types.swg,v 1.2 2006/12/03 00:20:03 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@cpan.org>
 
@@ -60,3 +60,6 @@ typedef unsigned int cdio_drive_misc_cap_t;
 %constant long int ISO_BLOCKSIZE     = CDIO_CD_FRAMESIZE;
 %constant long int M2F2_SECTOR_SIZE  = M2F2_SECTOR_SIZE; 
 %constant long int M2RAW_SECTOR_SIZE = M2RAW_SECTOR_SIZE;
+
+%typemap(out) bool 
+"$result = ($1 != 0) ? Qtrue : Qfalse;";

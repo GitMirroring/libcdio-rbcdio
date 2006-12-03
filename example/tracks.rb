@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: tracks.rb,v 1.4 2006/12/03 00:14:04 rocky Exp $
+#$Id: tracks.rb,v 1.5 2006/12/03 01:19:49 rocky Exp $
 # Program to show CD information
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
@@ -64,16 +64,13 @@ if mcn
 end
     
 puts "%3s: %-6s  %s" % ["#", "LSN", "Format"]
-i=first_track
-while (i <= last_track):
+for i in first_track .. last_track
     begin 
         t = d.track(i)
         puts "%3d: %06u  %-6s %s"  % [t.track, t.lsn(), t.msf(), t.format()]
     rescue TrackError
     end
-    i += 1
 end
 
-puts "%3X: %06u  leadout" \
-      % [Rubycdio::CDROM_LEADOUT_TRACK, d.disc_last_lsn()]
+puts "%3X: %06u  leadout" % [Rubycdio::CDROM_LEADOUT_TRACK, d.disc_last_lsn()]
 d.close()

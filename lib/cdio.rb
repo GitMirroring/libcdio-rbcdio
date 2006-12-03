@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.11 2006/12/03 00:14:04 rocky Exp $
+# $Id: cdio.rb,v 1.12 2006/12/03 01:19:49 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -45,7 +45,7 @@
 #
 # This is an Ruby interface to the GNU CD Input and Control library,
 # <tt>libcdio</tt>, written in C. The library encapsulates CD-ROM reading
-# and control. Perl programs wishing to be oblivious of the OS- and
+# and control. Ruby programs wishing to be oblivious of the OS- and
 # device-dependent properties of a CD-ROM can use this library.
 #
 # 
@@ -490,7 +490,7 @@ class Device
     return Rubycdio::get_arg(@cd, key)
   end
   
-  # return: str
+  # return: String
   # 
   # Get the default CD device.
   # If we haven't initialized a specific device driver), 
@@ -518,7 +518,7 @@ class Device
     return lsn
   end
   
-  # return: str
+  # return: String
   #   
   # Get disc mode - the kind of CD (CD-DA, CD-ROM mode 1, CD-MIXED, etc.
   # that we've got. The notion of 'CD' is extended a little to include
@@ -630,7 +630,7 @@ class Device
     return Track.new(@cd, track)
   end
   
-  # return: str
+  # return: String
   # 
   # Get the media catalog number (MCN) from the CD.
   def mcn()
@@ -810,8 +810,22 @@ class Device
   end
 end # Device
 
-# = class Track
-# CD Input and control track class
+# = CD Input and control track class
+#
+# == SYNOPSIS
+#
+#   require "cdio"
+#   d = Device.new("/dev/cdrom")
+#   t = d.first_track()
+#   first_track = t.track
+#   num_tracks  = d.num_tracks()
+#   last_track  = first_track+num_tracks-1
+#   for i in first_track .. last_track
+#      t = d.track(i)
+#      puts "%3d: %06u  %-6s %s"  % [t.track, t.lsn(), t.msf(), t.format()]
+#   end
+#   puts "%3X: %06u  leadout" % [Rubycdio::CDROM_LEADOUT_TRACK, d.disc_last_lsn()]
+#
 class Track
   
   attr_accessor :track
@@ -936,7 +950,7 @@ class Track
   # greater than 0, usually 1.
   # 
   # A TrackError exception is raised on error.
-    def track_sec_count()
+    def sec_count()
         sec_count = Rubycdio::get_track_sec_count(@device, @track)
         if sec_count == 0
             raise TrackError

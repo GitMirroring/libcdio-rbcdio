@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#    $Id: iso9660.rb,v 1.3 2006/12/03 01:19:49 rocky Exp $
+#    $Id: iso9660.rb,v 1.4 2006/12/03 01:28:02 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -503,19 +503,16 @@ class ISO9660
         end
     
         
-        # readdir(dirname)->[LSN, size, sec_size, filename, XA, is_dir]
-        #    
         # Read path (a directory) and return a list of iso9660 stat
         # references
         #    
-        #  Each item of @iso_stat is a hash reference which contains
+        #  Each item of a hash which contains
         #
-        #  * LSN       - the Logical sector number (an integer)
+        #  * lsn       - the Logical sector number (an integer)
         #  * size      - the total size of the file in bytes
         #  * sec_size  - the number of sectors allocated
         #  * filename  - the file name of the statbuf entry
-        #  * XA        - if the file has XA attributes; 0 if not
-        #  * is_dir    - 1 if a directory; 0 if a not;
+        #  * is_dir    - 2 if a directory; 0 if a not;
         #    
         #  FIXME: If you look at iso9660.h you'll see more fields, such as for
         #  Rock-Ridge specific fields or XA specific fields. Eventually these

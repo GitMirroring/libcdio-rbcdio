@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: iso9660.rb,v 1.6 2006/12/03 03:20:29 rocky Exp $
+# $Id: iso9660.rb,v 1.7 2006/12/03 04:51:02 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -266,7 +266,7 @@ class ISO9660
             return Rubyiso9660::ifs_find_lsn(@iso9660, lsn)
         end
 
-        # Returns: id
+        # Returns: String (id)
         #    
         # Get the application ID stored in the Primary Volume Descriptor.
         # nil is returned if there is some problem.
@@ -274,7 +274,7 @@ class ISO9660
             return Rubyiso9660::ifs_get_application_id(@iso9660)
         end
 
-        # Returns: id
+        # Returns: String (id)
         # 
         # Get the preparer ID stored in the Primary Volume Descriptor.
         # nil is returned if there is some problem.
@@ -282,7 +282,7 @@ class ISO9660
             return Rubyiso9660::ifs_get_preparer_id(@iso9660)
         end
         
-        # Returns: id
+        # Returns: String (id)
         #    
         # Get the publisher ID stored in the Primary Volume Descriptor.
         # nil is returned if there is some problem.
@@ -290,7 +290,7 @@ class ISO9660
             return Rubyiso9660::ifs_get_publisher_id(@iso9660)
         end
     
-        # Returns: lsn
+        # Returns: Fixnum (lsn)
         #    
         #    Get the Root LSN stored in the Primary Volume Descriptor.
         #    nil is returned if there is some problem.
@@ -298,7 +298,7 @@ class ISO9660
             return Rubyiso9660::ifs_get_root_lsn(@iso9660)
         end
         
-        # Returns: id
+        # Returns: String (id)
         #    
         # Get the Volume ID stored in the Primary Volume Descriptor.
         # nil is returned if there is some problem.
@@ -307,7 +307,7 @@ class ISO9660
             return Rubyiso9660::ifs_get_system_id(@iso9660)
         end
 
-        # Returns; id
+        # Returns; String (id)
         #    
         # Get the Volume ID stored in the Primary Volume Descriptor.
         # nil is returned if there is some problem.
@@ -315,7 +315,7 @@ class ISO9660
             return Rubyiso9660::ifs_get_volume_id(@iso9660)
         end
           
-        # Returns: id
+        # Returns: String (id)
         #    
         # Get the Volume ID stored in the Primary Volume Descriptor.
         # nil is returned if there is some problem.

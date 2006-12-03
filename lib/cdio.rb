@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.14 2006/12/03 03:57:49 rocky Exp $
+# $Id: cdio.rb,v 1.15 2006/12/03 04:51:02 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -964,11 +964,6 @@ class Track
     # 12     4      -  8
     def green?()
       return Rubycdio::track_green?(@device, @track)
-    end
-
-    # Set a new track number.
-    def track=(track_num)
-      @track = track_num
     end
 
   end # Track

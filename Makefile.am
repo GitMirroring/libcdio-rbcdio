@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.15 2006/12/03 03:30:09 rocky Exp $
+#   $Id: Makefile.am,v 1.16 2006/12/03 04:51:02 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -44,6 +44,7 @@ ISO_SRC = $(top_srcdir)/swig/rubyiso9660.swg  \
 
 TEST_FILES =              \
 	test/Makefile     \
+	test/Rakefile     \
 	test/cdda.bin     \
 	test/cdda.cue     \
 	test/cdda.cue     \
@@ -81,10 +82,6 @@ EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(ISO_SRC) $(ISO_C) $(CDIO_EXTCONF) \
              $(ISO_EXTCONF) lib/Makefile lib/cdio.rb lib/iso9660.rb \
              VERSION.in VERSION
 
-dist-hook:
-	-rm $(top_distdir)/cdio.py $(top_distdir)/rubycdio.rb
-
-
 .PHONY: test check ChangeLog doc rdoc, doc, rerdoc
 
 all-am: $(RUBYCDIO) $(RUBYISO9660)
@@ -115,9 +112,7 @@ $(ISO_C): $(ISO_SRC)
 
 check: test
 test: test/cdiotest.rb test/isotest.rb $(RUBYCDIO) $(RUBYISO9660)
-	(cd test && $(RUBY) cdiotest.rb --verbose)
-	(cd test && $(RUBY) isotest.rb --verbose)
-	(cd test && $(RUBY) isocopy.rb --verbose)
+	(cd test && rake test)
 
 clean-generic: 
 	-rm $(CDIO_C) $(ISO_C) $(CDIO_OBJ) $(ISO_OBJ) \

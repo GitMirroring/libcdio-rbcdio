@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: track.swg,v 1.2 2006/11/13 21:44:31 rocky Exp $
+    $Id: track.swg,v 1.3 2006/12/03 00:14:04 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -86,15 +86,16 @@ Return number of channels in track: 2 or 4; -2 if implemented or -1
 for error.  Not meaningful if track is not an audio track.");
 int cdio_get_track_channels(const CdIo_t *p_cdio, track_t i_track);
 
-%rename cdio_get_track_copy_permit get_track_copy_permit;
+%rename cdio_get_track_copy_permit "track_copy_permit?";
+%typemap(out) bool "track_copy_permit?"
+ "$result = ($1 != 0) ? Qtrue : Qfalse;";
 %feature("autodoc",
-"get_copy_permit(cdio, track)->int
+"copy_permit?(cdio, track)->bool
 
 Return copy protection status on a track. Is this meaningful 
 not an audio track?
 ");
-track_flag_t cdio_get_track_copy_permit(const CdIo_t *p_cdio, 
-					 track_t i_track);
+bool cdio_get_track_copy_permit(const CdIo_t *p_cdio, track_t i_track);
 
 %feature("autodoc",
 "get_track_format(cdio, track)->format
@@ -112,6 +113,8 @@ XA data (green, mode2 form2). That is track begins:
 12     4      -  8
     
 FIXME: there's gotta be a better design for this and get_track_format?");
+%typemap(out) bool "track_green?"
+ "$result = ($1 != 0) ? Qtrue : Qfalse;";
 bool cdio_get_track_green(const CdIo_t *p_cdio, track_t i_track);
 
 %rename cdio_get_track_last_lsn  get_track_last_lsn;

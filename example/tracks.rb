@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: tracks.rb,v 1.3 2006/12/02 13:39:21 rocky Exp $
+#$Id: tracks.rb,v 1.4 2006/12/03 00:14:04 rocky Exp $
 # Program to show CD information
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
@@ -38,27 +38,27 @@ else
     end
 end
 
-t = d.get_first_track()
+t = d.first_track()
 if not t
     puts "Problem getting first track"
     exit(2)
 end
 
 first_track = t.track
-num_tracks  = d.get_num_tracks()
+num_tracks  = d.num_tracks()
 last_track  = first_track+num_tracks-1
 
 begin
-    last_session = d.get_last_session()
+    last_session = d.last_session()
     puts "CD-ROM %s has %d track(s) and %d session(s)." % 
-    [d.get_device(), d.get_num_tracks(), last_session]
+    [d.device(), d.num_tracks(), last_session]
 rescue DriverUnsupportedError:
-    puts "CD-ROM %s has %d track(s). " % [d.get_device(), d.get_num_tracks()]
+    puts "CD-ROM %s has %d track(s). " % [d.device(), d.num_tracks()]
 end
 
-puts "Track format is %s." %  d.get_disc_mode()
+puts "Track format is %s." %  d.disc_mode()
 
-mcn = d.get_mcn()
+mcn = d.mcn()
 if mcn
     puts "Media Catalog Number: %s" % mcn 
 end
@@ -67,14 +67,13 @@ puts "%3s: %-6s  %s" % ["#", "LSN", "Format"]
 i=first_track
 while (i <= last_track):
     begin 
-        t = d.get_track(i)
-        puts "%3d: %06u  %-6s %s"  % [t.track, t.get_lsn(),
-                                      t.get_msf(), t.get_format()]
+        t = d.track(i)
+        puts "%3d: %06u  %-6s %s"  % [t.track, t.lsn(), t.msf(), t.format()]
     rescue TrackError
     end
     i += 1
 end
 
 puts "%3X: %06u  leadout" \
-      % [Rubycdio::CDROM_LEADOUT_TRACK, d.get_disc_last_lsn()]
+      % [Rubycdio::CDROM_LEADOUT_TRACK, d.disc_last_lsn()]
 d.close()

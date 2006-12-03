@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.10 2006/12/02 13:39:21 rocky Exp $
+# $Id: cdio.rb,v 1.11 2006/12/03 00:14:04 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -18,6 +18,8 @@
 #    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
 #    02110-1301 USA.
 #
+# Author::    Rocky Bernstein  (mailto:rocky@gnu.org)
+#
 # = cdio
 # Module for CD Input and Control library.
 # == SYNOPSIS
@@ -25,10 +27,10 @@
 # The CD Input and Control library (pycdio) encapsulates CD-ROM
 # reading and control. Applications wishing to be oblivious of the OS-
 # and device-dependent properties of a CD-ROM can use this library.
-
+#
 #     require "cdio'
 # 
-#     cd_drives = get_devices(Rubycdio::DRIVER_DEVICE)
+#     cd_drives = devices(Rubycdio::DRIVER_DEVICE)
 #     for drive in cd_drives
 #        puts "Drive %s" % drive
 #     end
@@ -99,7 +101,7 @@ end
 
 def read_mode2blocksize()
   return {
-    Rubycdio::READ_MODE_AUDIO => Rubycdio::CD_FRAMESIZE_RAW,
+    Rubycdio::READ_MODE_AUDIO =>  Rubycdio::CD_FRAMESIZE_RAW,
     Rubycdio::READ_MODE_M1F1  =>  Rubycdio::M2RAW_SECTOR_SIZE,
     Rubycdio::READ_MODE_M1F2  =>  Rubycdio::CD_FRAMESIZE,
     Rubycdio::READ_MODE_M2F1  =>  Rubycdio::M2RAW_SECTOR_SIZE,
@@ -153,14 +155,14 @@ end
 #    
 #    nil is returned as the device if we couldn't get a default
 #    device.
-def get_default_device_driver(driver_id=Rubycdio::DRIVER_DEVICE)
+def default_device_driver(driver_id=Rubycdio::DRIVER_DEVICE)
   return Rubycdio::get_default_device_driver(driver_id)
 end
 
 #    return: [device1, device2, ...]
 #
 #    Get an list of device names.
-def get_devices(driver_id=nil)
+def devices(driver_id=nil)
     return Rubycdio::get_devices(driver_id)
 end
 
@@ -172,7 +174,7 @@ end
 #    often one wants to get a drive name and then *open* it
 #    afterwards. Giving the driver back facilitates this, and speeds things
 #    up for libcdio as well.
-def get_devices_ret(driver_id=nil)
+def devices_ret(driver_id=nil)
   devices = Rubycdio::get_devices_ret(driver_id)
 end
 
@@ -190,7 +192,7 @@ end
 #    default device.  It is also possible to return a non NULL but after
 #    dereferencing the the value is NULL. This also means nothing was
 #    found.
-def get_devices_with_cap(capabilities, any=false)
+def devices_with_cap(capabilities, any=false)
   return Rubycdio::get_devices_with_cap(capabilities, any)
 end
 
@@ -200,7 +202,7 @@ end
 #    as well. This is because often one wants to search for kind of drive
 #    and then *open* it afterwards. Giving the driver back facilitates this,
 #    and speeds things up for libcdio as well.
-def get_devices_with_cap_ret(capabilities, any=false)
+def devices_with_cap_ret(capabilities, any=false)
   return Rubycdio::get_devices_with_cap_ret(capabilities, any)
 end
 
@@ -481,10 +483,10 @@ class Device
     Rubycdio::eject_media_drive(drive)
   end
   
-  # return: string
+  # return: String
 
   # Get the value associatied with key.
-  def get_arg(key)
+  def arg(key)
     return Rubycdio::get_arg(@cd, key)
   end
   
@@ -496,19 +498,19 @@ class Device
   # In some situations of drivers or OS's we can't find a CD device if
   # there is no media in it and it is possible for this routine to return
   # nil even though there may be a hardware CD-ROM.
-  def get_device()
+  def device()
     if @cd 
       return Rubycdio::get_arg(@cd, "source")
     end
     return Rubycdio::get_device(@cd)
   end
   
-  # return: int
+  # return: Fixnum
   # 
   # Get the LSN of the end of the CD
   # 
   # DriverError and IOError may raised on error.
-  def get_disc_last_lsn()
+  def disc_last_lsn()
     lsn = Rubycdio::get_disc_last_lsn(@cd)
     if lsn == Rubycdio::INVALID_LSN:
         raise DriverError 
@@ -521,7 +523,7 @@ class Device
   # Get disc mode - the kind of CD (CD-DA, CD-ROM mode 1, CD-MIXED, etc.
   # that we've got. The notion of 'CD' is extended a little to include
   # DVD's.
-  def get_disc_mode()
+  def disc_mode()
     if not @cd then return "Uninitialized Device" end
     return Rubycdio::get_disc_mode(@cd)
   end
@@ -540,14 +542,14 @@ class Device
   # device if there is no media in it. In this situation
   # capabilities will show up as empty even though there is a
   # hardware CD-ROM.
-  def get_drive_cap()
+  def drive_cap()
     b_read_cap, b_write_cap, b_misc_cap = Rubycdio::get_drive_cap(@cd)
     return [convert_drive_cap_read(b_read_cap),
             convert_drive_cap_write(b_write_cap),
             convert_drive_cap_misc(b_misc_cap)]
   end
   
-  def get_drive_cap_dev(device=nil)
+  def drive_cap_dev(device=nil)
     #---
     ### FIXME: combine into above by testing on the type of device.
     #+++
@@ -558,12 +560,12 @@ class Device
             convert_drive_cap_misc(b_misc_cap)]
   end
   
-  # return: string
+  # return: String
   #        
   # return a string containing the name of the driver in use.
   #        
   # An IOError exception is raised on error.
-  def get_driver_name()
+  def driver_name()
     if not @cd then raise DriverUninitError end
     return Rubycdio::get_driver_name(@cd)
   end
@@ -573,7 +575,7 @@ class Device
   # Return the driver id of the driver in use.
   # if object has not been initialized or is nil,
   # return Rubycdio::DRIVER_UNKNOWN.
-  def get_driver_id()
+  def driver_id()
     return Rubycdio::get_driver_id(@cd)
   end
   
@@ -581,7 +583,7 @@ class Device
   #
   # return a Track object of the first track. nil is returned 
   # if there was a problem.
-  def get_first_track()
+  def first_track()
     track = Rubycdio::get_first_track_num(@cd)
     if track == Rubycdio::INVALID_TRACK
       return nil
@@ -592,7 +594,7 @@ class Device
   # return: {"vendor"=>??, "model"=>??, "release"=>??}
   #
   # Get the CD-ROM hardware info via a SCSI MMC INQUIRY command.
-  def get_hwinfo()
+  def hwinfo()
     return Rubycdio::get_hwinfo(@cd)
   end
   
@@ -601,16 +603,16 @@ class Device
   # Return the Joliet level recognized for cdio.  This only makes
   # sense for something that has an ISO-9660 filesystem.
 
-  def get_joliet_level()
+  def joliet_level()
     return Rubycdio::get_joliet_level(@cd)
   end
   
-  # return: int
+  # return: Fixnum
 
   # Get the LSN of the first track of the last session of on the CD.
   # An exception is thrown on error.
 
-  def get_last_session()
+  def last_session()
     drc, session = Rubycdio::get_last_session(@cd)
     __possibly_raise_exception__(drc)
     return session
@@ -620,7 +622,7 @@ class Device
   #
   # return a Track object of the first track. nil is returned 
   # if there was a problem.
-  def get_last_track()
+  def last_track()
     track = Rubycdio::get_last_track_num(@cd)
     if track == Rubycdio::INVALID_TRACK
       return nil
@@ -631,7 +633,7 @@ class Device
   # return: str
   # 
   # Get the media catalog number (MCN) from the CD.
-  def get_mcn()
+  def mcn()
     return Rubycdio::get_mcn(@cd)
   end
 
@@ -646,11 +648,11 @@ class Device
     raise DeviceException
   end
   
-  # return: int
+  # return: Fixnum
   #    
   # Return the number of tracks on the CD. 
   # A TrackError or IOError exception may be raised on error.
-  def get_num_tracks()
+  def num_tracks()
     track = Rubycdio::get_num_tracks(@cd)
     if track == Rubycdio::INVALID_TRACK
         raise TrackError
@@ -661,7 +663,7 @@ class Device
   # return: track 
   #    
   #    Return a track object for the given track number.
-  def get_track(track_num)
+  def track(track_num)
     return Track.new(@cd, track_num)
   end
   
@@ -674,7 +676,7 @@ class Device
   #    If the lsn is before the pregap of the first track,
   #    A track object with a 0 track is returned.
   #    Otherwise we return the track that spans the lsn.
-  def get_track_for_lsn(lsn)
+  def track_for_lsn(lsn)
     track = Rubycdio::get_last_track_num(@cd)
     if track == Rubycdio::INVALID_TRACK:
         return nil
@@ -682,7 +684,7 @@ class Device
     return Track.new(@cd, track)
   end
   
-  # return: int
+  # return: Fixnum
   #     Reposition read offset
   #    Similar to (if not the same as) libc's fseek()
   #    
@@ -832,10 +834,10 @@ class Track
   
   # return: Fixnum
   #     
-  # Return number of channels in track: 2 or 4
+  # Return number of channels in track: 2 or 4.
   # Not meaningful if track is not an audio track.
   # An exception can be raised on error.
-  def get_audio_channels()
+  def audio_channels()
     channels = Rubycdio::get_track_channels(@device, @track)
     if -2 == channels
       raise DriverUnsupportedError
@@ -846,30 +848,26 @@ class Track
     end
   end
   
-  # return: int
+  # return: bool
   #
   # Return copy protection status on a track. Is this meaningful 
   # not an audio track?
-  def get_copy_permit()
-    if Rubycdio::get_track_copy_permit(@device, @track):
-        return "OK"
-    else
-      return "no"
-    end
+  def copy_permit?()
+    return Rubycdio::track_copy_permit?(@device, @track)
   end
   
-  # return: format (string)
+  # return: format (String)
   #
   # Get the format (e.g. 'audio', 'mode2', 'mode1') of track. 
-  def get_format()
+  def format()
     return Rubycdio::get_track_format(@device, @track)
   end
   
   # return: Fixnum (lsn)
   #      
-  # Return the ending LSN for a track 
+  # Return the ending LSN for a track.
   # A TrackError or IOError exception may be raised on error.
-  def get_last_lsn()
+  def last_lsn()
     lsn = Rubycdio::get_track_last_lsn(@device, @track)
     if lsn == Rubycdio::INVALID_LSN
       raise TrackError('Invalid LSN returned')
@@ -881,7 +879,7 @@ class Track
   #
   # Return the starting LBA for a track
   # A TrackError exception is raised on error.
-  def get_lba()
+  def lba()
     lba = Rubycdio::get_track_lba(@device, @track)
     if lba == Rubycdio::INVALID_LBA
       raise TrackError('Invalid LBA returned')
@@ -893,7 +891,7 @@ class Track
   #
   # Return the starting LSN for a track
   # A TrackError exception is raised on error.
-  def get_lsn()
+  def lsn()
     lsn = Rubycdio::get_track_lsn(@device, @track)
     if lsn == Rubycdio::INVALID_LSN:
         raise TrackError('Invalid LSN returned')
@@ -901,23 +899,23 @@ class Track
     return lsn
   end
   
-  # return: string 
+  # return: String 
   # 
   # Return the starting MSF (minutes/secs/frames) for track number track.
   # Track numbers usually start at something greater than 0, usually 1.
   # 
-  # Returns string of the form mm:ss:ff if all good, or string nil on
+  # Returns string of the form <i>mm:ss:ff</i> if all good, or string nil on
   # error.
-  def get_msf()
+  def msf()
     return Rubycdio::get_track_msf(@device, @track)
   end
   
-  # return: string
+  # return: String
   # 
   # Get linear preemphasis status on an audio track.
   # This is not meaningful if not an audio track?
   # A TrackError exception is raised on error.
-  def get_preemphasis()
+  def preemphasis()
         rc = Rubycdio::get_track_preemphasis(@device, @track)
         if rc == Rubycdio::TRACK_FLAG_FALSE:
             return 'none'
@@ -930,7 +928,7 @@ class Track
         end
     end
 
-  # return: fixnum
+  # return: Fixnum
   # 
   # Get the number of sectors between this track an the next.  This
   # includes any pregap sectors before the start of the next track.
@@ -938,7 +936,7 @@ class Track
   # greater than 0, usually 1.
   # 
   # A TrackError exception is raised on error.
-    def get_track_sec_count()
+    def track_sec_count()
         sec_count = Rubycdio::get_track_sec_count(@device, @track)
         if sec_count == 0
             raise TrackError

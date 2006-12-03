@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.9 2006/12/02 13:39:22 rocky Exp $
+# $Id: cdiotest.rb,v 1.10 2006/12/03 00:14:04 rocky Exp $
 
 # Unit test for cdio
 #
@@ -28,20 +28,20 @@ class CdioTests < Test::Unit::TestCase
 
     # Test getting default device
     def test_device_default()
-        result1=get_default_device_driver(Rubycdio::DRIVER_DEVICE)
-        result2=get_default_device_driver()
+        result1=default_device_driver(Rubycdio::DRIVER_DEVICE)
+        result2=default_device_driver()
         assert_equal(result1, result2,
-                         "get_default_device with/out parameters")
+                         "default_device with/out parameters")
         device = Device.new()
-        result2=device.get_device()
+        result2=device.device()
         if result1:
             assert_equal(result1[0], result2)
             # Now try getting device using driver that we got back
             begin 
               device=Device.new(driver_id=result1[1])
-              result1 = device.get_device()
+              result1 = device.device()
               assert_equal(result1, result2,
-                           "get_default_device using driver name")
+                           "default_device using driver name")
             rescue
             end
         end
@@ -52,17 +52,17 @@ class CdioTests < Test::Unit::TestCase
         device = Device.new()
         # No CD or or CD image has been set yet. So these fail
         begin 
-          lsn = device.get_disc_last_lsn()
+          lsn = device.disc_last_lsn()
         rescue IOError
-          assert_equal(true, true, "get_last_lsn() IO Error")
+          assert_equal(true, true, "last_lsn() IO Error")
         rescue DriverError
-          assert_equal(true, true, "get_last_lsn() DriverError")
+          assert_equal(true, true, "last_lsn() DriverError")
         else
-           assert(false, "get_last_lsn() should raise error")
+           assert(false, "last_lsn() should raise error")
         end
-        assert_equal("Uninitialized Device", device.get_disc_mode)
+        assert_equal("Uninitialized Device", device.disc_mode)
         begin
-          track = device.get_num_tracks()
+          track = device.num_tracks()
         rescue IOError
           assert_equal(true, true, "get_num_tracks() IO Error")
         rescue DriverError
@@ -70,11 +70,11 @@ class CdioTests < Test::Unit::TestCase
         rescue TrackError
           assert_equal(true, true, "get_num_tracks() TrackError")
         else
-           assert(false, "get_last_lsn() should raise error")
+           assert(false, "last_lsn() should raise error")
         end
-##        assert_raise(DriverUninitError, device.get_driver_name)
+##        assert_raise(DriverUninitError, device.driver_name)
 ##        assert_raise(DriverUninitError,
-##                          device.get_media_changed)
+##                          device.media_changed)
 ##      assert_raise(IOError, device.open, "***Invalid device***")
     end
 
@@ -102,20 +102,20 @@ class CdioTests < Test::Unit::TestCase
         Dir.chdir('.')
         tocfile="cdda.toc"
         device = Device.new(tocfile, Rubycdio::DRIVER_CDRDAO)
-        hw  = device.get_hwinfo()
+        hw  = device.hwinfo()
         assert_equal(true, hw != nil, "get_hwinfo ok")
         assert_equal('libcdio', hw["vendor"], "get_hwinfo vendor")
         assert_equal('cdrdao', hw["model"], "get_hwinfo cdrdao")
         # Test known values of various access parameters:
         # access mode, driver name via string and via driver_id
         # and cue name
-        result = device.get_arg("access-mode")
+        result = device.arg("access-mode")
         assert_equal(result, 'image', 'get_arg("access_mode")')
-        result = device.get_driver_name()
+        result = device.driver_name()
         assert_equal(result, 'CDRDAO', 'get_driver_name')
-        result = device.get_driver_id()
+        result = device.driver_id()
         assert_equal(result, Rubycdio::DRIVER_CDRDAO, 'get_driver_id')
-        result = device.get_arg("source")
+        result = device.arg("source")
         assert_equal(result, tocfile, 'get_arg("source")')
         result = device.media_changed?
         assert_equal(false, result, "tocfile: media_changed?")
@@ -154,13 +154,13 @@ class CdioTests < Test::Unit::TestCase
         # Test known values of various access parameters:
         # access mode, driver name via string and via driver_id
         # and cue name
-        result = device.get_arg("access-mode")
+        result = device.arg("access-mode")
         assert_equal(result, 'image', 'get_arg("access_mode")')
-        result = device.get_driver_name()
+        result = device.driver_name()
         assert_equal(result, 'BIN/CUE', 'get_driver_name')
-        result = device.get_driver_id()
+        result = device.driver_id()
         assert_equal(result, Rubycdio::DRIVER_BINCUE, 'get_driver_id')
-        result = device.get_arg("cue")
+        result = device.arg("cue")
         assert_equal(result, cuefile, 'get_arg("cue")')
         # Test getting binfile? and cuefile?
         binfile = cuefile? cuefile
@@ -172,7 +172,7 @@ class CdioTests < Test::Unit::TestCase
         assert_equal(true, cuefile2 != nil, "cuefile? binfile")
         result = tocfile? cuefile
         assert_equal(false, result, "tocfile? tocfile")
-        hw  = device.get_hwinfo()
+        hw  = device.hwinfo()
         assert_equal(true, hw != nil, "get_hwinfo ok")
         assert_equal('libcdio', hw["vendor"], "get_hwinfo vendor")
         assert_equal('CDRWIN', hw["model"], "get_hwinfo model")
@@ -196,26 +196,26 @@ class CdioTests < Test::Unit::TestCase
         device = Device.new()
         cuefile="./cdda.cue"
         device.open(cuefile)
-        result = device.get_disc_mode()
+        result = device.disc_mode()
         assert_equal(result, 'CD-DA', 'get_disc_mode')
-        assert_equal(device.get_mcn(), '0000010271955', 'get_mcn')
+        assert_equal(device.mcn(), '0000010271955', 'get_mcn')
         ## FIXME
         ## assert_raise(DriverUnsupportedError,
-        ##             device.get_last_session)
-        # assert_raise(IOError, device.get_joliet_level)
-        result = device.get_num_tracks()
+        ##             device.last_session)
+        # assert_raise(IOError, device.joliet_level)
+        result = device.num_tracks()
         assert_equal(result, 1, 'get_num_tracks')
-        disc_last_lsn = device.get_disc_last_lsn()
+        disc_last_lsn = device.disc_last_lsn()
         assert_equal(disc_last_lsn, 302, 'get_disc_last_lsn')
-        t=device.get_last_track()
-        assert_equal(t.track, 1, 'get_last_track')
-        assert_equal(t.get_last_lsn(), 301, '(track) get_last_lsn')
-        assert_equal(device.get_track_for_lsn(t.get_last_lsn()).track,
+        t=device.last_track()
+        assert_equal(t.track, 1, 'last_track')
+        assert_equal(t.last_lsn(), 301, '(track) last_lsn')
+        assert_equal(device.track_for_lsn(t.last_lsn()).track,
                          t.track)
-        t=device.get_first_track()
+        t=device.first_track()
         assert_equal(t.track, 1, 'get_first_track')
-        assert_equal(t.get_format(), 'audio', 'get_track_format')
-        assert_equal(t.get_msf(), "00:02:00", "get_msf")
+        assert_equal(t.format(), 'audio', 'get_track_format')
+        assert_equal(t.msf(), "00:02:00", "get_msf")
         device.close()
     end
 end

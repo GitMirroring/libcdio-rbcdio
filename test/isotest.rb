@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: isotest.rb,v 1.3 2006/12/02 13:39:22 rocky Exp $
+# $Id: isotest.rb,v 1.4 2006/12/03 00:14:04 rocky Exp $
 # Unit test for iso9660
 
 # Test some low-level ISO9660 routines
@@ -114,13 +114,13 @@ class ISO9660Tests < Test::Unit::TestCase
         iso = ISO9660::IFS::new(image_fname)
         assert(iso != nil, "Opening %s" % image_fname)
 
-        assert_equal(iso.get_application_id(),
+        assert_equal(iso.application_id(),
 "MKISOFS ISO 9660/HFS FILESYSTEM BUILDER & CDRECORD CD-R/DVD CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING",
         "get_application_id()")
 
-        assert_equal(iso.get_system_id(), "LINUX",
+        assert_equal(iso.system_id(), "LINUX",
         "get_system_id() eq 'LINUX'")
-        assert_equal(iso.get_volume_id(), "CDROM",
+        assert_equal(iso.volume_id(), "CDROM",
         "get_volume_id() eq 'CDROM'")
 
         file_stats = iso.readdir('/')
@@ -158,8 +158,8 @@ class ISO9660Tests < Test::Unit::TestCase
 #         import time
 
 #         tm = time.localtime(0)
-#         dtime = pyiso9660.set_dtime(tm[0], tm[1], tm[2], tm[3], tm[4], tm[5])
-#         new_tm =  pyiso9660.get_dtime(dtime, true)
+#         dtime = set_dtime(tm[0], tm[1], tm[2], tm[3], tm[4], tm[5])
+#         new_tm = dtime(dtime, true)
 
 #         ### FIXME Don't know why the discrepancy, but there is an hour
 #         ### difference, perhaps daylight savings time.
@@ -172,13 +172,13 @@ class ISO9660Tests < Test::Unit::TestCase
 #             assert_equal(true, false, 'get_dtime is None')
 #         end
 
-# #        if pyiso9660.VERSION_NUM >= 77:
+# #        if Rubyiso9660::VERSION_NUM >= 77:
 # #            tm = time.gmtime(0)
-# #            ltime = pyiso9660.set_ltime(tm[0], tm[1], tm[2], tm[3], tm[4],
+# #            ltime = set_ltime(tm[0], tm[1], tm[2], tm[3], tm[4],
 # #                                        tm[5])
-# #            new_tm =  pyiso9660.get_ltime(ltime)
+# #            new_tm =  get_ltime(ltime)
 # #            assert_equal(true, eq?(new_tm, tm), 
-# #                             'get_ltime(set_ltime())')
+# #                        'get_ltime(set_ltime())')
 #     end
 
 end # ISO9660Tests

@@ -1,5 +1,5 @@
 /* -*- c -*-
-    $Id: device.swg,v 1.7 2006/11/29 01:43:28 rocky Exp $
+    $Id: device.swg,v 1.8 2006/12/03 00:14:04 rocky Exp $
 
     Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 
@@ -363,7 +363,7 @@ nil if not a CUE file.");
 buf_t cdio_is_cuefile(const char *cue_name);
 
 %rename is_device "device?";
-%typemap(out) bool is_device
+%typemap(out) bool device?
  "$result = ($1 != 0) ? Qtrue : Qfalse;";
 bool cdio_is_device(const char *psz_source, 
 	       driver_id_t driver_id=DRIVER_UNKNOWN);

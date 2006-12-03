@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: eject.rb,v 1.3 2006/12/02 13:39:21 rocky Exp $
+#$Id: eject.rb,v 1.4 2006/12/03 00:14:04 rocky Exp $
 # Program to Eject and close CD-ROM drive
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
@@ -33,7 +33,7 @@ if ARGV.length() > 0
 else
     begin
         d = Device.new(nil, Rubycdio::DRIVER_UNKNOWN)
-        drive_name = d.get_device()
+        drive_name = d.device()
     rescue IOError
         print "Problem finding a CD-ROM"
         exit 1

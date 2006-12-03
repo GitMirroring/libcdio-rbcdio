@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: audio.rb,v 1.4 2006/12/02 13:39:21 rocky Exp $
+#$Id: audio.rb,v 1.5 2006/12/03 00:14:04 rocky Exp $
 
 # A program to show use of audio controls. See cdda-player from the
 # libcdio distribution for a more complete program.
@@ -108,16 +108,16 @@ else
     end
 end
 
-device_name=d.get_device()
+device_name=d.device()
 if options["--play"]:
-    if d.get_disc_mode() != 'CD-DA':
+    if d.disc_mode() != 'CD-DA':
         puts "The disc on %s I found was not CD-DA, but %s" \
-              % [device_name, d.get_disc_mode()]
+              % [device_name, d.disc_mode()]
         puts "I have bad feeling about trying to play this..."
     end
     begin 
-        start_lsn = d.get_first_track().get_lsn()
-        end_lsn=d.get_disc_last_lsn()
+        start_lsn = d.first_track().lsn()
+        end_lsn=d.disc_last_lsn()
         puts "Playing entire CD on %s"  % device_name
         d.audio_play_lsn(start_lsn, end_lsn)
     rescue Rubycdio::TrackError:
@@ -126,19 +126,19 @@ if options["--play"]:
 elsif options.keys().member?("--track"):
     begin
         track_num = options["--track"].to_i
-        if  track_num > d.get_last_track().track:
+        if  track_num > d.last_track().track:
             puts "Requested track %d but CD only has %d tracks" \
-                  % [opts.track, d.get_last_track().track]
+                  % [opts.track, d.last_track().track]
             exit(2)
         end
-        if track_num < d.get_first_track().track:
+        if track_num < d.first_track().track:
             puts "Requested track %d but first track on CD is %d" \
-                  % [opts.track, d.get_first_track().track]
+                  % [opts.track, d.first_track().track]
             exit(2)
         end
         puts "Playing track %d on %s"  % [track_num, device_name]
-        start_lsn = d.get_track(track_num).get_lsn()
-        end_lsn = d.get_track(track_num+1).get_lsn()
+        start_lsn = d.track(track_num).lsn()
+        end_lsn = d.track(track_num+1).lsn()
         d.audio_play_lsn(start_lsn, end_lsn)
     rescue TrackError
     end

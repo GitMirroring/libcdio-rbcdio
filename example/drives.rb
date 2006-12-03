@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: drives.rb,v 1.2 2006/12/02 13:39:21 rocky Exp $
+#$Id: drives.rb,v 1.3 2006/12/03 00:14:04 rocky Exp $
 
 # Program to read CD blocks. See read-cd from the libcdio distribution
 # for a more complete program.
@@ -21,6 +21,7 @@
 #    along with this program; if not, write to the Free Software
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
+$: << File.dirname(__FILE__) + '/../lib'
 $: << File.dirname(__FILE__) + '/../lib/cdio'
 require "cdio"
 

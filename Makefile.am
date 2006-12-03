@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.10 2006/12/02 13:39:21 rocky Exp $
+#   $Id: Makefile.am,v 1.11 2006/12/03 00:14:04 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -81,7 +81,8 @@ EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(ISO_SRC) $(ISO_C) $(CDIO_EXTCONF) \
              $(ISO_EXTCONF) lib/cdio/cdio.rb lib/iso9660/iso9660.rb
 
 doc:
-	rdoc --exclude data --exclude test
+	rdoc --exclude data --exclude test \
+             --exclude lib/cdio/ --exclude lib/iso9660/
 
 dist-hook:
 	-rm $(top_distdir)/cdio.py $(top_distdir)/rubycdio.rb

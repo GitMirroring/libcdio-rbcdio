@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: device.rb,v 1.5 2006/12/02 13:39:21 rocky Exp $
+#$Id: device.rb,v 1.6 2006/12/03 00:14:04 rocky Exp $
 # Program to show CD-ROM device information
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
@@ -41,7 +41,7 @@ if ARGV.length() > 0
 else
     begin
         d = Device.new("", Rubycdio::DRIVER_UNKNOWN)
-        drive_name = d.get_device()
+        drive_name = d.device()
     rescue IOError:
         puts "Problem finding a CD-ROM"
         exit(1)
@@ -49,14 +49,14 @@ else
 end
 
 # Should there should be no "ok"?
-hw  = d.get_hwinfo()
+hw  = d.hwinfo()
 
 if hw then
   puts "drive: %s, vendor: %s, model: %s, revision: %s" \
   % [drive_name, hw["vendor"], hw["model"], hw["revision"]]
 end
 
-read_cap, write_cap, misc_cap = d.get_drive_cap()
+read_cap, write_cap, misc_cap = d.drive_cap()
 puts "Drive Capabilities for %s..." % drive_name
 
 # FIXME

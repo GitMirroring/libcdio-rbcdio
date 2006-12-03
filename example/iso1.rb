@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: iso1.rb,v 1.2 2006/11/28 14:33:48 rocky Exp $
+#$Id: iso1.rb,v 1.3 2006/12/03 00:14:04 rocky Exp $
 
 # A simple program to show using libiso9660 to list files in a directory of
 # an ISO-9660 image.
@@ -24,6 +24,7 @@
 #  along with this program; if not, write to the Free Software
 #  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
+$: << File.dirname(__FILE__) + '/../lib'
 $: << File.dirname(__FILE__) + '/../lib/cdio'
 $: << File.dirname(__FILE__) + '/../lib/iso9660'
 
@@ -50,22 +51,22 @@ path = '/'
 
 file_stats = iso.readdir(path)
 
-id_str = iso.get_application_id()
+id_str = iso.application_id()
 if id_str then puts "Application ID: %s" % id_str end
 
-id_str = iso.get_preparer_id()
+id_str = iso.preparer_id()
 if id_str then puts "Preparer ID: %s" % id_str end
 
-id_str = iso.get_publisher_id()
+id_str = iso.publisher_id()
 if id_str then puts "Publisher ID: %s" % id_str end
 
-id_str = iso.get_system_id()
+id_str = iso.system_id()
 if id_str then puts "System ID: %s" % id_str end
 
-id_str = iso.get_volume_id()
+id_str = iso.volume_id()
 if id_str then puts "Volume ID: %s" % id_str end
 
-id_str = iso.get_volumeset_id()
+id_str = iso.volumeset_id()
 if id_str then puts "Volumeset ID: %s" % id_str end
 
 for stat in file_stats

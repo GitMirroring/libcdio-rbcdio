@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.14 2006/12/03 03:15:55 rocky Exp $
+#   $Id: Makefile.am,v 1.15 2006/12/03 03:30:09 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -78,7 +78,8 @@ RUBYISO9660 = lib/iso9660/rubyiso9660$(SO)
 
 EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(ISO_SRC) $(ISO_C) $(CDIO_EXTCONF) \
              $(EXAMPLE_FILES) $(DATA_FILES) $(TEST_FILES) rubycdio.m4 \
-             $(ISO_EXTCONF) lib/Makefile lib/cdio.rb lib/iso9660.rb
+             $(ISO_EXTCONF) lib/Makefile lib/cdio.rb lib/iso9660.rb \
+             VERSION.in VERSION
 
 dist-hook:
 	-rm $(top_distdir)/cdio.py $(top_distdir)/rubycdio.rb

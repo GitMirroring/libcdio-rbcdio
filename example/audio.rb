@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
-#$Id: audio.rb,v 1.5 2006/12/03 00:14:04 rocky Exp $
-
+# $Id: audio.rb,v 1.6 2006/12/03 03:15:55 rocky Exp $
+#
 # A program to show use of audio controls. See cdda-player from the
 # libcdio distribution for a more complete program.
 
@@ -25,6 +25,25 @@ $: << File.dirname(__FILE__) + '/../lib/cdio'
 $: << File.dirname(__FILE__) + '/../lib'
 require "cdio"
 require 'getoptlong'
+
+OPTIONS = [
+           ['--help',        '-h', GetoptLong::NO_ARGUMENT,
+            "Display this help message."],
+           ['--close',       '-c', GetoptLong::REQUIRED_ARGUMENT,
+            "close CD tray."],
+           ['--play',        '-p', GetoptLong::NO_ARGUMENT,
+            "Play entire CD."],
+           ['--pause',       '-P', GetoptLong::NO_ARGUMENT,
+            "pause playing."],
+           ['--eject',       '-E', GetoptLong::NO_ARGUMENT,
+            "Eject CD."],
+           ['--resume',      '-r', GetoptLong::NO_ARGUMENT,
+            "resume playing."],
+           ['--stop',        '-s', GetoptLong::NO_ARGUMENT,
+            "stop playing."],
+           ['--track',       '-t', GetoptLong::REQUIRED_ARGUMENT,
+            "play a single track."]
+         ]
 
 def usage()
   puts "%s [options] [device]
@@ -53,25 +72,6 @@ end
 def command_line_options
   OPTIONS.collect { |lst| lst[0..-2] }
 end
-
-OPTIONS = [
-           ['--help',        '-h', GetoptLong::NO_ARGUMENT,
-            "Display this help message."],
-           ['--close',       '-c', GetoptLong::REQUIRED_ARGUMENT,
-            "close CD tray."],
-           ['--play',        '-p', GetoptLong::NO_ARGUMENT,
-            "Play entire CD."],
-           ['--pause',       '-P', GetoptLong::NO_ARGUMENT,
-            "pause playing."],
-           ['--eject',       '-E', GetoptLong::NO_ARGUMENT,
-            "Eject CD."],
-           ['--resume',      '-r', GetoptLong::NO_ARGUMENT,
-            "resume playing."],
-           ['--stop',        '-s', GetoptLong::NO_ARGUMENT,
-            "stop playing."],
-           ['--track',       '-t', GetoptLong::REQUIRED_ARGUMENT,
-            "play a single track."]
-         ]
 
 options={}
 opts = GetoptLong.new(*command_line_options)

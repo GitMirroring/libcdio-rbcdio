@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#    $Id: iso9660.rb,v 1.4 2006/12/03 01:28:02 rocky Exp $
+#    $Id: iso9660.rb,v 1.5 2006/12/03 03:15:55 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -22,6 +22,9 @@
 #
 # = iso9660
 # Module for ISO 9660 handling
+# == Version
+# :include:VERSION
+#
 # ==SYNOPSIS
 # 
 # This encapsulates IS9660 filesystem handling. This library however
@@ -66,7 +69,7 @@ def check_types()
     }
 end
 
-# Return: bool
+# Returns: bool
 #
 # Check that path is a valid ISO-9660 directory name.
 #
@@ -81,7 +84,7 @@ def dirname_valid?(path)
 end
 
 
-# Return: bool
+# Returns: bool
 #
 # Return 1 if achar is an ACHAR. achar should either be a string of 
 # length one or the ord() of a string of length 1.
@@ -138,7 +141,7 @@ def pathname_valid?(path)
     return Rubyiso9660::pathname_valid?(path)
 end
 
-# Take psz_path and a version number and turn that into a ISO-9660
+# Take path and a version number and turn that into a ISO-9660
 # pathname.  (That's just the pathname followed by ';' and the version
 # number. For example, mydir/file.ext -> MYDIR/FILE.EXT;1 for version
 # 1. The resulting ISO-9660 pathname is returned.

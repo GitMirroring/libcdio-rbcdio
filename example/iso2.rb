@@ -1,6 +1,12 @@
 #!/usr/bin/env ruby
-#$Id: iso2.rb,v 1.3 2006/12/02 13:39:21 rocky Exp $
+# $Id: iso2.rb,v 1.4 2006/12/03 03:15:55 rocky Exp $
+# A program to show using iso9660 to extract a file
+# from an ISO-9660 image.
 #
+# If a single argument is given, it is used as the ISO 9660 image to
+# use in the extraction. Otherwise a compiled in default ISO 9660
+# image name (that comes with the libcdio distribution) will be used.
+
 #  Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #  
 #  This program is free software; you can redistribute it and/or modify
@@ -16,13 +22,6 @@
 #  You should have received a copy of the GNU General Public License
 #  along with this program; if not, write to the Free Software
 #  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-
-# A program to show using iso9660 to extract a file
-# from an ISO-9660 image.
-#
-# If a single argument is given, it is used as the ISO 9660 image to
-# use in the extraction. Otherwise a compiled in default ISO 9660
-# image name (that comes with the libcdio distribution) will be used.
 
 $: << File.dirname(__FILE__) + '/../lib'
 $: << File.dirname(__FILE__) + '/../lib/cdio'

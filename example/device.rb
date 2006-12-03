@@ -1,7 +1,8 @@
 #!/usr/bin/env ruby
-#$Id: device.rb,v 1.6 2006/12/03 00:14:04 rocky Exp $
-# Program to show CD-ROM device information
+# $Id: device.rb,v 1.7 2006/12/03 03:15:55 rocky Exp $
 #
+# A Program to show CD-ROM device information
+
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
 #    This program is free software; you can redistribute it and/or modify
@@ -22,6 +23,7 @@ $: << File.dirname(__FILE__) + '/../lib/cdio'
 $: << File.dirname(__FILE__) + '/../lib'
 require "cdio"
 
+#---
 # Return sorted keys of a dictionary.
 # There's probably an easier way to do this that I'm not aware of.
 def sort_dict_keys(dict)

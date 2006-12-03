@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.13 2006/12/03 01:28:02 rocky Exp $
+#   $Id: Makefile.am,v 1.14 2006/12/03 03:15:55 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -77,20 +77,24 @@ RUBYCDIO = lib/cdio/rubycdio$(SO)
 RUBYISO9660 = lib/iso9660/rubyiso9660$(SO)
 
 EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(ISO_SRC) $(ISO_C) $(CDIO_EXTCONF) \
-             $(EXAMPLE_FILES) $(DATA_FILES) $(TEST_FILES) \
+             $(EXAMPLE_FILES) $(DATA_FILES) $(TEST_FILES) rubycdio.m4 \
              $(ISO_EXTCONF) lib/Makefile lib/cdio.rb lib/iso9660.rb
 
 dist-hook:
 	-rm $(top_distdir)/cdio.py $(top_distdir)/rubycdio.rb
 
 
-.PHONY: test check ChangeLog doc
+.PHONY: test check ChangeLog doc rdoc, doc, rerdoc
 
 all-am: $(RUBYCDIO) $(RUBYISO9660)
 
-doc:
-	rdoc --exclude data --exclude test \
-             --exclude lib/cdio/ --exclude lib/iso9660/
+doc: rdoc
+
+rdoc:
+	rake rdoc
+
+rerdoc:
+	rake rdoc
 
 ## I just can't take all the crap associated with libtool any more.
 ## Testing for C++, Fortran, compile and link options to those, 

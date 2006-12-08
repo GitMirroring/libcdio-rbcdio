@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: eject.rb,v 1.5 2006/12/03 03:15:55 rocky Exp $
+# $Id: eject.rb,v 1.6 2006/12/08 13:42:20 rocky Exp $
 #  
 # A program to Eject and close CD-ROM drive
 
@@ -42,10 +42,11 @@ else
 end
 
 begin
-    puts "Ejecting CD in drive %s" % drive_name
+    puts "Sending eject to drive %s" % drive_name
     d.eject_media()
     begin
-        Rubycdio::close_tray(drive_name)
+        puts "Closing CD in drive %s" % drive_name
+        close_tray(drive_name)
         puts "Closed tray of CD-ROM drive %s" % drive_name
     rescue DeviceException
         puts "Closing tray of CD-ROM drive %s failed" % drive_name

@@ -4,23 +4,34 @@ require 'rake/rdoctask'
 SO_NAME = "rubcdio.so"
 
 # ------- Default Package ----------
-CDIO_VERSION = open("VERSION").read
+CDIO_VERSION = open("VERSION").read.chop
 
 FILES = FileList[
   'AUTHORS',
   'COPYING',
   'ChangeLog',
+  'INSTALL',
+  'NEWS',
   'README',
   'Rakefile',
+  'VERSION',
+  'VERSION.in',
+  'config.guess',
+  'config.sub',
+  'configure',
+  'configure.ac',
   'data/**/*',
   'doc/*',
   'example/*',
+  'install-sh',
   'lib/**/*.c',
   'lib/**/Makefile',
   'lib/**/extconf.rb',
   'lib/Makefile',
   'lib/cdio.rb',
   'lib/iso9660.rb',
+  'missing',
+  'rubycdio.m4',
   'swig/*'
 ]
 
@@ -134,4 +145,3 @@ old_dir=Dir.pwd
 Dir.chdir("test")
 sh "rake test"
 Dir.chdir(old_dir)
-

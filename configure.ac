@@ -23,7 +23,7 @@ AC_INIT([rubycdio],[0.01],[libcdio-rubycdio-devel@gnu.org])
 ##
 ## Check for Python interpreter and make we have a recent version.
 ##
-AC_REVISION([$Id: configure.ac,v 1.3 2006/12/03 03:15:55 rocky Exp $])dnl
+AC_REVISION([$Id: configure.ac,v 1.4 2006/12/08 12:21:53 rocky Exp $])dnl
 
 ##
 ## In maintainer mode we produce a ChangeLog
@@ -154,4 +154,5 @@ AC_CONFIG_FILES([VERSION])
 
 AC_OUTPUT
 chmod +x test/*.rb
+chmod +x example/*.rb
 

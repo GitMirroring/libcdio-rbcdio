@@ -4,7 +4,7 @@ require 'rake/rdoctask'
 SO_NAME = "rubcdio.so"
 
 # ------- Default Package ----------
-CDIO_VERSION = open("VERSION").read.chop
+CDIO_VERSION = open("VERSION").read.chomp
 
 FILES = FileList[
   'AUTHORS',

@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.18 2006/12/09 09:59:49 rocky Exp $
+#   $Id: Makefile.am,v 1.19 2006/12/09 10:17:33 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -117,6 +117,7 @@ test: test/cdiotest.rb test/isotest.rb $(RUBYCDIO) $(RUBYISO9660)
 clean-generic: 
 	-rm $(CDIO_C) $(ISO_C) $(CDIO_OBJ) $(ISO_OBJ) \
 	ext/cdio/rubycdio$(SO) ext/iso9660/rubyiso9660$(SO)
+	-rm -fr pkg
 
 # From libtool documentation amended with guidance from N. Boullis: 
 #

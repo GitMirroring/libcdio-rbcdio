@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.15 2006/12/03 04:51:02 rocky Exp $
+# $Id: cdio.rb,v 1.16 2006/12/09 16:50:54 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -67,6 +67,35 @@
 
 require "rubycdio"
 
+# Raise a Driver Error exception on error as determined by drc
+def possibly_raise_exception__(drc, msg=nil)
+  if drc==Rubycdio::DRIVER_OP_SUCCESS
+    return
+  end
+  if drc==Rubycdio::DRIVER_OP_ERROR
+    raise DriverError
+  end
+  if drc==Rubycdio::DRIVER_OP_UNINIT
+    raise DriverUninitError
+  end
+  if drc==Rubycdio::DRIVER_OP_UNSUPPORTED
+      raise DriverUnsupportedError
+  end
+  if drc==Rubycdio::DRIVER_OP_NOT_PERMITTED
+      raise DriverUnsupportedError
+  end
+  if drc==Rubycdio::DRIVER_OP_BAD_PARAMETER
+      raise DriverBadParameterError
+  end
+  if drc==Rubycdio::DRIVER_OP_BAD_POINTER
+      raise DriverBadPointerError
+  end
+  if drc==Rubycdio::DRIVER_OP_NO_DRIVER
+      raise NoDriverError
+  end
+  raise DeviceException('unknown exception %d' % drc)
+end
+
 # = class DeviceException
 # General device or driver exceptions
 class DeviceException < Exception
@@ -113,40 +142,11 @@ def read_mode2blocksize()
 end
 
 
-# Raise a Driver Error exception on error as determined by drc
-def __possibly_raise_exception__(drc, msg=nil)
-  if drc==Rubycdio::DRIVER_OP_SUCCESS
-    return
-  end
-  if drc==Rubycdio::DRIVER_OP_ERROR
-    raise DriverError
-  end
-  if drc==Rubycdio::DRIVER_OP_UNINIT
-    raise DriverUninitError
-  end
-  if drc==Rubycdio::DRIVER_OP_UNSUPPORTED
-      raise DriverUnsupportedError
-  end
-  if drc==Rubycdio::DRIVER_OP_NOT_PERMITTED
-      raise DriverUnsupportedError
-  end
-  if drc==Rubycdio::DRIVER_OP_BAD_PARAMETER
-      raise DriverBadParameterError
-  end
-  if drc==Rubycdio::DRIVER_OP_BAD_POINTER
-      raise DriverBadPointerError
-  end
-  if drc==Rubycdio::DRIVER_OP_NO_DRIVER
-      raise NoDriverError
-  end
-  raise DeviceException('unknown exception %d' % drc)
-end
-
 #    close media tray in CD drive if there is a routine to do so. 
 #    The driver id is returned. A DeviceException is thrown on error.
 def close_tray(drive=nil, driver_id=Rubycdio::DRIVER_UNKNOWN)
     drc, found_driver_id = Rubycdio::close_tray(drive, driver_id)
-  __possibly_raise_exception__(drc)
+  possibly_raise_exception__(drc)
   return found_driver_id
 end
 
@@ -429,7 +429,7 @@ class Device
   # A DeviceError exception may be raised.
   def audio_pause()
     drc=Rubycdio::audio_pause(@cd)
-    __possibly_raise_exception__(drc)
+    possibly_raise_exception__(drc)
   end
   
   # Returns: status
@@ -438,7 +438,7 @@ class Device
   # A DeviceError exception may be raised.
   def audio_play_lsn(start_lsn, end_lsn)
     drc=Rubycdio::audio_play_lsn(@cd, start_lsn, end_lsn)
-    __possibly_raise_exception__(drc)
+    possibly_raise_exception__(drc)
   end
   
   # Returns: status
@@ -447,7 +447,7 @@ class Device
   # A DeviceError exception may be raised.
   def audio_resume()
     drc=Rubycdio::audio_resume(@cd)
-    __possibly_raise_exception__(drc)
+    possibly_raise_exception__(drc)
   end
   
   # Returns: status
@@ -456,7 +456,7 @@ class Device
   # A DeviceError exception may be raised.
   def audio_stop()
     drc=Rubycdio::audio_stop(@cd)
-    __possibly_raise_exception__(drc)
+    possibly_raise_exception__(drc)
   end
   
   # Free resources associated with p_cdio.  Call this when done using
@@ -475,7 +475,7 @@ class Device
   def eject_media()
     drc=Rubycdio::eject_media(@cd)
     @cd = nil
-    __possibly_raise_exception__(drc)
+    possibly_raise_exception__(drc)
   end
   
   # Eject media in CD drive if there is a routine to do so.
@@ -617,7 +617,7 @@ class Device
 
   def last_session()
     drc, session = Rubycdio::get_last_session(@cd)
-    __possibly_raise_exception__(drc)
+    possibly_raise_exception__(drc)
     return session
   end
   
@@ -647,7 +647,7 @@ class Device
     drc = Rubycdio::get_media_changed(@cd)
     if drc == 0 then return false end
     if drc == 1 then return true end
-    __possibly_raise_exception__(drc)
+    possibly_raise_exception__(drc)
     raise DeviceException
   end
   
@@ -736,7 +736,7 @@ class Device
   # A DeviceError exception may be raised.
   def read(size)
     size, data = Rubycdio::read_cd(@cd, size)
-    __possibly_raise_exception__(size)
+    possibly_raise_exception__(size)
     return [size, data]
   end
   
@@ -754,7 +754,7 @@ class Device
       return [-1, nil]
     end
     data, size, drc = triple
-    __possibly_raise_exception__(drc)
+    possibly_raise_exception__(drc)
     return [size, data]
   end
   
@@ -791,7 +791,7 @@ class Device
       return [-1, nil]
     end
     data, size, drc = triple
-    __possibly_raise_exception__(drc)
+    possibly_raise_exception__(drc)
     blocks = size / blocksize
     return [blocks, data]
   end
@@ -800,13 +800,13 @@ class Device
   # An exception is thrown on error.
   def blocksize=(blocksize)
     drc = Rubycdio::set_blocksize(@cd, blocksize)
-    __possibly_raise_exception__(drc)
+    possibly_raise_exception__(drc)
   end
   
   # Set the drive speed. An exception is thrown on error.
   def speed=(speed)
     drc = Rubycdio::set_speed(@cd, speed)
-    __possibly_raise_exception__(drc)
+    possibly_raise_exception__(drc)
   end
 end # Device
 
@@ -966,7 +966,7 @@ class Track
       return Rubycdio::track_green?(@device, @track)
     end
 
-  end # Track
+  end # class Track
 
 #
 # Local variables:

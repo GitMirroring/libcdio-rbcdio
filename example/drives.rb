@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: drives.rb,v 1.5 2006/12/09 11:06:13 rocky Exp $
+# $Id: drives.rb,v 1.6 2006/12/09 16:50:54 rocky Exp $
 #
 # Program to read CD blocks. See read-cd from the libcdio distribution
 # for a more complete program.
@@ -22,9 +22,9 @@
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 mypath = File.dirname(__FILE__)
-if(File::exists?(mypath + "/../ext/rb_cdio.so"))
+if(File::exists?(mypath + "/../lib/cdio.rb"))
   $: << File.dirname(__FILE__) + '/../lib'
-  $: << File.dirname(__FILE__) + '/../lib/cdio'
+  $: << File.dirname(__FILE__) + '/../ext/cdio'
 else
   require 'rubygems'
   require_gem "rbcdio"

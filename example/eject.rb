@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: eject.rb,v 1.7 2006/12/09 11:06:13 rocky Exp $
+# $Id: eject.rb,v 1.8 2006/12/09 16:50:54 rocky Exp $
 #  
 # A program to Eject and close CD-ROM drive
 
@@ -20,9 +20,9 @@
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 mypath = File.dirname(__FILE__)
-if(File::exists?(mypath + "/../ext/rb_cdio.so"))
+if(File::exists?(mypath + "/../lib/cdio.rb"))
   $: << File.dirname(__FILE__) + '/../lib'
-  $: << File.dirname(__FILE__) + '/../lib/cdio'
+  $: << File.dirname(__FILE__) + '/../ext/cdio'
 else
   require 'rubygems'
   require_gem "rbcdio"

@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.19 2006/12/09 10:17:33 rocky Exp $
+#   $Id: Makefile.am,v 1.20 2006/12/09 16:00:02 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -80,7 +80,7 @@ RUBYISO9660 = ext/iso9660/rubyiso9660$(SO)
 EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(ISO_SRC) $(ISO_C) $(CDIO_EXTCONF) \
              $(EXAMPLE_FILES) $(DATA_FILES) $(TEST_FILES) rubycdio.m4 \
              $(ISO_EXTCONF) lib/Makefile lib/cdio.rb lib/iso9660.rb \
-             VERSION.in VERSION
+             THANKS VERSION.in VERSION
 
 .PHONY: test check ChangeLog doc rdoc, doc, rerdoc
 

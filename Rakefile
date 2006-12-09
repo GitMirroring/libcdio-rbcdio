@@ -12,6 +12,7 @@ FILES = FileList[
   'NEWS',
   'README',
   'Rakefile',
+  'THANKS',
   'VERSION',
   'VERSION.in',
   'config.guess',
@@ -184,7 +185,7 @@ task :publish do
   # Get ruby-debug path
   ruby_debug_path = File.expand_path(File.dirname(__FILE__))
 
-  publisher = Rake::SshDirPublisher.new("rocky@rubyforge.org",
+  publisher = Rake::SshDirPublisher.new("rockyb@rubyforge.org",
         "/var/www/gforge-projects/rbcdio", ruby_debug_path)
 end
 

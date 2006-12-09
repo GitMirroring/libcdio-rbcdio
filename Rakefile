@@ -132,7 +132,7 @@ EOF
   spec.require_path = "lib" 
   spec.bindir = "bin"
   spec.executables = []
-  spec.extensions = ["lib/cdio/extconf.rb", "lib/iso9660/extconf.rb"]
+  spec.extensions = ["ext/cdio/extconf.rb", "ext/iso9660/extconf.rb"]
   spec.autorequire = "rubycdio"
   spec.files = FILES.to_a  
   spec.test_files = FileList['tests/**/*']

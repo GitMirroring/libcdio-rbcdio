@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: iso3.rb,v 1.3 2006/12/03 03:15:55 rocky Exp $
+# $Id: iso3.rb,v 1.4 2006/12/09 11:06:13 rocky Exp $
 # A program to show using ISO9660::IFS to extract a file
 # from an ISO-9660 image.
 #
@@ -23,9 +23,15 @@
 #  along with this program; if not, write to the Free Software
 #  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
-$: << File.dirname(__FILE__) + '/../lib'
-$: << File.dirname(__FILE__) + '/../lib/cdio'
-$: << File.dirname(__FILE__) + '/../lib/iso9660'
+mypath = File.dirname(__FILE__)
+if(File::exists?(mypath + "/../ext/rb_cdio.so"))
+  $: << File.dirname(__FILE__) + '/../lib'
+  $: << File.dirname(__FILE__) + '/../lib/cdio'
+  $: << File.dirname(__FILE__) + '/../lib/iso9660'
+else
+  require 'rubygems'
+  require_gem "rbcdio"
+end
 
 require "cdio"
 require "iso9660"

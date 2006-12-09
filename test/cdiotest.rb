@@ -1,11 +1,17 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.10 2006/12/03 00:14:04 rocky Exp $
+# $Id: cdiotest.rb,v 1.11 2006/12/09 04:49:33 rocky Exp $
 
 # Unit test for cdio
 #
 require "test/unit"
-$: << File.dirname(__FILE__) + '/../lib/cdio'
-$: << File.dirname(__FILE__) + '/../lib'
+
+Mypath  = File.expand_path(File.dirname(__FILE__))
+old_dir = File.expand_path(Dir.pwd)
+if old_dir != Mypath
+  Dir.chdir(Mypath)
+end
+$: << Mypath + '/../lib/cdio'
+$: << Mypath + '/../lib'
 require "cdio"
 
 class CdioTests < Test::Unit::TestCase
@@ -16,7 +22,7 @@ class CdioTests < Test::Unit::TestCase
     # don't crash.
     def test_ops()
         device = Device.new()
-        if Rubycdio::VERSION_NUM >= 76:
+        if Rubycdio::VERSION_NUM >= 76
             # FIXME: Broken on Darwin? 
             # device.open()
             device.ATAPI?()
@@ -99,7 +105,7 @@ class CdioTests < Test::Unit::TestCase
         ## TOC reading needs to be done in the directory where the
         ## TOC/BIN files reside.
         olddir=Dir.pwd()
-        Dir.chdir('.')
+        Dir.chdir(Mypath)
         tocfile="cdda.toc"
         device = Device.new(tocfile, Rubycdio::DRIVER_CDRDAO)
         hw  = device.hwinfo()
@@ -137,7 +143,7 @@ class CdioTests < Test::Unit::TestCase
 
     # Test functioning of read routines
     def test_read()
-        cuefile="../data/isofs-m1.cue"
+        cuefile=Mypath + "/../data/isofs-m1.cue"
         device = Device.new(cuefile)
         # Read the ISO Primary Volume descriptor
         blocks, data=device.read_sectors(16, Rubycdio::READ_MODE_M1F1)
@@ -149,7 +155,7 @@ class CdioTests < Test::Unit::TestCase
 
     # Test functioning of BIN/CUE image routines
     def test_bincue()
-        cuefile="./cdda.cue"
+        cuefile= Mypath + "/cdda.cue"
         device = Device.new(source=cuefile)
         # Test known values of various access parameters:
         # access mode, driver name via string and via driver_id
@@ -194,7 +200,7 @@ class CdioTests < Test::Unit::TestCase
     # Test functioning CD-DA
     def test_cdda()
         device = Device.new()
-        cuefile="./cdda.cue"
+        cuefile=Mypath + "/cdda.cue"
         device.open(cuefile)
         result = device.disc_mode()
         assert_equal(result, 'CD-DA', 'get_disc_mode')
@@ -219,3 +225,4 @@ class CdioTests < Test::Unit::TestCase
         device.close()
     end
 end
+Dir.chdir(old_dir)

@@ -5,6 +5,7 @@ SO_NAME = "rubcdio.so"
 
 # ------- Default Package ----------
 CDIO_VERSION = open("VERSION").read.chomp
+PKG_NAME = 'rbcdio'
 
 FILES = FileList[
   'AUTHORS',
@@ -32,13 +33,21 @@ FILES = FileList[
   'lib/iso9660.rb',
   'missing',
   'rubycdio.m4',
-  'swig/*'
+  'swig/*',
+  'test/*.rb',
+  'test/Makefile',
+  'test/Rakefile',
+  'test/cdda.bin',
+  'test/cdda.cue'
 ]
 
 require 'rake/gempackagetask'
+
+task :default => [:package]
+
 # Default GEM Specification
 default_spec = Gem::Specification.new do |spec|
-  spec.name = "rbcdio"
+  spec.name = PKG_NAME
   
   spec.homepage = "http://rubyforge.org/projects/rbcdio/"
   spec.summary = "Ruby to libcdio (CD Input and Control library)"
@@ -75,9 +84,12 @@ end
 Rake::GemPackageTask.new(default_spec) do |pkg|
   pkg.need_zip = true
   pkg.need_tar = true
+  # Turn symbolic links into copies in the tar file
+  # require "debug"
+  Find.find('pkg') do |path|
+      pkg.package_files << path
+  end
 end
-
-task :default => [:package]
 
 ### Windows specification
 ##win_spec = default_spec.clone
@@ -131,7 +143,7 @@ Rake::RDocTask.new("rdoc") do |rdoc|
   rdoc.title    = "rbcdio-debug"
   # Show source inline with line numbers
   rdoc.options += ("--exclude data --exclude test --exclude lib/cdio/ " +
-	           "--exclude lib/iso9660/").split()
+	           "--exclude lib/iso9660/ --exclude pkg/" ).split()
   # Make the readme file the start page for the generated html
   rdoc.options << '--main' << 'README'
   rdoc.rdoc_files.include('lib/*.rb',
@@ -139,9 +151,11 @@ Rake::RDocTask.new("rdoc") do |rdoc|
                            'example/README',
                            'README')
 end
+
 # ---------  Regression tests ------
+require 'rake/testtask'
 desc "Run regression tests"
-old_dir=Dir.pwd
-Dir.chdir("test")
-sh "rake test"
-Dir.chdir(old_dir)
+Rake::TestTask.new('test') do |t|
+  t.pattern = 'test/*.rb'
+  t.warning = true
+end

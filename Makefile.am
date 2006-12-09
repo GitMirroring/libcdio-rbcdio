@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.16 2006/12/03 04:51:02 rocky Exp $
+#   $Id: Makefile.am,v 1.17 2006/12/09 04:49:33 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -112,7 +112,7 @@ $(ISO_C): $(ISO_SRC)
 
 check: test
 test: test/cdiotest.rb test/isotest.rb $(RUBYCDIO) $(RUBYISO9660)
-	(cd test && rake test)
+	rake test
 
 clean-generic: 
 	-rm $(CDIO_C) $(ISO_C) $(CDIO_OBJ) $(ISO_OBJ) \

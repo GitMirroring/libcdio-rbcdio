@@ -1,14 +1,16 @@
 #!/usr/bin/env ruby
-# $Id: isotest.rb,v 1.4 2006/12/03 00:14:04 rocky Exp $
+# $Id: isotest.rb,v 1.5 2006/12/09 04:49:33 rocky Exp $
 # Unit test for iso9660
 
 # Test some low-level ISO9660 routines
 # This is basically the same thing as libcdio's testiso9660.c
 
 require "test/unit"
-$: << File.dirname(__FILE__) + '/../lib'
-$: << File.dirname(__FILE__) + '/../lib/cdio'
-$: << File.dirname(__FILE__) + '/../lib/iso9660'
+Mypath  = File.expand_path(File.dirname(__FILE__))
+$: << Mypath + '/../lib'
+$: << Mypath + '/../lib/cdio'
+$: << Mypath + '/../lib/iso9660'
+
 require "iso9660"
 
 def eq?(a, b)
@@ -109,7 +111,7 @@ class ISO9660Tests < Test::Unit::TestCase
     def test_image_info()
         
         # The test ISO 9660 image
-        image_path="../data"
+        image_path= Mypath + "/../data"
         image_fname=image_path +  "/copying.iso"
         iso = ISO9660::IFS::new(image_fname)
         assert(iso != nil, "Opening %s" % image_fname)

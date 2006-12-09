@@ -1,18 +1,19 @@
 #!/usr/bin/env ruby
-# $Id: isocopy.rb,v 1.2 2006/12/02 13:39:22 rocky Exp $
+# $Id: isocopy.rb,v 1.3 2006/12/09 04:49:33 rocky Exp $
 
 # Unit test of ISO 9660 file extraction.
 
 require "test/unit"
-$: << File.dirname(__FILE__) + '/../lib'
-$: << File.dirname(__FILE__) + '/../lib/cdio'
-$: << File.dirname(__FILE__) + '/../lib/iso9660'
+mypath  = File.expand_path(File.dirname(__FILE__))
+$: << mypath + '/../lib'
+$: << mypath + '/../lib/cdio'
+$: << mypath + '/../lib/iso9660'
 
 require "cdio"
 require "iso9660"
 
 # The test CD image
-CD_IMAGE_PATH = "../data"
+CD_IMAGE_PATH = mypath + "/../data"
 
 class ISO9660Tests < Test::Unit::TestCase
 

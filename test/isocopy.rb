@@ -1,13 +1,13 @@
 #!/usr/bin/env ruby
-# $Id: isocopy.rb,v 1.3 2006/12/09 04:49:33 rocky Exp $
+# $Id: isocopy.rb,v 1.4 2006/12/09 09:59:49 rocky Exp $
 
 # Unit test of ISO 9660 file extraction.
 
 require "test/unit"
 mypath  = File.expand_path(File.dirname(__FILE__))
 $: << mypath + '/../lib'
-$: << mypath + '/../lib/cdio'
-$: << mypath + '/../lib/iso9660'
+$: << mypath + '/../ext/cdio'
+$: << mypath + '/../ext/iso9660'
 
 require "cdio"
 require "iso9660"

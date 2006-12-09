@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: isotest.rb,v 1.5 2006/12/09 04:49:33 rocky Exp $
+# $Id: isotest.rb,v 1.6 2006/12/09 09:59:49 rocky Exp $
 # Unit test for iso9660
 
 # Test some low-level ISO9660 routines
@@ -8,8 +8,8 @@
 require "test/unit"
 Mypath  = File.expand_path(File.dirname(__FILE__))
 $: << Mypath + '/../lib'
-$: << Mypath + '/../lib/cdio'
-$: << Mypath + '/../lib/iso9660'
+$: << Mypath + '/../ext/cdio'
+$: << Mypath + '/../ext/iso9660'
 
 require "iso9660"
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.11 2006/12/09 04:49:33 rocky Exp $
+# $Id: cdiotest.rb,v 1.12 2006/12/09 09:59:49 rocky Exp $
 
 # Unit test for cdio
 #
@@ -10,7 +10,7 @@ old_dir = File.expand_path(Dir.pwd)
 if old_dir != Mypath
   Dir.chdir(Mypath)
 end
-$: << Mypath + '/../lib/cdio'
+$: << Mypath + '/../ext/cdio'
 $: << Mypath + '/../lib'
 require "cdio"
 

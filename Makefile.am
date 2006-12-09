@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.17 2006/12/09 04:49:33 rocky Exp $
+#   $Id: Makefile.am,v 1.18 2006/12/09 09:59:49 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
 #
@@ -24,8 +24,8 @@
 SWIG := @SWIG@
 SWIG_FLAGS := @SWIG_FLAGS@
 SO   := @SO@
-CDIO_EXTCONF = $(top_builddir)/lib/cdio/extconf.rb
-ISO_EXTCONF = $(top_builddir)/lib/iso9660/extconf.rb
+CDIO_EXTCONF = $(top_builddir)/ext/cdio/extconf.rb
+ISO_EXTCONF = $(top_builddir)/ext/iso9660/extconf.rb
 
 # Note rubydio.swg has to come first.
 CDIO_SRC = $(top_srcdir)/swig/rubycdio.swg   \
@@ -67,15 +67,15 @@ EXAMPLE_FILES = \
 	example/iso3.rb    \
 	example/tracks.rb
 
-CDIO_C   := $(top_builddir)/lib/cdio/rubycdio_wrap.c
-CDIO_OBJ := $(top_builddir)/lib/cdio/rubycdio_wrap.o
+CDIO_C   := $(top_builddir)/ext/cdio/rubycdio_wrap.c
+CDIO_OBJ := $(top_builddir)/ext/cdio/rubycdio_wrap.o
 
-ISO_C   := $(top_builddir)/lib/iso9660/rubyiso9660_wrap.c
-ISO_OBJ := $(top_builddir)/lib/iso9660/rubyiso9660_wrap.o
+ISO_C   := $(top_builddir)/ext/iso9660/rubyiso9660_wrap.c
+ISO_OBJ := $(top_builddir)/ext/iso9660/rubyiso9660_wrap.o
 
 RUBY = @RUBY@
-RUBYCDIO = lib/cdio/rubycdio$(SO)
-RUBYISO9660 = lib/iso9660/rubyiso9660$(SO)
+RUBYCDIO = ext/cdio/rubycdio$(SO)
+RUBYISO9660 = ext/iso9660/rubyiso9660$(SO)
 
 EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(ISO_SRC) $(ISO_C) $(CDIO_EXTCONF) \
              $(EXAMPLE_FILES) $(DATA_FILES) $(TEST_FILES) rubycdio.m4 \
@@ -102,10 +102,10 @@ $(CDIO_C): $(CDIO_SRC)
 	$(SWIG) -o $(CDIO_C) -outdir $(top_builddir) -ruby $(SWIG_FLAGS) $<
 
 $(RUBYCDIO): $(CDIO_C) $(CDIO_EXTCONF)
-	(cd lib/cdio && $(RUBY) extconf.rb && $(MAKE))
+	(cd ext/cdio && $(RUBY) extconf.rb && $(MAKE))
 
 $(RUBYISO9660): $(ISO_C) $(ISO_EXTCONF)
-	(cd lib/iso9660 && $(RUBY) extconf.rb && $(MAKE))
+	(cd ext/iso9660 && $(RUBY) extconf.rb && $(MAKE))
 
 $(ISO_C): $(ISO_SRC)
 	$(SWIG) -o $(ISO_C) -outdir $(top_builddir) -ruby $(SWIG_FLAGS) $<
@@ -116,7 +116,7 @@ test: test/cdiotest.rb test/isotest.rb $(RUBYCDIO) $(RUBYISO9660)
 
 clean-generic: 
 	-rm $(CDIO_C) $(ISO_C) $(CDIO_OBJ) $(ISO_OBJ) \
-	lib/cdio/rubycdio$(SO) lib/iso9660/rubyiso9660$(SO)
+	ext/cdio/rubycdio$(SO) ext/iso9660/rubyiso9660$(SO)
 
 # From libtool documentation amended with guidance from N. Boullis: 
 #
@@ -147,7 +147,7 @@ clean-generic:
 ## rubydio_libnum := $(rbcdio_la_CURRENT):$(rbcdio_la_REVISION):$(rbcdio_la_AGE)
 
 ##install-exec-hook:
-##	$(LN_S) ${prefix}/lib/librbcdio$(SO).$(rbcdio_libnum) ${prefix}/lib/rbcdio$(SO)
+##	$(LN_S) ${prefix}/ext/librbcdio$(SO).$(rbcdio_libnum) ${prefix}/ext/rbcdio$(SO)
 
 # cvs2cl
 MAINTAINERCLEANFILES = ChangeLog

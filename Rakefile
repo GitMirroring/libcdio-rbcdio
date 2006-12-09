@@ -1,6 +1,3 @@
-require 'rubygems'
-require 'rake/rdoctask'
-
 SO_NAME = "rubcdio.so"
 
 # ------- Default Package ----------
@@ -42,10 +39,78 @@ FILES = FileList[
 ]
 
 require 'rake/gempackagetask'
+task :default => [:all]
 
-task :default => [:package]
+# --- Redo Rake::PackageTask::define so tar uses -h to include
+# files of a symbolic link.
+module Rake
+  class PackageTask < TaskLib
+    # Create the tasks defined by this task library.
+    def define
+      fail "Version required (or :noversion)" if @version.nil?
+      @version = nil if :noversion == @version
 
-# Default GEM Specification
+      desc "Build all the packages"
+      task :package
+      
+      desc "Force a rebuild of the package files"
+      task :repackage => [:clobber_package, :package]
+      
+      desc "Remove package products" 
+      task :clobber_package do
+	rm_r package_dir rescue nil
+      end
+
+      task :clobber => [:clobber_package]
+
+      [
+	[need_tar, tgz_file, "z"],
+	[need_tar_gz, tar_gz_file, "z"],
+	[need_tar_bz2, tar_bz2_file, "j"]
+      ].each do |(need, file, flag)|
+	if need
+	  task :package => ["#{package_dir}/#{file}"]
+	  file "#{package_dir}/#{file}" => [package_dir_path] + package_files do
+	    chdir(package_dir) do
+	      sh %{tar #{flag}hcvf #{file} #{package_name}}
+	    end
+	  end
+	end
+      end
+      
+      if need_zip
+	task :package => ["#{package_dir}/#{zip_file}"]
+	file "#{package_dir}/#{zip_file}" => [package_dir_path] + package_files do
+	  chdir(package_dir) do
+	    sh %{zip -r #{zip_file} #{package_name}}
+	  end
+	end
+      end
+
+      directory package_dir
+
+      file package_dir_path => @package_files do
+	mkdir_p package_dir rescue nil
+	@package_files.each do |fn|
+	  f = File.join(package_dir_path, fn)
+	  fdir = File.dirname(f)
+	  mkdir_p(fdir) if !File.exist?(fdir)
+	  if File.directory?(fn)
+	    mkdir_p(f)
+	  else
+	    rm_f f
+	    safe_ln(fn, f)
+	  end
+	end
+      end
+      self
+    end
+  end
+end
+
+# ---------  GEM package ------
+require 'rubygems'
+desc "Create GEM spec file"
 default_spec = Gem::Specification.new do |spec|
   spec.name = PKG_NAME
   
@@ -81,14 +146,10 @@ EOF
 end
 
 # Rake task to build the default package
+desc "Build all the packages (gem, tgz, zip)"
 Rake::GemPackageTask.new(default_spec) do |pkg|
   pkg.need_zip = true
   pkg.need_tar = true
-  # Turn symbolic links into copies in the tar file
-  # require "debug"
-  Find.find('pkg') do |path|
-      pkg.package_files << path
-  end
 end
 
 ### Windows specification
@@ -115,6 +176,7 @@ end
 ##end
 
 
+# ---------  Publish ------
 desc "Publish rubycdio to RubyForge."
 task :publish do 
   require 'rake/contrib/sshpublisher'
@@ -126,18 +188,19 @@ task :publish do
         "/var/www/gforge-projects/rbcdio", ruby_debug_path)
 end
 
+desc "Create shared objects"
+task :all do
+  sh "./configure"
+  sh "make"
+end
+
 desc "Clear temp files"
 task :clean do
-  cd "ext" do
-    if File.exists?("Makefile")
-      sh "make clean"
-      rm "Makefile"
-    end
-  end
+  sh "make clean"
 end
 
 # ---------  RDoc Documentation ------
-desc "Generate rdoc documentation"
+require 'rake/rdoctask'
 Rake::RDocTask.new("rdoc") do |rdoc|
   rdoc.rdoc_dir = 'doc'
   rdoc.title    = "rbcdio-debug"
@@ -154,8 +217,14 @@ end
 
 # ---------  Regression tests ------
 require 'rake/testtask'
-desc "Run regression tests"
 Rake::TestTask.new('test') do |t|
   t.pattern = 'test/*.rb'
   t.warning = true
 end
+
+# 'check' is an the same thing as 'test'
+Rake::TestTask.new('check') do |t|
+  t.pattern = 'test/*.rb'
+  t.warning = true
+end
+

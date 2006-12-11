@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby 
-# $Id: cd-read.rb,v 1.6 2006/12/09 16:50:54 rocky Exp $
+# $Id: cd-read.rb,v 1.7 2006/12/11 03:12:21 rocky Exp $
 #
 # A program to read CD blocks. See read-cd from the libcdio distribution
 # more complete program.
@@ -96,12 +96,12 @@ help if options["--help"]
 if not options['--mode']
   puts "Mode option must given (and one of audio, m1f1, m1f2, m1f2 or m1f2)."
   exit(1)
-  begin
-    read_mode = read_modes[options['--mode']]
-  rescue KeyError
-    puts "Need to use the --mode option with one of audio, m1f1, m1f2, m1f2 or m1f2"
-    exit 1
-  end
+end
+begin
+  read_mode = read_modes[options['--mode']]
+rescue KeyError
+  puts "Need to use the --mode option with one of audio, m1f1, m1f2, m1f2 or m1f2"
+  exit 1
 end
 
 

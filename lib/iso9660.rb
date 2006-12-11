@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: iso9660.rb,v 1.7 2006/12/03 04:51:02 rocky Exp $
+# $Id: iso9660.rb,v 1.8 2006/12/11 20:35:11 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -66,7 +66,7 @@ def check_types()
     :"7bit"      => Rubyiso9660::SEVEN_BIT,
     :"achars"    => Rubyiso9660::ACHARS,
     :"dchars"    => Rubyiso9660::DCHARS
-    }
+  }
 end
 
 # Returns: bool
@@ -80,9 +80,8 @@ end
 #
 # true is returned if path is valid.
 def dirname_valid?(path)
-    return Rubyiso9660::dirname_valid?(path)
+  return Rubyiso9660::dirname_valid?(path)
 end
-
 
 # Returns: bool
 #
@@ -92,17 +91,16 @@ end
 # These are the DCHAR's plus some ASCII symbols including the space 
 # symbol.
 def achar?(achar)
-    if achar.class == Fixnum
-	# Is an integer. Is it too large?
-        if achar > 255 then return false end
-    elsif achar.class == String and achar.length() == 1
-        achar = achar[0]
-    else
-      return false
-    end
-    return Rubyiso9660::achar?(achar)
+  if achar.class == Fixnum
+    # Is an integer. Is it too large?
+    if achar > 255 then return false end
+  elsif achar.class == String and achar.length() == 1
+    achar = achar[0]
+  else
+    return false
+  end
+  return Rubyiso9660::achar?(achar)
 end
-
 
 # Returns: bool
 # 
@@ -113,17 +111,17 @@ end
 # dchar should either be a string of length one or the ord() of a string
 # of length 1.
 def dchar?(dchar)
-    if dchar.class == Fixnum
-	# Is an integer. Is it too large?
-        if dchar > 255 then return false end
-	# Not integer. Should be a string of length one then.
-        # We'll turn it into an integer.
-    elsif
-        dchar = dchar[0]
-    else
-        return false
-    end
-    return Rubyiso9660::dchar?(dchar)
+  if dchar.class == Fixnum
+    # Is an integer. Is it too large?
+    if dchar > 255 then return false end
+    # Not integer. Should be a string of length one then.
+    # We'll turn it into an integer.
+  elsif
+    dchar = dchar[0]
+  else
+    return false
+  end
+  return Rubyiso9660::dchar?(dchar)
 end
 
 # Returns: bool
@@ -138,7 +136,7 @@ end
 #   
 # true is returned if path is valid.
 def pathname_valid?(path)
-    return Rubyiso9660::pathname_valid?(path)
+  return Rubyiso9660::pathname_valid?(path)
 end
 
 # Take path and a version number and turn that into a ISO-9660
@@ -146,7 +144,7 @@ end
 # number. For example, mydir/file.ext -> MYDIR/FILE.EXT;1 for version 1.
 # The resulting ISO-9660 pathname is returned.
 def pathname_isofy(path, version=1)
-    return Rubyiso9660::pathname_isofy(path, version)
+  return Rubyiso9660::pathname_isofy(path, version)
 end
 
 # Returns: String
@@ -162,7 +160,7 @@ end
 # The translated string is returned and it will be larger than the input
 # filename.
 def name_translate(filename, joliet_level=0)
-    return Rubyiso9660::name_translate_ext(filename, joliet_level)
+  return Rubyiso9660::name_translate_ext(filename, joliet_level)
 end
 
 #---
@@ -182,390 +180,391 @@ end
 # If the I<check> parameter is given it must be one of the 'nocheck',
 # '7bit', 'achars' or 'dchars'. Case is not significant.
 def strncpy_pad(name, len, check)
-    if not check_types().member?(check)
-        puts "*** A CHECK parameter must be one of %s\n" % check_types.keys().join(',')
-        return nil
-    end
-    return Rubyiso9660::strncpy_pad(name, len, check_types()[check])
+  if not check_types().member?(check)
+    puts "*** A CHECK parameter must be one of %s\n" % check_types.keys().join(',')
+    return nil
+  end
+  return Rubyiso9660::strncpy_pad(name, len, check_types()[check])
 end
 
 class ISO9660
 
-    # = ISO 9660 Filesystem image reading
-    # == SYNOPSIS
+  # = ISO 9660 Filesystem image reading
+  # == SYNOPSIS
+  # 
+  # This encapsulates ISO 9660 filesystem Image handling. The class is
+  # often used in conjunction with ISO9660.
+  # 
+  #     require "cdio"
+  #     require "iso9660"
+  # 
+  #     iso = ISO9660::IFS::new('copying.iso')
+  #     id =  iso.get_application_id()
+  #     file_stats = iso.readdir($path)
+  #     for stat in file_stats
+  #        filename = stat["filename"]
+  #        lsn      = stat["lsn"]
+  #        size     = stat["size"]
+  #        sec_size = stat["secsize"]
+  #        is_dir   = stat["type"] == 2 ? 'd' : '-'
+  #        puts "%s [LSN %6d] %8d %s%s" % [is_dir, lsn, size, path,
+  #                                        name_translate(filename)]
+  #     end
+  # 
+  # == DESCRIPTION
+  # 
+  # This is an Object-Oriented interface to the GNU CD Input and Control
+  # library (libcdio) which is written in C. This class handles ISO
+  # 9660 aspects of an ISO 9600 image. An ISO 9660 image is distinct from
+  # a CD or a CD iamge in that the latter contains other CD-like
+  # information (e.g. tracks, information or assocated with the CD). See
+  # also ISO9660::FS for working with a CD or CD image.
+  # 
+
+
+  class IFS
+
+    # Create a new ISO 9660 object.  If source is given, open()
+    # is called using that and the optional iso_mask parameter;
+    # iso_mask is used only if source is specified.  If source is
+    # given but opening fails, nil is returned.  If source is not
+    # given, an object is always returned.
+    def initialize(source=nil, iso_mask=Rubyiso9660::EXTENSION_NONE)
+      @iso9660 = nil
+      if source
+        open(source, iso_mask)
+      end
+    end
+
+    # Returns: bool
     # 
-    # This encapsulates ISO 9660 filesystem Image handling. The class is
-    # often used in conjunction with ISO9660.
+    # Close previously opened ISO 9660 image and free resources
+    # associated with ISO9660.  Call this when done using using
+    # an ISO 9660 image.
+    def close()
+      if @iso9660
+        Rubyiso9660::close(@iso9660)
+      else
+        puts "***No object to close"
+      end
+      @iso9660 = nil
+    end
+
+    # Returns: [stat_href]
     # 
-    #     require "cdio"
-    #     require "iso9660"
+    # Find the filesystem entry that contains LSN and return
+    # file stat information about it. nil is returned on
+    # error.
+    def find_lsn(lsn)
+
+      if Rubycdio::VERSION_NUM <= 76
+        puts "*** Routine available only in libcdio versions >= 0.76"
+        return nil
+      end
+      
+      return Rubyiso9660::ifs_find_lsn(@iso9660, lsn)
+    end
+
+    # Returns: String (id)
+    #    
+    # Get the application ID stored in the Primary Volume Descriptor.
+    # nil is returned if there is some problem.
+    def application_id()
+      return Rubyiso9660::ifs_get_application_id(@iso9660)
+    end
+
+    # Returns: String (id)
     # 
-    #     iso = ISO9660::IFS::new('copying.iso')
-    #     id =  iso.get_application_id()
-    #     file_stats = iso.readdir($path)
-    #     for stat in file_stats
-    #        filename = stat["filename"]
-    #        lsn      = stat["lsn"]
-    #        size     = stat["size"]
-    #        sec_size = stat["secsize"]
-    #        is_dir   = stat["type"] == 2 ? 'd' : '-'
-    #        puts "%s [LSN %6d] %8d %s%s" % [is_dir, lsn, size, path,
-    #                                        name_translate(filename)]
-    #     end
-    # 
-    # == DESCRIPTION
-    # 
-    # This is an Object-Oriented interface to the GNU CD Input and Control
-    # library (libcdio) which is written in C. This class handles ISO
-    # 9660 aspects of an ISO 9600 image. An ISO 9660 image is distinct from
-    # a CD or a CD iamge in that the latter contains other CD-like
-    # information (e.g. tracks, information or assocated with the CD). See
-    # also ISO9660::FS for working with a CD or CD image.
-    # 
-
-    class IFS
-
-        # Create a new ISO 9660 object.  If source is given, open()
-        # is called using that and the optional iso_mask parameter;
-        # iso_mask is used only if source is specified.  If source is
-        # given but opening fails, nil is returned.  If source is not
-        # given, an object is always returned.
-        def initialize(source=nil, iso_mask=Rubyiso9660::EXTENSION_NONE)
-            @iso9660 = nil
-            if source
-                open(source, iso_mask)
-            end
-        end
-
-        # Returns: bool
-        # 
-        # Close previously opened ISO 9660 image and free resources
-        # associated with ISO9660.  Call this when done using using
-        # an ISO 9660 image.
-        def close()
-            if @iso9660
-                Rubyiso9660::close(@iso9660)
-            else
-                puts "***No object to close"
-            end
-            @iso9660 = nil
-        end
-
-        # Returns: [stat_href]
-        # 
-        # Find the filesystem entry that contains LSN and return
-        # file stat information about it. nil is returned on
-        # error.
-        def find_lsn(lsn)
-
-            if Rubycdio::VERSION_NUM <= 76
-                puts "*** Routine available only in libcdio versions >= 0.76"
-                return nil
-            end
-            
-            return Rubyiso9660::ifs_find_lsn(@iso9660, lsn)
-        end
-
-        # Returns: String (id)
-        #    
-        # Get the application ID stored in the Primary Volume Descriptor.
-        # nil is returned if there is some problem.
-        def application_id()
-            return Rubyiso9660::ifs_get_application_id(@iso9660)
-        end
-
-        # Returns: String (id)
-        # 
-        # Get the preparer ID stored in the Primary Volume Descriptor.
-        # nil is returned if there is some problem.
-        def preparer_id()
-            return Rubyiso9660::ifs_get_preparer_id(@iso9660)
-        end
-        
-        # Returns: String (id)
-        #    
-        # Get the publisher ID stored in the Primary Volume Descriptor.
-        # nil is returned if there is some problem.
-        def publisher_id()
-            return Rubyiso9660::ifs_get_publisher_id(@iso9660)
-        end
+    # Get the preparer ID stored in the Primary Volume Descriptor.
+    # nil is returned if there is some problem.
+    def preparer_id()
+      return Rubyiso9660::ifs_get_preparer_id(@iso9660)
+    end
     
-        # Returns: Fixnum (lsn)
-        #    
-        #    Get the Root LSN stored in the Primary Volume Descriptor.
-        #    nil is returned if there is some problem.
-        def root_lsn()
-            return Rubyiso9660::ifs_get_root_lsn(@iso9660)
-        end
-        
-        # Returns: String (id)
-        #    
-        # Get the Volume ID stored in the Primary Volume Descriptor.
-        # nil is returned if there is some problem.
-        #
-        def system_id()
-            return Rubyiso9660::ifs_get_system_id(@iso9660)
-        end
-
-        # Returns; String (id)
-        #    
-        # Get the Volume ID stored in the Primary Volume Descriptor.
-        # nil is returned if there is some problem.
-        def volume_id()
-            return Rubyiso9660::ifs_get_volume_id(@iso9660)
-        end
-          
-        # Returns: String (id)
-        #    
-        # Get the Volume ID stored in the Primary Volume Descriptor.
-        # nil is returned if there is some problem.
-        def volumeset_id()
-            return Rubyiso9660::ifs_get_volumeset_id(@iso9660)
-        end
-        
-        # Returns: bool
-        #
-        # Return true if we have an ISO9660 image open.
-        #
-        def open?()
-            return @iso9660 != nil
-        end
-
-        # Open an ISO 9660 image for reading. Subsequent operations
-        # will read from this ISO 9660 image.
-        #    
-        # This should be called before using any other routine
-        # except possibly new. It is implicitly called when a new is
-        # done specifying a source.
-        #    
-        # If device object was previously opened it is closed first.
-        #    
-        # See also open_fuzzy.
-        def open(source, iso_mask=Rubyiso9660::EXTENSION_NONE)
-            if @iso9660 != nil then close() end
-
-            @iso9660 = Rubyiso9660::open_ext(source, iso_mask)
-            return @iso9660 !=  nil
-        end
-
-        # Open an ISO 9660 image for reading. Subsequent operations
-        # will read from this ISO 9660 image. Some tolerence allowed
-        # for positioning the ISO9660 image. We scan for
-        # Rubyiso9660::STANDARD_ID and use that to set the eventual
-        # offset to adjust by (as long as that is <= fuzz).
-        #    
-        # This should be called before using any other routine
-        # except possibly new (which must be called first. It is
-        # implicitly called when a new is done specifying a source.
-        #    
-        # See also open.
-
-        def open_fuzzy(source, iso_mask=Rubyiso9660::EXTENSION_NONE,
-                       fuzz=20)
-            if @iso9660 != nil then close()  end
-            
-            if fuzz.class  != Fixnum
-                puts "*** Expecting fuzz to be an integer; got 'fuzz'"
-                return false
-            end
-            
-            @iso9660 = Rubyiso9660::open_fuzzy_ext(source, iso_mask, fuzz)
-            return @iso9660
-        end
-        
-        # Read the Super block of an ISO 9660 image but determine
-        # framesize and datastart and a possible additional
-        # offset. Generally here we are not reading an ISO 9660 image
-        # but a CD-Image which contains an ISO 9660 filesystem.
-        def read_fuzzy_superblock(iso_mask=Rubyiso9660::EXTENSION_NONE,
-                                  fuzz=20)
-            if fuzz.class != Fixnum
-                puts "*** Expecting fuzz to be an integer; got 'fuzz'"
-                return false
-            end
-            
-            return Rubyiso9660::ifs_fuzzy_read_superblock(@iso9660, 
-                                                          iso_mask,
-                                                          fuzz)
-        end
-        
-        # Read path (a directory) and return a list of iso9660 stat
-        # references
-        #    
-        # Each item of @iso_stat is a hash which contains
-        #
-        #    * lsn       - the Logical sector number (an integer)
-        #    * size      - the total size of the file in bytes
-        #    * secsize   - the number of sectors allocated
-        #    * filename  - the file name of the statbuf entry
-
-        #---
-        #  FIXME: If you look at iso9660.h you'll see more fields,
-        #  such as for Rock-Ridge specific fields or XA specific
-        #  fields. Eventually these will be added. Volunteers?
-        #+++
-
-        def readdir(dirname)
-            return Rubyiso9660::ifs_readdir(@iso9660, dirname)
-        end
-
-
-        # Returns: pvd
-        # 
-        # Read the Super block of an ISO 9660 image. This is the
-        # Primary Volume Descriptor (PVD) and perhaps a Supplemental
-        # Volume Descriptor if (Joliet) extensions are
-        # acceptable.
-        def read_pvd()
-            return Rubyiso9660::ifs_read_pvd(@iso9660)
-        end
-
-        # Returns: bool
-        # 
-        # Read the Super block of an ISO 9660 image. This is the
-        # Primary Volume Descriptor (PVD) and perhaps a Supplemental
-        # Volume Descriptor if (Joliet) extensions are
-        # acceptable.
-        def read_superblock(iso_mask=Rubyiso9660::EXTENSION_NONE)
-            
-            return Rubyiso9660::ifs_read_superblock(@iso9660, iso_mask)
-        end
-
-        # Returns; [size, str]
-        #
-        # Seek to a position and then read n blocks. A block is
-        # Rubycdio::ISO_BLOCKSIZE (2048) bytes. The Size in BYTES (not blocks)
-        # is returned.
-        def seek_read(start, size=1)
-            size *= Rubyiso9660::ISO_BLOCKSIZE
-            return Rubyiso9660::seek_read(@iso9660, start, size)
-        end
-
-        # Returns: {stat}
-        #    
-        # Return file status for path name psz_path. nil is returned on
-        # error.  If translate is true, version numbers in the ISO 9660
-        # name are dropped, i.e. ;1 is removed and if level 1 ISO-9660
-        # names are lowercased.
-        #    
-        # Each item of the return is a hash reference which contains:
-        #    
-        # * lsn      - the Logical sector number (an integer)
-        # * size     - the total size of the file in bytes
-        # * sec_size - the number of sectors allocated
-        # * filename - the file name of the statbuf entry
-        def stat(path, translate=false)
-            
-            if translate
-                values = Rubyiso9660::ifs_stat_translate(@iso9660, path)
-            else
-                values = Rubyiso9660::ifs_stat(@iso9660, path)
-            end
-            return values
-        end
-    end # IFS
-
-    # = ISO 9660 Filesystem reading
-    # == SYNOPSIS
-    # 
-    # This encapsulates ISO 9660 Filesystem aspects of CD Tracks. 
-    # As such this is a This library
-    # however needs to be used in conjunction with ISO9660.
-    # 
-    #     require "cdio"
-    #     require "iso9660"
-    #     cd = ISO9660::FS::new('/dev/cdrom')
-    #     statbuf = cd.stat("filename")
-    # 
-    #     blocks = (statbuf['size'].to_f / Rubycdio::ISO_BLOCKSIZE).ceil()
-    #     for i in 0.. block - 1
-    #         lsn = statbuf['lsn'] + i
-    #         size, buf = cd.read_data_blocks(lsn)
-    #         puts buf  
-    #     end
-    # 
-    # == DESCRIPTION
-    # 
-    # This is an Object-Oriented interface to the GNU CD Input and Control
-    # library (libcdio) which is written in C. This class handles ISO
-    # 9660 aspects of a tracks from a CD in a CD-ROM or as a track of a CD
-    # image. A CD image is distinct from an ISO 9660 image in that a CD
-    # image contains other CD-line information (e.g. tracks, information or
-    # assocated with the CD). See also ISO9660::IFS for working with an 
-    # ISO 9660 image.
-
-    class FS < Device
-
-        # find_lsn(lsn)->[stat_href]
-        # 
-        # Find the filesystem entry that contains LSN and return
-        # file stat information about it. nil is returned on
-        # error.
-        def find_lsn(lsn)
-            return Rubyiso9660::fs_find_lsn(@cd, lsn)
-        end
+    # Returns: String (id)
+    #    
+    # Get the publisher ID stored in the Primary Volume Descriptor.
+    # nil is returned if there is some problem.
+    def publisher_id()
+      return Rubyiso9660::ifs_get_publisher_id(@iso9660)
+    end
     
-        
-        # Read path (a directory) and return a list of iso9660 stat
-        # references
-        #    
-        #  Each item of a hash which contains
-        #
-        #  * lsn       - the Logical sector number (an integer)
-        #  * size      - the total size of the file in bytes
-        #  * sec_size  - the number of sectors allocated
-        #  * filename  - the file name of the statbuf entry
-        #  * is_dir    - 2 if a directory; 0 if a not;
-        #    
-        #  FIXME: If you look at iso9660.h you'll see more fields, such as for
-        #  Rock-Ridge specific fields or XA specific fields. Eventually these
-        #  will be added. Volunteers?
-            
-        def readdir(dirname)
-            return Rubyiso9660::fs_readdir(@cd, dirname)
-        end
+    # Returns: Fixnum (lsn)
+    #    
+    #    Get the Root LSN stored in the Primary Volume Descriptor.
+    #    nil is returned if there is some problem.
+    def root_lsn()
+      return Rubyiso9660::ifs_get_root_lsn(@iso9660)
+    end
+    
+    # Returns: String (id)
+    #    
+    # Get the Volume ID stored in the Primary Volume Descriptor.
+    # nil is returned if there is some problem.
+    #
+    def system_id()
+      return Rubyiso9660::ifs_get_system_id(@iso9660)
+    end
 
-        # Returns: pvd
-        #    
-        # Read the Super block of an ISO 9660 image. This is the
-        # Primary Volume Descriptor (PVD) and perhaps a Supplemental
-        # Volume Descriptor if (Joliet) extensions are
-        # acceptable.
-        def read_pvd()
-            return Rubyiso9660::fs_read_pvd(@cd)
-        end # read_pvd
+    # Returns; String (id)
+    #    
+    # Get the Volume ID stored in the Primary Volume Descriptor.
+    # nil is returned if there is some problem.
+    def volume_id()
+      return Rubyiso9660::ifs_get_volume_id(@iso9660)
+    end
+    
+    # Returns: String (id)
+    #    
+    # Get the Volume ID stored in the Primary Volume Descriptor.
+    # nil is returned if there is some problem.
+    def volumeset_id()
+      return Rubyiso9660::ifs_get_volumeset_id(@iso9660)
+    end
+    
+    # Returns: bool
+    #
+    # Return true if we have an ISO9660 image open.
+    #
+    def open?()
+      return @iso9660 != nil
+    end
 
-        # read_superblock(iso_mask=Rubyiso9660::EXTENSION_NONE)->bool
-        #    
-        # Read the Super block of an ISO 9660 image. This is the
-        # Primary Volume Descriptor (PVD) and perhaps a Supplemental
-        # Volume Descriptor if (Joliet) extensions are
-        # acceptable.
-        def read_superblock(iso_mask=Rubyiso9660::EXTENSION_NONE)
-            return Rubyiso9660::fs_read_superblock(@cd, iso_mask)
-        end # read_superblock
+    # Open an ISO 9660 image for reading. Subsequent operations
+    # will read from this ISO 9660 image.
+    #    
+    # This should be called before using any other routine
+    # except possibly new. It is implicitly called when a new is
+    # done specifying a source.
+    #    
+    # If device object was previously opened it is closed first.
+    #    
+    # See also open_fuzzy.
+    def open(source, iso_mask=Rubyiso9660::EXTENSION_NONE)
+      if @iso9660 != nil then close() end
 
-        # Returns: {stat}
-        #    
-        # Return file status for path name psz_path. nil is returned on
-        # error.  If translate is true, version numbers in the ISO 9660
-        # name are dropped, i.e. ;1 is removed and if level 1 ISO-9660
-        # names are lowercased.
-        #    
-        # Each item of the return is a hash reference which contains:
-        #    
-        #  * lsn      - the Logical sector number (an integer)
-        #  * size     - the total size of the file in bytes
-        #  * secsize  - the number of sectors allocated
-        #  * filename - the file name of the statbuf entry
-        #  * is_dir   - true if a directory; false if a not.
-        def stat(path, translate=false)
-            if translate
-                value = Rubyiso9660::fs_stat_translate(@cd, path)
-            else
-                value = Rubyiso9660::fs_stat(@cd, path)
-            end
-            return value
-        end # stat
-    end # FS
+      @iso9660 = Rubyiso9660::open_ext(source, iso_mask)
+      return @iso9660 !=  nil
+    end
+
+    # Open an ISO 9660 image for reading. Subsequent operations
+    # will read from this ISO 9660 image. Some tolerence allowed
+    # for positioning the ISO9660 image. We scan for
+    # Rubyiso9660::STANDARD_ID and use that to set the eventual
+    # offset to adjust by (as long as that is <= fuzz).
+    #    
+    # This should be called before using any other routine
+    # except possibly new (which must be called first. It is
+    # implicitly called when a new is done specifying a source.
+    #    
+    # See also open.
+
+    def open_fuzzy(source, iso_mask=Rubyiso9660::EXTENSION_NONE,
+                   fuzz=20)
+      if @iso9660 != nil then close()  end
+      
+      if fuzz.class  != Fixnum
+        puts "*** Expecting fuzz to be an integer; got 'fuzz'"
+        return false
+      end
+      
+      @iso9660 = Rubyiso9660::open_fuzzy_ext(source, iso_mask, fuzz)
+      return @iso9660
+    end
+    
+    # Read the Super block of an ISO 9660 image but determine
+    # framesize and datastart and a possible additional
+    # offset. Generally here we are not reading an ISO 9660 image
+    # but a CD-Image which contains an ISO 9660 filesystem.
+    def read_fuzzy_superblock(iso_mask=Rubyiso9660::EXTENSION_NONE,
+                              fuzz=20)
+      if fuzz.class != Fixnum
+        puts "*** Expecting fuzz to be an integer; got 'fuzz'"
+        return false
+      end
+      
+      return Rubyiso9660::ifs_fuzzy_read_superblock(@iso9660, 
+                                                    iso_mask,
+                                                    fuzz)
+    end
+    
+    # Read path (a directory) and return a list of iso9660 stat
+    # references
+    #    
+    # Each item of @iso_stat is a hash which contains
+    #
+    #    * lsn       - the Logical sector number (an integer)
+    #    * size      - the total size of the file in bytes
+    #    * secsize   - the number of sectors allocated
+    #    * filename  - the file name of the statbuf entry
+
+    #---
+    #  FIXME: If you look at iso9660.h you'll see more fields,
+    #  such as for Rock-Ridge specific fields or XA specific
+    #  fields. Eventually these will be added. Volunteers?
+    #+++
+
+    def readdir(dirname)
+      return Rubyiso9660::ifs_readdir(@iso9660, dirname)
+    end
+
+
+    # Returns: pvd
+    # 
+    # Read the Super block of an ISO 9660 image. This is the
+    # Primary Volume Descriptor (PVD) and perhaps a Supplemental
+    # Volume Descriptor if (Joliet) extensions are
+    # acceptable.
+    def read_pvd()
+      return Rubyiso9660::ifs_read_pvd(@iso9660)
+    end
+
+    # Returns: bool
+    # 
+    # Read the Super block of an ISO 9660 image. This is the
+    # Primary Volume Descriptor (PVD) and perhaps a Supplemental
+    # Volume Descriptor if (Joliet) extensions are
+    # acceptable.
+    def read_superblock(iso_mask=Rubyiso9660::EXTENSION_NONE)
+      
+      return Rubyiso9660::ifs_read_superblock(@iso9660, iso_mask)
+    end
+
+    # Returns; [size, str]
+    #
+    # Seek to a position and then read n blocks. A block is
+    # Rubycdio::ISO_BLOCKSIZE (2048) bytes. The Size in BYTES (not blocks)
+    # is returned.
+    def seek_read(start, size=1)
+      size *= Rubyiso9660::ISO_BLOCKSIZE
+      return Rubyiso9660::seek_read(@iso9660, start, size)
+    end
+
+    # Returns: {stat}
+    #    
+    # Return file status for path name psz_path. nil is returned on
+    # error.  If translate is true, version numbers in the ISO 9660
+    # name are dropped, i.e. ;1 is removed and if level 1 ISO-9660
+    # names are lowercased.
+    #    
+    # Each item of the return is a hash reference which contains:
+    #    
+    # * lsn      - the Logical sector number (an integer)
+    # * size     - the total size of the file in bytes
+    # * sec_size - the number of sectors allocated
+    # * filename - the file name of the statbuf entry
+    def stat(path, translate=false)
+      
+      if translate
+        values = Rubyiso9660::ifs_stat_translate(@iso9660, path)
+      else
+        values = Rubyiso9660::ifs_stat(@iso9660, path)
+      end
+      return values
+    end
+  end # IFS
+
+  # = ISO 9660 Filesystem reading
+  # == SYNOPSIS
+  # 
+  # This encapsulates ISO 9660 Filesystem aspects of CD Tracks. 
+  # As such this is a This library
+  # however needs to be used in conjunction with ISO9660.
+  # 
+  #     require "cdio"
+  #     require "iso9660"
+  #     cd = ISO9660::FS::new('/dev/cdrom')
+  #     statbuf = cd.stat("filename")
+  # 
+  #     blocks = (statbuf['size'].to_f / Rubycdio::ISO_BLOCKSIZE).ceil()
+  #     for i in 0.. block - 1
+  #         lsn = statbuf['lsn'] + i
+  #         size, buf = cd.read_data_blocks(lsn)
+  #         puts buf  
+  #     end
+  # 
+  # == DESCRIPTION
+  # 
+  # This is an Object-Oriented interface to the GNU CD Input and Control
+  # library (libcdio) which is written in C. This class handles ISO
+  # 9660 aspects of a tracks from a CD in a CD-ROM or as a track of a CD
+  # image. A CD image is distinct from an ISO 9660 image in that a CD
+  # image contains other CD-line information (e.g. tracks, information or
+  # assocated with the CD). See also ISO9660::IFS for working with an 
+  # ISO 9660 image.
+
+  class FS < Device
+
+    # find_lsn(lsn)->[stat_href]
+    # 
+    # Find the filesystem entry that contains LSN and return
+    # file stat information about it. nil is returned on
+    # error.
+    def find_lsn(lsn)
+      return Rubyiso9660::fs_find_lsn(@cd, lsn)
+    end
+    
+    
+    # Read path (a directory) and return a list of iso9660 stat
+    # references
+    #    
+    #  Each item of a hash which contains
+    #
+    #  * lsn       - the Logical sector number (an integer)
+    #  * size      - the total size of the file in bytes
+    #  * sec_size  - the number of sectors allocated
+    #  * filename  - the file name of the statbuf entry
+    #  * is_dir    - 2 if a directory; 0 if a not;
+    #    
+    #  FIXME: If you look at iso9660.h you'll see more fields, such as for
+    #  Rock-Ridge specific fields or XA specific fields. Eventually these
+    #  will be added. Volunteers?
+    
+    def readdir(dirname)
+      return Rubyiso9660::fs_readdir(@cd, dirname)
+    end
+
+    # Returns: pvd
+    #    
+    # Read the Super block of an ISO 9660 image. This is the
+    # Primary Volume Descriptor (PVD) and perhaps a Supplemental
+    # Volume Descriptor if (Joliet) extensions are
+    # acceptable.
+    def read_pvd()
+      return Rubyiso9660::fs_read_pvd(@cd)
+    end # read_pvd
+
+    # read_superblock(iso_mask=Rubyiso9660::EXTENSION_NONE)->bool
+    #    
+    # Read the Super block of an ISO 9660 image. This is the
+    # Primary Volume Descriptor (PVD) and perhaps a Supplemental
+    # Volume Descriptor if (Joliet) extensions are
+    # acceptable.
+    def read_superblock(iso_mask=Rubyiso9660::EXTENSION_NONE)
+      return Rubyiso9660::fs_read_superblock(@cd, iso_mask)
+    end # read_superblock
+
+    # Returns: {stat}
+    #    
+    # Return file status for path name psz_path. nil is returned on
+    # error.  If translate is true, version numbers in the ISO 9660
+    # name are dropped, i.e. ;1 is removed and if level 1 ISO-9660
+    # names are lowercased.
+    #    
+    # Each item of the return is a hash reference which contains:
+    #    
+    #  * lsn      - the Logical sector number (an integer)
+    #  * size     - the total size of the file in bytes
+    #  * secsize  - the number of sectors allocated
+    #  * filename - the file name of the statbuf entry
+    #  * is_dir   - true if a directory; false if a not.
+    def stat(path, translate=false)
+      if translate
+        value = Rubyiso9660::fs_stat_translate(@cd, path)
+      else
+        value = Rubyiso9660::fs_stat(@cd, path)
+      end
+      return value
+    end # stat
+  end # FS
 end # ISO9660

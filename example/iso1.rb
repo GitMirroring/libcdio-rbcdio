@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: iso1.rb,v 1.6 2006/12/09 16:50:54 rocky Exp $
+# $Id: iso1.rb,v 1.7 2006/12/14 12:55:02 rocky Exp $
 #
 # A simple program to show using libiso9660 to list files in a directory of
 # an ISO-9660 image.
@@ -83,7 +83,7 @@ for stat in file_stats
     sec_size = stat["secsize"]
     is_dir   = stat["type"] == 2 ? 'd' : '-'
     puts "%s [LSN %6d] %8d %s%s" % [is_dir, lsn, size, path,
-                                    name_translate(filename)]
+                                    ISO9660.name_translate(filename)]
 end
 iso.close()
 exit(0)

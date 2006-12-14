@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: iso9660.rb,v 1.8 2006/12/11 20:35:11 rocky Exp $
+# $Id: iso9660.rb,v 1.9 2006/12/14 12:55:02 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -58,133 +58,6 @@ require "rubyiso9660"
 
 # General device or driver exceptions
 class DeviceException < Exception
-end
-
-def check_types()
-  return {
-    :"nocheck"   => Rubyiso9660::NOCHECK,
-    :"7bit"      => Rubyiso9660::SEVEN_BIT,
-    :"achars"    => Rubyiso9660::ACHARS,
-    :"dchars"    => Rubyiso9660::DCHARS
-  }
-end
-
-# Returns: bool
-#
-# Check that path is a valid ISO-9660 directory name.
-#
-# A valid directory name should not start out with a slash (/), 
-# dot (.) or null byte, should be less than 37 characters long, 
-# have no more than 8 characters in a directory component 
-# which is separated by a /, and consist of only DCHARs. 
-#
-# true is returned if path is valid.
-def dirname_valid?(path)
-  return Rubyiso9660::dirname_valid?(path)
-end
-
-# Returns: bool
-#
-# Return 1 if achar is an ACHAR. achar should either be a string of 
-# length one or the ord() of a string of length 1.
-# 
-# These are the DCHAR's plus some ASCII symbols including the space 
-# symbol.
-def achar?(achar)
-  if achar.class == Fixnum
-    # Is an integer. Is it too large?
-    if achar > 255 then return false end
-  elsif achar.class == String and achar.length() == 1
-    achar = achar[0]
-  else
-    return false
-  end
-  return Rubyiso9660::achar?(achar)
-end
-
-# Returns: bool
-# 
-# Return 1 if dchar is a DCHAR - a character that can appear in an an
-# ISO-9600 level 1 directory name. These are the ASCII capital
-# letters A-Z, the digits 0-9 and an underscore.
-# 
-# dchar should either be a string of length one or the ord() of a string
-# of length 1.
-def dchar?(dchar)
-  if dchar.class == Fixnum
-    # Is an integer. Is it too large?
-    if dchar > 255 then return false end
-    # Not integer. Should be a string of length one then.
-    # We'll turn it into an integer.
-  elsif
-    dchar = dchar[0]
-  else
-    return false
-  end
-  return Rubyiso9660::dchar?(dchar)
-end
-
-# Returns: bool
-# 
-# Check that path is a valid ISO-9660 pathname.  
-# 
-# A valid pathname contains a valid directory name, if one appears and
-# the filename portion should be no more than 8 characters for the
-# file prefix and 3 characters in the extension (or portion after a
-# dot). There should be exactly one dot somewhere in the filename
-# portion and the filename should be composed of only DCHARs.
-#   
-# true is returned if path is valid.
-def pathname_valid?(path)
-  return Rubyiso9660::pathname_valid?(path)
-end
-
-# Take path and a version number and turn that into a ISO-9660
-# pathname.  (That's just the pathname followed by ';' and the version
-# number. For example, mydir/file.ext -> MYDIR/FILE.EXT;1 for version 1.
-# The resulting ISO-9660 pathname is returned.
-def pathname_isofy(path, version=1)
-  return Rubyiso9660::pathname_isofy(path, version)
-end
-
-# Returns: String
-# 
-# Convert an ISO-9660 file name of the kind that is that stored in a ISO
-# 9660 directory entry into what's usually listed as the file name in a
-# listing.  Lowercase name if no Joliet Extension interpretation. Remove
-# trailing ;1's or .;1's and turn the other ;'s into version numbers.
-# 
-# If joliet_level is not given it is 0 which means use no Joliet
-# Extensions. Otherwise use the specified the Joliet level. 
-# 
-# The translated string is returned and it will be larger than the input
-# filename.
-def name_translate(filename, joliet_level=0)
-  return Rubyiso9660::name_translate_ext(filename, joliet_level)
-end
-
-#---
-# FIXME: should be
-# def stat_array_to_dict(*args):
-# Probably have a SWIG error.
-#+++
-
-# Returns: String
-#
-# Pad string 'name' with spaces to size len and return this. If 'len' is
-# less than the length of 'src', the return value will be truncated to
-# the first len characters of 'name'.
-# 
-# 'name' can also be scanned to see if it contains only ACHARs, DCHARs,
-# or 7-bit ASCII chars, and this is specified via the 'check' parameter. 
-# If the I<check> parameter is given it must be one of the 'nocheck',
-# '7bit', 'achars' or 'dchars'. Case is not significant.
-def strncpy_pad(name, len, check)
-  if not check_types().member?(check)
-    puts "*** A CHECK parameter must be one of %s\n" % check_types.keys().join(',')
-    return nil
-  end
-  return Rubyiso9660::strncpy_pad(name, len, check_types()[check])
 end
 
 class ISO9660
@@ -566,5 +439,132 @@ class ISO9660
       end
       return value
     end # stat
-  end # FS
-end # ISO9660
+  end # class FS
+end # class ISO9660
+
+def ISO9660.check_types()
+  return {
+    :"nocheck"   => Rubyiso9660::NOCHECK,
+    :"7bit"      => Rubyiso9660::SEVEN_BIT,
+    :"achars"    => Rubyiso9660::ACHARS,
+    :"dchars"    => Rubyiso9660::DCHARS
+  }
+end
+
+# Returns: bool
+#
+# Check that path is a valid ISO-9660 directory name.
+#
+# A valid directory name should not start out with a slash (/), 
+# dot (.) or null byte, should be less than 37 characters long, 
+# have no more than 8 characters in a directory component 
+# which is separated by a /, and consist of only DCHARs. 
+#
+# true is returned if path is valid.
+def ISO9660.dirname_valid?(path)
+  return Rubyiso9660::dirname_valid?(path)
+end
+
+# Returns: bool
+#
+# Return 1 if achar is an ACHAR. achar should either be a string of 
+# length one or the ord() of a string of length 1.
+# 
+# These are the DCHAR's plus some ASCII symbols including the space 
+# symbol.
+def ISO9660.achar?(achar)
+  if achar.class == Fixnum
+    # Is an integer. Is it too large?
+    if achar > 255 then return false end
+  elsif achar.class == String and achar.length() == 1
+    achar = achar[0]
+  else
+    return false
+  end
+  return Rubyiso9660::achar?(achar)
+end
+
+# Returns: bool
+# 
+# Return 1 if dchar is a DCHAR - a character that can appear in an an
+# ISO-9600 level 1 directory name. These are the ASCII capital
+# letters A-Z, the digits 0-9 and an underscore.
+# 
+# dchar should either be a string of length one or the ord() of a string
+# of length 1.
+def ISO9660.dchar?(dchar)
+  if dchar.class == Fixnum
+    # Is an integer. Is it too large?
+    if dchar > 255 then return false end
+    # Not integer. Should be a string of length one then.
+    # We'll turn it into an integer.
+  elsif
+    dchar = dchar[0]
+  else
+    return false
+  end
+  return Rubyiso9660::dchar?(dchar)
+end
+
+# Returns: bool
+# 
+# Check that path is a valid ISO-9660 pathname.  
+# 
+# A valid pathname contains a valid directory name, if one appears and
+# the filename portion should be no more than 8 characters for the
+# file prefix and 3 characters in the extension (or portion after a
+# dot). There should be exactly one dot somewhere in the filename
+# portion and the filename should be composed of only DCHARs.
+#   
+# true is returned if path is valid.
+def ISO9660.pathname_valid?(path)
+  return Rubyiso9660::pathname_valid?(path)
+end
+
+# Take path and a version number and turn that into a ISO-9660
+# pathname.  (That's just the pathname followed by ';' and the version
+# number. For example, mydir/file.ext -> MYDIR/FILE.EXT;1 for version 1.
+# The resulting ISO-9660 pathname is returned.
+def ISO9660.pathname_isofy(path, version=1)
+  return Rubyiso9660::pathname_isofy(path, version)
+end
+
+# Returns: String
+# 
+# Convert an ISO-9660 file name of the kind that is that stored in a ISO
+# 9660 directory entry into what's usually listed as the file name in a
+# listing.  Lowercase name if no Joliet Extension interpretation. Remove
+# trailing ;1's or .;1's and turn the other ;'s into version numbers.
+# 
+# If joliet_level is not given it is 0 which means use no Joliet
+# Extensions. Otherwise use the specified the Joliet level. 
+# 
+# The translated string is returned and it will be larger than the input
+# filename.
+def ISO9660.name_translate(filename, joliet_level=0)
+  return Rubyiso9660::name_translate_ext(filename, joliet_level)
+end
+
+#---
+# FIXME: should be
+# def stat_array_to_dict(*args):
+# Probably have a SWIG error.
+#+++
+
+# Returns: String
+#
+# Pad string 'name' with spaces to size len and return this. If 'len' is
+# less than the length of 'src', the return value will be truncated to
+# the first len characters of 'name'.
+# 
+# 'name' can also be scanned to see if it contains only ACHARs, DCHARs,
+# or 7-bit ASCII chars, and this is specified via the 'check' parameter. 
+# If the I<check> parameter is given it must be one of the 'nocheck',
+# '7bit', 'achars' or 'dchars'. Case is not significant.
+def ISO9660.strncpy_pad(name, len, check)
+  if not ISO9660.check_types().member?(check)
+    puts "*** A CHECK parameter must be one of %s\n" % ISO9660.check_types.keys().join(',')
+    return nil
+  end
+  return Rubyiso9660::strncpy_pad(name, len, ISO9660.check_types()[check])
+end

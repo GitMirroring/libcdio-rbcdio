@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: isotest.rb,v 1.6 2006/12/09 09:59:49 rocky Exp $
+# $Id: isotest.rb,v 1.7 2006/12/14 12:55:02 rocky Exp $
 # Unit test for iso9660
 
 # Test some low-level ISO9660 routines
@@ -35,12 +35,12 @@ class ISO9660Tests < Test::Unit::TestCase
         bad = 0
         c = ?A
         while c<= ?Z
-            if not dchar?(c)
-                puts "Failed iso9660_achar? test on %c" % c
+            if not ISO9660.dchar?(c)
+                puts "Failed ISO9660.achar? test on %c" % c
                 bad += 1
             end
-            if not achar?(c):
-                puts "Failed iso9660_achar? test on %c" % c
+            if not ISO9660.achar?(c):
+                puts "Failed ISO9660.achar? test on %c" % c
                 bad += 1
             end
             c += 1
@@ -50,12 +50,12 @@ class ISO9660Tests < Test::Unit::TestCase
         bad=0
         c= ?0
         while c<= ?9
-            if not dchar?(c)
-                puts "Failed iso9660_dchar? test on %c" % c
+            if not ISO9660.dchar?(c)
+                puts "Failed ISO9660.dchar? test on %c" % c
                 bad += 1
             end
-            if not achar?(c)
-                puts "Failed iso9660_achar? test on %c" % c
+            if not ISO9660.achar?(c)
+                puts "Failed ISO9660.achar? test on %c" % c
                 bad += 1
             end
             c += 1
@@ -66,11 +66,11 @@ class ISO9660Tests < Test::Unit::TestCase
         i=0
         while i<=13
             c = @@achars[i][0]
-            if dchar?(c)
+            if ISO9660.dchar?(c)
                 puts "Should not pass dchar? test on %c" % c
                 bad += 1
             end
-            if not achar?(c)
+            if not ISO9660.achar?(c)
                 puts "Failed achar? test on symbol %c" % c
                 bad += 1
             end
@@ -80,30 +80,30 @@ class ISO9660Tests < Test::Unit::TestCase
         assert_equal(true, bad==0, 'dchar? & achar? symbols')
     end # test_chars
 
-    # Test rbiso9660.strncpy_pad
+    # Test ISO9660.strncpy_pad
     def test_strncpy_pad()
 
-        dst = strncpy_pad("1_3", 5, :dchars)
+        dst = ISO9660.strncpy_pad("1_3", 5, :dchars)
         assert_equal(dst, "1_3  ", "strncpy_pad DCHARS")
     
-        dst = strncpy_pad("ABC!123", 2, :achars)
+        dst = ISO9660.strncpy_pad("ABC!123", 2, :achars)
         assert_equal(dst, "AB", "strncpy_pad ACHARS truncation")
     end
 
-    # Test pyiso9660.dirname_valid?
+    # Test ISO9660.dirname_valid?
     def test_dirname()
         
-        assert_equal(false, dirname_valid?("/NOGOOD"),
+        assert_equal(false, ISO9660.dirname_valid?("/NOGOOD"),
                      "dirname_valid? - /NOGOOD is no good.")
 
         assert_equal(false, 
-                     dirname_valid?("LONGDIRECTORY/NOGOOD"),
+                     ISO9660.dirname_valid?("LONGDIRECTORY/NOGOOD"),
                      "pyiso9660.dirname_valid? - too long directory")
 
-        assert_equal(true, dirname_valid?("OKAY/DIR"),
+        assert_equal(true, ISO9660.dirname_valid?("OKAY/DIR"),
                      "dirname_valid? - OKAY/DIR should pass ")
 
-        assert_equal(false, dirname_valid?("OKAY/FILE.EXT"),
+        assert_equal(false, ISO9660.dirname_valid?("OKAY/FILE.EXT"),
                      "dirname_valid? - OKAY/FILENAME.EXT")
     end # test_dirname
 
@@ -141,18 +141,18 @@ class ISO9660Tests < Test::Unit::TestCase
     # Test pathname_valid?
     def test_pathname_valid()
         # require "debug"
-        assert_equal(true, pathname_valid?("OKAY/FILE.EXT"),
+        assert_equal(true, ISO9660.pathname_valid?("OKAY/FILE.EXT"),
                      "pyiso9660.dirname_valid? - OKAY/FILE.EXT ")
         assert_equal(false, 
-                     pathname_valid?("OKAY/FILENAMELONG.EXT"),
+                     ISO9660.pathname_valid?("OKAY/FILENAMELONG.EXT"),
                      'invalid pathname, long basename')
 
         assert_equal(false, 
-                     pathname_valid?("OKAY/FILE.LONGEXT"),
+                     ISO9660.pathname_valid?("OKAY/FILE.LONGEXT"),
                      "pathname_valid? - long extension" )
 
-        dst = pathname_isofy("this/file.ext", 1)
-        assert(dst != "this/file.ext1", "iso9660_pathname_isofy")
+        dst = ISO9660.pathname_isofy("this/file.ext", 1)
+        assert(dst != "this/file.ext1", "ISO9660.pathname_isofy")
     end # test_pathname_valid
 
 #     # Test time

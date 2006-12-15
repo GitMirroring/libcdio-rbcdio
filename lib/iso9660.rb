@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: iso9660.rb,v 1.9 2006/12/14 12:55:02 rocky Exp $
+# $Id: iso9660.rb,v 1.10 2006/12/15 04:51:25 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -86,13 +86,12 @@ class ISO9660
   # 
   # == DESCRIPTION
   # 
-  # This is an Object-Oriented interface to the GNU CD Input and Control
-  # library (libcdio) which is written in C. This class handles ISO
-  # 9660 aspects of an ISO 9600 image. An ISO 9660 image is distinct from
-  # a CD or a CD iamge in that the latter contains other CD-like
-  # information (e.g. tracks, information or assocated with the CD). See
-  # also ISO9660::FS for working with a CD or CD image.
-  # 
+  # This is an Ruby interface to the GNU CD Input and Control library
+  # (libcdio) which is written in C. This class handles ISO 9660
+  # aspects of an ISO 9600 image. An ISO 9660 image is distinct from a
+  # CD or a CD iamge in that the latter contains other CD-like
+  # information (e.g. tracks, information or assocated with the
+  # CD). See also ISO9660::FS for working with a CD or CD image.
 
 
   class IFS

@@ -38,7 +38,8 @@ FILES = FileList[
   'test/Makefile',
   'test/Rakefile',
   'test/cdda.bin',
-  'test/cdda.cue'
+  'test/cdda.cue',
+  'test/cdda.toc'
 ]
 
 require 'rake/gempackagetask'

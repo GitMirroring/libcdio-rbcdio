@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: device.rb,v 1.8 2006/12/09 11:06:13 rocky Exp $
+# $Id: device.rb,v 1.9 2006/12/16 03:44:48 rocky Exp $
 #
 # A Program to show CD-ROM device information
 
@@ -20,8 +20,8 @@
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 mypath = File.dirname(__FILE__)
-if(File::exists?(mypath + "/../ext/rb_cdio.so"))
-  $: << File.dirname(__FILE__) + '/../lib/cdio'
+if(File::exists?(mypath + "/../lib/cdio.rb"))
+  $: << File.dirname(__FILE__) + '/../ext/cdio'
   $: << File.dirname(__FILE__) + '/../lib'
 else
   require 'rubygems'
@@ -41,14 +41,14 @@ end
 if ARGV.length() > 0
     begin
         drive_name = ARGV[0]
-        d = Device.new(drive_name)
+        d = Cdio::Device.new(drive_name)
     rescue IOError
         puts "Problem opening CD-ROM: %s" % drive_name
         exit(1)
     end
 else
     begin
-        d = Device.new("", Rubycdio::DRIVER_UNKNOWN)
+        d = Cdio::Device.new("", Rubycdio::DRIVER_UNKNOWN)
         drive_name = d.device()
     rescue IOError:
         puts "Problem finding a CD-ROM"

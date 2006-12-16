@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.16 2006/12/09 16:50:54 rocky Exp $
+# $Id: cdio.rb,v 1.17 2006/12/16 03:44:48 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -66,6 +66,8 @@
 # 
 
 require "rubycdio"
+
+module Cdio
 
 # Raise a Driver Error exception on error as determined by drc
 def possibly_raise_exception__(drc, msg=nil)
@@ -968,6 +970,8 @@ class Track
 
   end # class Track
 
+end # Cdio
+include Cdio
 #
 # Local variables:
 #  mode: Ruby

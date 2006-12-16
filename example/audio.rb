@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: audio.rb,v 1.7 2006/12/09 11:06:13 rocky Exp $
+# $Id: audio.rb,v 1.8 2006/12/16 03:44:48 rocky Exp $
 #
 # A program to show use of audio controls. See cdda-player from the
 # libcdio distribution for a more complete program.
@@ -22,7 +22,7 @@
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 mypath = File.dirname(__FILE__)
-if(File::exists?(mypath + "/../ext/rb_cdio.so"))
+if(File::exists?(mypath + "/../ext/cdio/rubycdio.so"))
   $: << File.dirname(__FILE__) + '/../ext/cdio'
   $: << File.dirname(__FILE__) + '/../lib'
 else
@@ -92,7 +92,7 @@ help if options["--help"]
 if options['--close']
     begin
         device_name = options['--close']
-        Rubycdio::close_tray(device_name)
+        Cdio::close_tray(device_name)
     rescue DeviceException
         puts "Closing tray of CD-ROM drive %s failed" % drive_name
     end
@@ -100,14 +100,14 @@ end
         
 if ARGV.length() > 0
     begin
-        d = Device.new(ARGV.first)
+        d = Cdio::Device.new(ARGV.first)
     rescue IOError
         puts "Problem opening CD-ROM: %s" % device_name
         exit(1)
     end
 else
     begin
-        d = Device.new(nil, Rubycdio::DRIVER_UNKNOWN)
+        d = Cdio::Device.new(nil, Rubycdio::DRIVER_UNKNOWN)
     rescue IOError
         puts "Problem finding a CD-ROM"
         exit(1)
@@ -153,28 +153,28 @@ elsif options["--pause"]:
     begin
         puts "Pausing playing in drive %s" % device_name
         d.audio_pause()
-    rescue DeviceException
+    rescue Cdio::DeviceException
         puts "Pause failed on drive %s" % device_name
     end
 elsif options["--resume"]:
     begin
         puts "Resuming playing in drive %s" % device_name
         d.audio_resume()
-    rescue DeviceException
+    rescue Cdio::DeviceException
         puts "Resume failed on drive %s" % device_name
     end
 elsif options["--stop"]:
     begin
         puts "Stopping playing in drive %s" % device_name
         d.audio_stop()
-    rescue DeviceException
+    rescue Cdio::DeviceException
         puts "Stopping failed on drive %s" % device_name
     end
 elsif options["--eject"]:
     begin
         puts "Ejecting CD in drive %s" % device_name
         d.eject_media()
-    rescue DriverUnsupportedError
+    rescue Cdio::DriverUnsupportedError
         puts "Eject not supported for %s" % device_name
     rescue DeviceException
         puts "Eject of CD-ROM drive %s failed" % device_name

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: tracks.rb,v 1.8 2006/12/09 16:50:54 rocky Exp $
+# $Id: tracks.rb,v 1.9 2006/12/16 03:44:48 rocky Exp $
 # A program to show CD information
 
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
@@ -30,15 +30,15 @@ require "cdio"
 
 if ARGV.length() > 0
     begin
-        d = Device.new(@ARGV[1])
-    rescue IOError
+        d = Cdio::Device.new(@ARGV[1])
+    rescue Cdio::IOError
         puts "Problem opening CD-ROM: %s" % @ARGV[1]
         exit(1)
     end
 else
     begin
-        d = Device.new("", Rubycdio::DRIVER_UNKNOWN)
-    rescue IOError
+        d = Cdio::Device.new("", Rubycdio::DRIVER_UNKNOWN)
+    rescue Cdio::IOError
         puts "Problem finding a CD-ROM"
         exit(1)
     end
@@ -58,7 +58,7 @@ begin
     last_session = d.last_session()
     puts "CD-ROM %s has %d track(s) and %d session(s)." % 
     [d.device(), d.num_tracks(), last_session]
-rescue DriverUnsupportedError:
+rescue Cdio::DriverUnsupportedError:
     puts "CD-ROM %s has %d track(s). " % [d.device(), d.num_tracks()]
 end
 

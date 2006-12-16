@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: eject.rb,v 1.8 2006/12/09 16:50:54 rocky Exp $
+# $Id: eject.rb,v 1.9 2006/12/16 03:44:48 rocky Exp $
 #  
 # A program to Eject and close CD-ROM drive
 
@@ -32,14 +32,14 @@ require "cdio"
 if ARGV.length() > 0
     begin
         drive_name=@ARGV[1]
-        d = Device.new(drive_name)
+        d = Cdio::Device.new(drive_name)
     rescue IOError
         print "Problem opening CD-ROM: %s" % drive_name
         exit 1
     end
 else
     begin
-        d = Device.new(nil, Rubycdio::DRIVER_UNKNOWN)
+        d = Cdio::Device.new(nil, Rubycdio::DRIVER_UNKNOWN)
         drive_name = d.device()
     rescue IOError
         print "Problem finding a CD-ROM"
@@ -52,15 +52,15 @@ begin
     d.eject_media()
     begin
         puts "Closing CD in drive %s" % drive_name
-        close_tray(drive_name)
+        Cdio::close_tray(drive_name)
         puts "Closed tray of CD-ROM drive %s" % drive_name
-    rescue DeviceException
+    rescue Cdio::DeviceException
         puts "Closing tray of CD-ROM drive %s failed" % drive_name
     end
 
-rescue DriverUnsupportedError
+rescue Cdio::DriverUnsupportedError
     puts "Eject not supported for %s" % drive_name
-rescue DeviceException
+rescue Cdio::DeviceException
     puts "Eject of CD-ROM drive %s failed" % drive_name
 end
 

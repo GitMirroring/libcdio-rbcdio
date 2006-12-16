@@ -1,11 +1,11 @@
 #!/usr/bin/env ruby 
-# $Id: cd-read.rb,v 1.7 2006/12/11 03:12:21 rocky Exp $
+# $Id: cd-read.rb,v 1.8 2006/12/16 03:44:48 rocky Exp $
 #
 # A program to read CD blocks. See read-cd from the libcdio distribution
 # more complete program.
 
 #
-#    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
+#    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
 #    This program is free software; you can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by
@@ -63,6 +63,30 @@ read_modes = {
     'data'  => nil
     }
 
+def isprint(c)
+  /[[:print:]]/ === c.chr
+end
+
+def hexdump (buffer, just_hex=false)
+  for i in 0 .. buffer.length - 1
+    if i % 16 == 0
+      printf "0x%04x: ", i
+    end
+    printf "%02x", buffer[i]
+    printf " " if i % 2 == 1
+    if i % 16 == 15
+      if !just_hex
+        printf "  "
+        for j in i-15 .. i
+          printf "%s", isprint(buffer[j]) ?  buffer[j].chr : '.'
+        end
+      end
+      printf "\n"
+    end
+  end
+  print "\n"
+end
+
 # Return a list of the command line options supported by the
 # program.
 def command_line_options
@@ -110,14 +134,14 @@ end
 # the equivalent of sys.argv[1].
 if ARGV.length() > 1
     begin
-        d = Device.new(ARGV.first)
+        d = Cdio::Device.new(ARGV.first)
     rescue IOError
         puts "Problem opening CD-ROM: %s" % argv[0]
         exit(1)
     end
 else
     begin
-        d = Device.new(nil, Rubycdio::DRIVER_UNKNOWN)
+        d = Cdio::Device.new(nil, Rubycdio::DRIVER_UNKNOWN)
     rescue IOError
         puts "Problem finding a CD-ROM"
         exit(1)
@@ -133,6 +157,6 @@ else
                                 options['--number'].to_i)
 end
 if data
-  puts data
+  hexdump data
 end
 

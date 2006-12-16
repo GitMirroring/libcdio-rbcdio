@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: drivers.rb,v 1.8 2006/12/09 16:50:54 rocky Exp $
+# $Id: drivers.rb,v 1.9 2006/12/16 03:44:48 rocky Exp $
 #
 # Program to read CD blocks. See read-cd from the libcdio distribution
 # for a more complete program.
@@ -41,7 +41,7 @@ def print_drive_class(msg, bitmask, any)
     puts "-----"
 end
 
-cd_drives = devices(Rubycdio::DRIVER_DEVICE)
+cd_drives = Cdio::devices(Rubycdio::DRIVER_DEVICE)
 for drive in cd_drives
     puts "Drive %s" % drive
 end

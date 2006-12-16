@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: iso2.rb,v 1.6 2006/12/09 16:50:54 rocky Exp $
+# $Id: iso2.rb,v 1.7 2006/12/16 03:44:48 rocky Exp $
 # A program to show using iso9660 to extract a file
 # from an ISO-9660 image.
 #
@@ -33,7 +33,6 @@ else
   require_gem "rbcdio"
 end
 
-require "cdio"
 require "iso9660"
 
 # The default CD image if none given

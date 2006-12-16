@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdiotest.rb,v 1.12 2006/12/09 09:59:49 rocky Exp $
+# $Id: cdiotest.rb,v 1.13 2006/12/16 03:44:48 rocky Exp $
 
 # Unit test for cdio
 #
@@ -21,7 +21,7 @@ class CdioTests < Test::Unit::TestCase
     # we're just going to run operations and see that they
     # don't crash.
     def test_ops()
-        device = Device.new()
+        device = Cdio::Device.new()
         if Rubycdio::VERSION_NUM >= 76
             # FIXME: Broken on Darwin? 
             # device.open()
@@ -34,17 +34,17 @@ class CdioTests < Test::Unit::TestCase
 
     # Test getting default device
     def test_device_default()
-        result1=default_device_driver(Rubycdio::DRIVER_DEVICE)
-        result2=default_device_driver()
+        result1=Cdio::default_device_driver(Rubycdio::DRIVER_DEVICE)
+        result2=Cdio::default_device_driver()
         assert_equal(result1, result2,
                          "default_device with/out parameters")
-        device = Device.new()
+        device = Cdio::Device.new()
         result2=device.device()
         if result1:
             assert_equal(result1[0], result2)
             # Now try getting device using driver that we got back
             begin 
-              device=Device.new(driver_id=result1[1])
+              device=Cdio::Device.new(driver_id=result1[1])
               result1 = device.device()
               assert_equal(result1, result2,
                            "default_device using driver name")
@@ -55,13 +55,13 @@ class CdioTests < Test::Unit::TestCase
 
     # Test that various routines raise proper exceptions
     def test_exceptions()
-        device = Device.new()
+        device = Cdio::Device.new()
         # No CD or or CD image has been set yet. So these fail
         begin 
           lsn = device.disc_last_lsn()
         rescue IOError
           assert_equal(true, true, "last_lsn() IO Error")
-        rescue DriverError
+        rescue Cdio::DriverError
           assert_equal(true, true, "last_lsn() DriverError")
         else
            assert(false, "last_lsn() should raise error")
@@ -71,9 +71,9 @@ class CdioTests < Test::Unit::TestCase
           track = device.num_tracks()
         rescue IOError
           assert_equal(true, true, "get_num_tracks() IO Error")
-        rescue DriverError
+        rescue Cdio::DriverError
           assert_equal(true, true, "get_num_tracks() DriverError")
-        rescue TrackError
+        rescue Cdio::TrackError
           assert_equal(true, true, "get_num_tracks() TrackError")
         else
            assert(false, "last_lsn() should raise error")
@@ -86,17 +86,17 @@ class CdioTests < Test::Unit::TestCase
 
     # Test that we have image drivers
     def test_have_image_drivers()
-        result = driver? :"CDRDAO"
+        result = Cdio::driver? :"CDRDAO"
         assert_equal(true, result, "Have cdrdrao driver via string")
-        result = driver? Rubycdio::DRIVER_CDRDAO
+        result = Cdio::driver? Rubycdio::DRIVER_CDRDAO
         assert_equal(true, result, "Have cdrdrao driver via driver_id")
-        result = driver? :"NRG"
+        result = Cdio::driver? :"NRG"
         assert_equal(true, result, "Have NRG driver via string")
-        result = driver? Rubycdio::DRIVER_NRG
+        result = Cdio::driver? Rubycdio::DRIVER_NRG
         assert_equal(true, result, "Have NRG driver via driver_id")
-        result = driver? :'BIN/CUE'
+        result = Cdio::driver? :'BIN/CUE'
         assert_equal(true, result, "Have BIN/CUE driver via string")
-        result = driver? Rubycdio::DRIVER_BINCUE
+        result = Cdio::driver? Rubycdio::DRIVER_BINCUE
         assert_equal(true, result, "Have BIN/CUE driver via driver_id")
     end
 
@@ -107,7 +107,7 @@ class CdioTests < Test::Unit::TestCase
         olddir=Dir.pwd()
         Dir.chdir(Mypath)
         tocfile="cdda.toc"
-        device = Device.new(tocfile, Rubycdio::DRIVER_CDRDAO)
+        device = Cdio::Device.new(tocfile, Rubycdio::DRIVER_CDRDAO)
         hw  = device.hwinfo()
         assert_equal(true, hw != nil, "get_hwinfo ok")
         assert_equal('libcdio', hw["vendor"], "get_hwinfo vendor")
@@ -144,7 +144,7 @@ class CdioTests < Test::Unit::TestCase
     # Test functioning of read routines
     def test_read()
         cuefile=Mypath + "/../data/isofs-m1.cue"
-        device = Device.new(cuefile)
+        device = Cdio::Device.new(cuefile)
         # Read the ISO Primary Volume descriptor
         blocks, data=device.read_sectors(16, Rubycdio::READ_MODE_M1F1)
         assert_equal(data[1..5], 'CD001')
@@ -156,7 +156,7 @@ class CdioTests < Test::Unit::TestCase
     # Test functioning of BIN/CUE image routines
     def test_bincue()
         cuefile= Mypath + "/cdda.cue"
-        device = Device.new(source=cuefile)
+        device = Cdio::Device.new(source=cuefile)
         # Test known values of various access parameters:
         # access mode, driver name via string and via driver_id
         # and cue name
@@ -199,7 +199,7 @@ class CdioTests < Test::Unit::TestCase
 
     # Test functioning CD-DA
     def test_cdda()
-        device = Device.new()
+        device = Cdio::Device.new()
         cuefile=Mypath + "/cdda.cue"
         device.open(cuefile)
         result = device.disc_mode()

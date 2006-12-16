@@ -9,6 +9,8 @@ FILES = FileList[
   'COPYING',
   'ChangeLog',
   'INSTALL',
+  'Makefile.am',
+  'Makefile.in',
   'NEWS',
   'README',
   'Rakefile',

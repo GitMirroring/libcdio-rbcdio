@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: device.rb,v 1.9 2006/12/16 03:44:48 rocky Exp $
+# $Id: device.rb,v 1.10 2006/12/16 14:29:06 rocky Exp $
 #
 # A Program to show CD-ROM device information
 
@@ -38,6 +38,20 @@ def sort_dict_keys(dict)
     return keys
 end
 
+# Show Available drivers
+def driver_availability()
+  puts "\nDriver Availabiliity..."
+  drivers.each_pair { |driver_name, driver_id|
+    begin 
+      if driver?(driver_id):
+          puts "Driver %s is installed." % driver_name
+      end
+    rescue ValueError
+    end
+  }
+end
+
+
 if ARGV.length() > 0
     begin
         drive_name = ARGV[0]
@@ -48,11 +62,12 @@ if ARGV.length() > 0
     end
 else
     begin
-        d = Cdio::Device.new("", Rubycdio::DRIVER_UNKNOWN)
-        drive_name = d.device()
+      d = Cdio::Device.new("", Rubycdio::DRIVER_UNKNOWN)
+      drive_name = d.device()
     rescue IOError:
-        puts "Problem finding a CD-ROM"
-        exit(1)
+      puts "Problem finding a CD-ROM"
+      driver_availability
+      exit
     end
 end
 
@@ -71,13 +86,6 @@ puts "Drive Capabilities for %s..." % drive_name
 # puts "\n".join(cap for cap in sort_dict_keys(read_cap) +
 #                sort_dict_keys(write_cap) + sort_dict_keys(misc_cap))
 
-puts "\nDriver Availabiliity..."
-drivers.each_pair { |driver_name, driver_id|
-    begin 
-        if driver?(driver_id):
-            puts "Driver %s is installed." % driver_name
-        end
-    rescue ValueError
-    end
-}
 d.close()
+
+driver_availability

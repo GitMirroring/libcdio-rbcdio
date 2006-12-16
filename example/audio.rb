@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: audio.rb,v 1.8 2006/12/16 03:44:48 rocky Exp $
+# $Id: audio.rb,v 1.9 2006/12/16 13:24:48 rocky Exp $
 #
 # A program to show use of audio controls. See cdda-player from the
 # libcdio distribution for a more complete program.
@@ -51,11 +51,13 @@ OPTIONS = [
             "play a single track."]
          ]
 
+# Print short help - command form and a one-line description
 def usage()
   puts "%s [options] [device]
     Issue analog audio CD controls - like playing" % $0
 end
 
+# Print help (includes usage), option descriptions, and then exit
 def help
   usage
   puts

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby 
-# $Id: cd-read.rb,v 1.8 2006/12/16 03:44:48 rocky Exp $
+# $Id: cd-read.rb,v 1.9 2006/12/16 13:24:48 rocky Exp $
 #
 # A program to read CD blocks. See read-cd from the libcdio distribution
 # more complete program.
@@ -32,11 +32,13 @@ end
 require "cdio"
 require 'getoptlong'
 
+# Print short help - the command form and a one-line description.
 def usage()
   puts "%s --mode *mode* [options] [device]
     Read blocks of a CD" % $0
 end
 
+# Print help (includes usage), option descriptions, and then exit.
 def help
   usage
   puts
@@ -63,10 +65,13 @@ read_modes = {
     'data'  => nil
     }
 
+# Standard C library's isprint() in Ruby
 def isprint(c)
   /[[:print:]]/ === c.chr
 end
 
+# Print a hex dump and string interpretation of buffer.
+# If just_hex is true, then show only the hex dump.
 def hexdump (buffer, just_hex=false)
   for i in 0 .. buffer.length - 1
     if i % 16 == 0

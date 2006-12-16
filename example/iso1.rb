@@ -1,12 +1,12 @@
 #!/usr/bin/env ruby
-# $Id: iso1.rb,v 1.8 2006/12/16 03:44:48 rocky Exp $
+# $Id: iso1.rb,v 1.9 2006/12/16 13:24:48 rocky Exp $
 #
 # A simple program to show using libiso9660 to list files in a directory of
 # an ISO-9660 image.
 #
 # If a single argument is given, it is used as the ISO 9660 image to
 # use in the listing. Otherwise a compiled-in default ISO 9660 image
-# name (that comes with the libcdio distribution) will be used."""
+# name (that comes with the libcdio distribution) will be used.
 
 #  Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #  

@@ -1,5 +1,6 @@
 #!/usr/bin/env ruby
-# $Id: tracks.rb,v 1.9 2006/12/16 03:44:48 rocky Exp $
+# $Id: tracks.rb,v 1.10 2006/12/16 13:24:48 rocky Exp $
+#
 # A program to show CD information
 
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.17 2006/12/16 03:44:48 rocky Exp $
+# $Id: cdio.rb,v 1.18 2006/12/16 13:24:48 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -33,12 +33,12 @@
 #
 #     require "cdio'
 # 
-#     cd_drives = devices(Rubycdio::DRIVER_DEVICE)
+#     cd_drives = Cdio::devices(Rubycdio::DRIVER_DEVICE)
 #     for drive in cd_drives
 #        puts "Drive %s" % drive
 #     end
 #     drivers.each_pair { |driver_name, driver_id|
-#     if driver?(driver_id):
+#     if Cdio::driver?(driver_id):
 #         puts "Driver %s is installed." % driver_name
 #     end
 # 
@@ -100,6 +100,7 @@ end
 
 # = class DeviceException
 # General device or driver exceptions
+
 class DeviceException < Exception
 end
 
@@ -407,7 +408,28 @@ def convert_drive_cap_write(bitmask)
 end
 
 # = class Device
+#
 #  CD Input and control class for discs/devices
+#
+# == SYNOPSIS
+#
+#    require "cdio"
+#    d = Cdio::Device.new("", Rubycdio::DRIVER_UNKNOWN)
+#    drive_name = d.device()
+#    hw  = d.hwinfo()
+#    if hw then
+#       puts "drive: %s, vendor: %s, model: %s, revision: %s" %
+#         [drive_name, hw["vendor"], hw["model"], hw["revision"]]
+#    end
+#
+#    drivers.each_pair { |driver_name, driver_id|
+#    begin 
+#        if driver?(driver_id):
+#            puts "Driver %s is installed." % driver_name
+#        end
+#    rescue ValueError
+#    end
+
 class Device
   
   def initialize(source=nil, driver_id=nil,

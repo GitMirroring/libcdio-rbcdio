@@ -1,5 +1,5 @@
-#!/usr/bin/env ruby 
-# $Id: cd-read.rb,v 1.9 2006/12/16 13:24:48 rocky Exp $
+#!/usr/bin/env ruby
+# $Id: cd-read.rb,v 1.10 2006/12/21 11:55:23 rocky Exp $
 #
 # A program to read CD blocks. See read-cd from the libcdio distribution
 # more complete program.

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: iso9660.rb,v 1.11 2006/12/16 13:24:48 rocky Exp $
+# $Id: iso9660.rb,v 1.12 2007/10/13 23:00:18 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -440,10 +440,10 @@ end # class ISO9660
 
 def ISO9660.check_types()
   return {
-    :"nocheck"   => Rubyiso9660::NOCHECK,
-    :"7bit"      => Rubyiso9660::SEVEN_BIT,
-    :"achars"    => Rubyiso9660::ACHARS,
-    :"dchars"    => Rubyiso9660::DCHARS
+    :nocheck   => Rubyiso9660::NOCHECK,
+    :"7bit"    => Rubyiso9660::SEVEN_BIT,
+    :achars    => Rubyiso9660::ACHARS,
+    :dchars    => Rubyiso9660::DCHARS
   }
 end
 

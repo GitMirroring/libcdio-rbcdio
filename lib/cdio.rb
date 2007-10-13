@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.18 2006/12/16 13:24:48 rocky Exp $
+# $Id: cdio.rb,v 1.19 2007/10/13 23:00:18 rocky Exp $
 #
 #    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
 #
@@ -119,18 +119,18 @@ class TrackError < DeviceException; end
 # cdio_get_driver_name(). 
 def drivers()
   return {
-    :"Unknown"   => Rubycdio::DRIVER_UNKNOWN,
-    :"AIX"       => Rubycdio::DRIVER_AIX,
-    :"BSDI"      => Rubycdio::DRIVER_BSDI,
-    :"FreeBSD"   => Rubycdio::DRIVER_FREEBSD,
+    :Unknown     => Rubycdio::DRIVER_UNKNOWN,
+    :AIX         => Rubycdio::DRIVER_AIX,
+    :BSDI        => Rubycdio::DRIVER_BSDI,
+    :FreeBSD     => Rubycdio::DRIVER_FREEBSD,
     :"GNU/Linux" => Rubycdio::DRIVER_LINUX,
-    :"Solaris"   => Rubycdio::DRIVER_SOLARIS,
+    :Solaris     => Rubycdio::DRIVER_SOLARIS,
     :"OS X"      => Rubycdio::DRIVER_OSX,
-    :"WIN32"     => Rubycdio::DRIVER_WIN32,
-    :"CDRDAO"    => Rubycdio::DRIVER_CDRDAO,
+    :WIN32       => Rubycdio::DRIVER_WIN32,
+    :CDRDAO      => Rubycdio::DRIVER_CDRDAO,
     :"BIN/CUE"   => Rubycdio::DRIVER_BINCUE,
-    :"NRG"       => Rubycdio::DRIVER_NRG,
-    :"device" => Rubycdio::DRIVER_DEVICE
+    :NRG         => Rubycdio::DRIVER_NRG,
+    :device      => Rubycdio::DRIVER_DEVICE
   }
 end
 

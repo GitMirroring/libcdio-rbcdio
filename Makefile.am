@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.21 2007/10/13 17:11:45 rocky Exp $
+#   $Id: Makefile.am,v 1.22 2007/10/13 23:00:18 rocky Exp $
 #
 #    Copyright (C) 2006, 2007 Rocky Bernstein <rocky@gnu.org>
 #
@@ -59,6 +59,7 @@ DATA_FILES = data/copying.iso data/isofs-m1.cue data/isofs-m1.bin
 EXAMPLE_FILES = \
 	example/README     \
 	example/audio.rb   \
+	example/cdchange.rb   \
 	example/device.rb  \
 	example/drives.rb \
 	example/eject.rb   \

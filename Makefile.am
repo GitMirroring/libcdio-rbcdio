@@ -1,6 +1,6 @@
-#   $Id: Makefile.am,v 1.20 2006/12/09 16:00:02 rocky Exp $
+#   $Id: Makefile.am,v 1.21 2007/10/13 17:11:45 rocky Exp $
 #
-#    Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
+#    Copyright (C) 2006, 2007 Rocky Bernstein <rocky@gnu.org>
 #
 #    This program is free software; you can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by
@@ -102,10 +102,10 @@ $(CDIO_C): $(CDIO_SRC)
 	$(SWIG) -o $(CDIO_C) -outdir $(top_builddir) -ruby $(SWIG_FLAGS) $<
 
 $(RUBYCDIO): $(CDIO_C) $(CDIO_EXTCONF)
-	(cd ext/cdio && $(RUBY) extconf.rb && $(MAKE))
+	(cd ext/cdio && $(RUBY) -r mkmf extconf.rb && $(MAKE))
 
 $(RUBYISO9660): $(ISO_C) $(ISO_EXTCONF)
-	(cd ext/iso9660 && $(RUBY) extconf.rb && $(MAKE))
+	(cd ext/iso9660 && $(RUBY) -r mkmf extconf.rb && $(MAKE))
 
 $(ISO_C): $(ISO_SRC)
 	$(SWIG) -o $(ISO_C) -outdir $(top_builddir) -ruby $(SWIG_FLAGS) $<

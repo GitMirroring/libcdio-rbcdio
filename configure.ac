@@ -23,7 +23,7 @@ AC_INIT([rubycdio],[0.02],[libcdio-rubycdio-devel@gnu.org])
 ##
 ## Check for Python interpreter and make we have a recent version.
 ##
-AC_REVISION([$Id: configure.ac,v 1.5 2007/10/13 09:23:17 rocky Exp $])dnl
+AC_REVISION([$Id: configure.ac,v 1.6 2007/10/13 17:11:45 rocky Exp $])dnl
 
 ##
 ## In maintainer mode we produce a ChangeLog
@@ -140,7 +140,7 @@ AC_SUBST(LDSHARED)
 AC_SUBST(SWIG_FLAGS)
 
 ##
-## Test program needs location of pycdio shared library
+## Test program needs location of rbcdio shared library
 ## This is a hack, but I at present I'm not sure what the best thing to
 ## do is.
 RUBYCDIO_LIBDIR=`pwd`

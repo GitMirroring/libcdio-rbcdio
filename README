@@ -13,7 +13,7 @@ device-dependent properties of a CD-ROM can use this library.
 
 == Requirements
 
-I've only tested rcdio on Ruby 1.8.4 and 1.8.5.
+I've only tested rcdio on Ruby 1.8.4 - 1.8.6
 
 You'll need a C compiler so the extension can be compiled when it is
 installed. You'll also need libcdio
@@ -73,4 +73,4 @@ Standalone documentation is missing although many of the methods,
 classes and functions have some document strings. See also the
 programs in the example directory.
 
-$Id: README,v 1.7 2007/06/19 11:32:11 rocky Exp $
+$Id: README,v 1.8 2007/10/13 17:11:45 rocky Exp $

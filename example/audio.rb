@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: audio.rb,v 1.9 2006/12/16 13:24:48 rocky Exp $
+# $Id: audio.rb,v 1.10 2007/10/13 23:25:41 rocky Exp $
 #
 # A program to show use of audio controls. See cdda-player from the
 # libcdio distribution for a more complete program.
@@ -27,7 +27,6 @@ if(File::exists?(mypath + "/../ext/cdio/rubycdio.so"))
   $: << File.dirname(__FILE__) + '/../lib'
 else
   require 'rubygems'
-  require_gem "rbcdio"
 end
 require "cdio"
 require 'getoptlong'

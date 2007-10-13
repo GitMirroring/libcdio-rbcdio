@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: iso1.rb,v 1.9 2006/12/16 13:24:48 rocky Exp $
+# $Id: iso1.rb,v 1.10 2007/10/13 23:25:41 rocky Exp $
 #
 # A simple program to show using libiso9660 to list files in a directory of
 # an ISO-9660 image.
@@ -8,7 +8,7 @@
 # use in the listing. Otherwise a compiled-in default ISO 9660 image
 # name (that comes with the libcdio distribution) will be used.
 
-#  Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
+#  Copyright (C) 2006, 2007 Rocky Bernstein <rocky@gnu.org>
 #  
 #  This program is free software; you can redistribute it and/or modify
 #  it under the terms of the GNU General Public License as published by
@@ -31,7 +31,6 @@ if(File::exists?(mypath + "/../lib/cdio.rb"))
   $: << File.dirname(__FILE__) + '/../ext/iso9660'
 else
   require 'rubygems'
-  require_gem "rbcdio"
 end
   
 require "iso9660"

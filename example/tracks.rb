@@ -1,9 +1,9 @@
 #!/usr/bin/env ruby
-# $Id: tracks.rb,v 1.10 2006/12/16 13:24:48 rocky Exp $
+# $Id: tracks.rb,v 1.11 2007/10/13 23:25:42 rocky Exp $
 #
 # A program to show CD information
 
-#    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
+#    Copyright (C) 2006, 2007 Rocky Bernstein <rocky@gnu.org>
 #
 #    This program is free software; you can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by
@@ -25,7 +25,6 @@ if(File::exists?(mypath + "/../lib/cdio.rb"))
   $: << File.dirname(__FILE__) + '/../ext/cdio'
 else
   require 'rubygems'
-  require_gem "rbcdio"
 end
 require "cdio"
 

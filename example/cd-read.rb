@@ -1,11 +1,11 @@
 #!/usr/bin/env ruby
-# $Id: cd-read.rb,v 1.10 2006/12/21 11:55:23 rocky Exp $
+# $Id: cd-read.rb,v 1.11 2007/10/13 23:25:41 rocky Exp $
 #
 # A program to read CD blocks. See read-cd from the libcdio distribution
 # more complete program.
 
 #
-#    Copyright (C) 2006 Rocky Bernstein <rocky@gnu.org>
+#    Copyright (C) 2006, 2007 Rocky Bernstein <rocky@gnu.org>
 #
 #    This program is free software; you can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by
@@ -27,7 +27,6 @@ if(File::exists?(mypath + "/../lib/cdio.rb"))
   $: << File.dirname(__FILE__) + '/../ext/cdio'
 else
   require 'rubygems'
-  require_gem "rbcdio"
 end
 require "cdio"
 require 'getoptlong'

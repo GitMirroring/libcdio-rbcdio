@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-#$Id: cdchange.rb,v 1.1 2007/10/13 23:00:18 rocky Exp $ -*- Python -*-
+#$Id: cdchange.rb,v 1.2 2007/10/13 23:31:51 rocky Exp $ -*- Python -*-
 # 
 # A Program to show CD media changing
 #
@@ -27,7 +27,6 @@ if(File::exists?(mypath + "/../lib/cdio.rb"))
   $: << File.dirname(__FILE__) + '/../ext/cdio'
 else
   require 'rubygems'
-  require_gem "rbcdio"
 end
 require "cdio"
 

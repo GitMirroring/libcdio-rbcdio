@@ -1,4 +1,4 @@
-# Copyright (C) 2006 Rocky Bernstein <rocky@panix.com>
+# Copyright (C) 2006, 2007 Rocky Bernstein <rocky@gnu.org>
 
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -18,12 +18,12 @@
 ## Note: the version number (the 2nd parameter in AC_INIT) 
 ## is picked up inside the Python debugger script.
 
-AC_INIT([rubycdio],[0.01],[libcdio-rubycdio-devel@gnu.org])
+AC_INIT([rubycdio],[0.02],[libcdio-rubycdio-devel@gnu.org])
 
 ##
 ## Check for Python interpreter and make we have a recent version.
 ##
-AC_REVISION([$Id: configure.ac,v 1.4 2006/12/08 12:21:53 rocky Exp $])dnl
+AC_REVISION([$Id: configure.ac,v 1.5 2007/10/13 09:23:17 rocky Exp $])dnl
 
 ##
 ## In maintainer mode we produce a ChangeLog

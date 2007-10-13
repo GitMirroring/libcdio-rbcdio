@@ -1,5 +1,14 @@
+0.02
+
+- Memory allocation was off by one in the name_translate
+  function. This could lead to a buffer overflow when the translated
+  name is as long as the original. Patch by Martin Ferrari on the Perl
+  code.
+
+- Minor fixes
+
 0.01
 
 - First cut at converting to Ruby
 
-$Id: NEWS,v 1.1 2006/11/13 05:13:32 rocky Exp $
+$Id: NEWS,v 1.2 2007/10/13 09:23:17 rocky Exp $

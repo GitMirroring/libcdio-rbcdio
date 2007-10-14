@@ -1,4 +1,4 @@
-#   $Id: Makefile.am,v 1.22 2007/10/13 23:00:18 rocky Exp $
+#   $Id: Makefile.am,v 1.23 2007/10/14 01:45:54 rocky Exp $
 #
 #    Copyright (C) 2006, 2007 Rocky Bernstein <rocky@gnu.org>
 #
@@ -21,9 +21,9 @@
 ##   which configure then turns into a Makefile  ...
 ##     which make can then use to produce stuff. Isn't configuration simple? 
 
-SWIG := @SWIG@
-SWIG_FLAGS := @SWIG_FLAGS@
-SO   := @SO@
+SWIG = @SWIG@
+SWIG_FLAGS = @SWIG_FLAGS@
+SO   = @SO@
 CDIO_EXTCONF = $(top_builddir)/ext/cdio/extconf.rb
 ISO_EXTCONF = $(top_builddir)/ext/iso9660/extconf.rb
 
@@ -68,11 +68,11 @@ EXAMPLE_FILES = \
 	example/iso3.rb    \
 	example/tracks.rb
 
-CDIO_C   := $(top_builddir)/ext/cdio/rubycdio_wrap.c
-CDIO_OBJ := $(top_builddir)/ext/cdio/rubycdio_wrap.o
+CDIO_C   = $(top_builddir)/ext/cdio/rubycdio_wrap.c
+CDIO_OBJ = $(top_builddir)/ext/cdio/rubycdio_wrap.o
 
-ISO_C   := $(top_builddir)/ext/iso9660/rubyiso9660_wrap.c
-ISO_OBJ := $(top_builddir)/ext/iso9660/rubyiso9660_wrap.o
+ISO_C   = $(top_builddir)/ext/iso9660/rubyiso9660_wrap.c
+ISO_OBJ = $(top_builddir)/ext/iso9660/rubyiso9660_wrap.o
 
 RUBY = @RUBY@
 RUBYCDIO = ext/cdio/rubycdio$(SO)

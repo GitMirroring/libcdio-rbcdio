@@ -1,4 +1,4 @@
-#  $Id: Makefile.am,v 1.24 2008/05/02 13:05:39 karl Exp $
+#  $Id: Makefile.am,v 1.25 2008/08/25 21:23:48 rocky Exp $
 #
 #  Copyright (C) 2006, 2007, 2008 Rocky Bernstein <rocky@gnu.org>
 #
@@ -117,6 +117,10 @@ clean-generic:
 	-rm $(CDIO_C) $(ISO_C) $(CDIO_OBJ) $(ISO_OBJ) \
 	ext/cdio/rubycdio$(SO) ext/iso9660/rubyiso9660$(SO)
 	-rm -fr pkg
+
+install: all-am
+	rake package
+	gem install --local pkg/$(distdir).gem
 
 # From libtool documentation amended with guidance from N. Boullis: 
 #

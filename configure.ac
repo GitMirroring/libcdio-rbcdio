@@ -18,12 +18,16 @@
 ## Note: the version number (the 2nd parameter in AC_INIT) 
 ## is picked up inside the Python debugger script.
 
+<<<<<<< configure.ac
+AC_INIT([rbcdio],[0.03],[libcdio-rubycdio-devel@gnu.org])
+=======
 AC_INIT([rubycdio],[0.02],[libcdio-rubycdio-devel@gnu.org])
+>>>>>>> 1.6
 
 ##
 ## Check for Python interpreter and make we have a recent version.
 ##
-AC_REVISION([$Id: configure.ac,v 1.6 2007/10/13 17:11:45 rocky Exp $])dnl
+AC_REVISION([$Id: configure.ac,v 1.7 2008/08/25 21:23:49 rocky Exp $])dnl
 
 ##
 ## In maintainer mode we produce a ChangeLog

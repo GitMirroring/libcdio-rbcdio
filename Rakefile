@@ -142,7 +142,7 @@ EOF
   spec.test_files = FileList['tests/**/*']
 
   spec.required_ruby_version = '>= 1.8.2'
-  spec.date = DateTime.now
+  spec.date = Time.now
   spec.rubyforge_project = 'rbcdio'
   
   # rdoc

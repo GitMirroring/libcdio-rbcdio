@@ -1,6 +1,4 @@
 0.03
-2008-09-22
-
 - Switch license to GPL V3. Make "make install work".
 
 0.02
@@ -19,4 +17,4 @@
 
 - First cut at converting to Ruby
 
-$Id: NEWS,v 1.6 2008/09/22 20:27:28 rocky Exp $
+$Id: NEWS,v 1.5 2008/09/22 20:26:24 rocky Exp $

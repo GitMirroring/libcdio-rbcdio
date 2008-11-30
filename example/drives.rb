@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: drives.rb,v 1.10 2008/11/30 15:45:21 rocky Exp $
+# $Id: drives.rb,v 1.11 2008/11/30 15:47:05 rocky Exp $
 #
 #  Program to list CD drives and analyze the media type in them
 
@@ -33,7 +33,7 @@ def print_drive_class(msg, bitmask, any)
     puts "%s..." % msg
     for drive in cd_drives
 	puts "Drive %s" % drive
-    end
+    end if cd_drives
     puts "-----"
 end
 

@@ -1,5 +1,5 @@
 /* -*- c -*-
-  $Id: disc.swg,v 1.2 2008/05/02 13:05:40 karl Exp $
+  $Id: disc.swg,v 1.3 2008/11/30 14:17:24 rocky Exp $
 
   Copyright (C) 2006, 2008 Rocky Bernstein <rocky@gnu.org>
 
@@ -38,7 +38,7 @@
 "get_disc_last_lsn(cdio)->lsn
 Get the LSN of the end of the CD.
 
-perlcdio.INVALID_LSN is returned on error.");
+rubycdio.INVALID_LSN is returned on error.");
 lsn_t cdio_get_disc_last_lsn(const CdIo_t *p_cdio);
   
 

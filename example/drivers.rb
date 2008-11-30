@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: drivers.rb,v 1.12 2008/05/02 13:05:39 karl Exp $
+# $Id: drivers.rb,v 1.13 2008/11/30 14:17:23 rocky Exp $
 #
 # Program to read CD blocks. See read-cd from the libcdio distribution
 # for a more complete program.
@@ -49,12 +49,13 @@ end
 
 puts "-----"
 
-print_drive_class("All CD-ROM drives (again)", Rubycdio::FS_MATCH_ALL, false);
-print_drive_class("All CD-DA drives...", Rubycdio::FS_AUDIO, false);
-print_drive_class("All drives with ISO 9660...", Rubycdio::FS_ISO_9660, false);
+print_drive_class("All CD-ROM drives (again)", Rubycdio::FS_MATCH_ALL, false)
+print_drive_class("All CD-DA drives...", Rubycdio::FS_AUDIO, false)
+print_drive_class("All drives with ISO 9660...", Rubycdio::FS_ISO_9660, false)
 print_drive_class("VCD drives...", 
-                  (Rubycdio::FS_ANAL_SVCD|Rubycdio::FS_ANAL_CVD|
-                   Rubycdio::FS_ANAL_VIDEOCD|Rubycdio::FS_UNKNOWN), true);
+                  (Rubycdio::FS_ANAL_SVCD | Rubycdio::FS_ANAL_CVD |
+                   Rubycdio::FS_ANAL_VIDEOCD | Rubycdio::FS_UNKNOWN), 
+                  true);
 
 
 

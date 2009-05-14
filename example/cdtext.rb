@@ -33,11 +33,11 @@ def print_cdtext_track_info(device, track, message)
   t = device.track(track)
   cdt = t.cdtext()
   
-  for i in 0.upto(rbcdio.MAX_CDTEXT_FIELDS) do
+  for i in 0.upto(Rubycdio::MAX_CDTEXT_FIELDS) do
     value = cdt.get(i)
     # value can be empty but exist, compared to NULL values
     if value.nil?
-      puts "\t%s: %s" % [rbdio.cdtext_field2str(i), value]
+      puts "\t%s: %s" % [Rubycdio::cdtext_field2str(i), value]
     end
   end
 end

@@ -886,7 +886,7 @@ module Cdio
     end
     
     def cdtext
-      return CDText(Rubycdio::cdtext(@device, @track))
+      return CDText.new(Rubycdio::get_cdtext(@device, @track))
     end
 
     # Returns: bool
@@ -1006,11 +1006,11 @@ module Cdio
     #  Get the value associatied with key.
     # 
     def get(key)
-      return rbcdio.cdtext_get(key, @_cdtext)
+      return Rubycdio::cdtext_get(key, @_cdtext)
     end
 
     def is_keyword(key)
-      return rbcdio.cdtext_is_keyword(key, @_cdtext)
+      return Rubycdio::cdtext_is_keyword(key, @_cdtext)
     end
 
     #
@@ -1019,7 +1019,7 @@ module Cdio
     #  Set the value associatied with key.
     #
     def set( key, string)
-        return rbcdio.cdtext_set(key, string, @_cdtext)
+        return Rubycdio::cdtext_set(key, string, @_cdtext)
     end
 
 

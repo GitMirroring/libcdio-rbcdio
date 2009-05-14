@@ -3,24 +3,24 @@
 
 # Unit test of ISO 9660 file extraction.
 
-require "test/unit"
+require 'test/unit'
 mypath  = File.expand_path(File.dirname(__FILE__))
-$: << mypath + '/../lib'
-$: << mypath + '/../ext/cdio'
-$: << mypath + '/../ext/iso9660'
 
-require "cdio"
-require "iso9660"
+%w(lib ext/cdio ext/iso9660).each do |d|
+  $: << File.join(mypath, '..', d)
+end
+%w(cdio iso9660).each {|f| require f}
+
 
 # The test CD image
-CD_IMAGE_PATH = mypath + "/../data"
+CD_IMAGE_PATH = File.join(mypath, '..', 'data')
 
 class ISO9660Tests < Test::Unit::TestCase
 
     def test_fs()
 
         local_filename="COPYING"
-        cd_image_fname = CD_IMAGE_PATH +  "/isofs-m1.cue"
+        cd_image_fname = File.join(CD_IMAGE_PATH, 'isofs-m1.cue')
         cd = ISO9660::FS::new(cd_image_fname)
         assert(cd != nil, "Open CD image %s" % cd_image_fname)
         statbuf = cd.stat("/" + local_filename)

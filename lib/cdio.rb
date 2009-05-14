@@ -885,6 +885,10 @@ module Cdio
       end
     end
     
+    def cdtext
+      return CDText(Rubycdio::get_cdtext(@device, @track))
+    end
+
     # Returns: bool
     #
     # Return copy protection status on a track. Is this meaningful 
@@ -990,6 +994,33 @@ module Cdio
     end
 
   end # class Track
+
+  class CDText
+    def initialize(opaque)
+        @_cdtext = opaque
+    end
+
+    #
+    #  get(self, key)->string
+    #
+    #  Get the value associatied with key.
+    # 
+    def get(key)
+      return rbcdio.cdtext_get(key, @_cdtext)
+    end
+
+
+    #
+    #  set(self, key, string)->None
+    #
+    #  Set the value associatied with key.
+    #
+    def set( key, string)
+        return rbcdio.cdtext_set(key, string, @_cdtext)
+    end
+
+
+  end
 end # module Cdio
 
 include Cdio

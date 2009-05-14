@@ -45,6 +45,7 @@ Get the name of the key.");
 
 const char *cdtext_field2str (cdtext_field_t key);
 
+%rename cdtext_get get_cdtext;
 %feature("autodoc",
 "cdtext_get(key, p_cdtext)->string
 Get the value associated with key.");

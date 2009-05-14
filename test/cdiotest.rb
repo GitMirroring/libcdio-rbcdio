@@ -45,7 +45,7 @@ class CdioTests < Test::Unit::TestCase
                          "default_device with/out parameters")
         device = Cdio::Device.new()
         result2=device.device()
-        if result1:
+        if result1
             assert_equal(result1[0], result2)
             # Now try getting device using driver that we got back
             begin 
@@ -191,13 +191,13 @@ class CdioTests < Test::Unit::TestCase
         assert_equal(false, result, "device? tocfile")
         result = device.media_changed?
         assert_equal(false, result, "binfile: media_changed?")
-        if Rubycdio::VERSION_NUM >= 77:
-            # There's a bug in libcdio 0.76 that causes these to crash
-            ### FIXME
-            ## assert_raise(DriverUnsupportedError,
-            ##          device.blocksize= 2048)
-            ## assert_raise(DriverUnsupportedError,
-            ##          device.speed = 5)
+        if Rubycdio::VERSION_NUM >= 77
+          # There's a bug in libcdio 0.76 that causes these to crash
+          ### FIXME
+          # assert_raise(DriverUnsupportedError,
+          #             device.blocksize= 2048)
+          # assert_raise(DriverUnsupportedError,
+          #             device.speed = 5)
         end
         device.close()
     end

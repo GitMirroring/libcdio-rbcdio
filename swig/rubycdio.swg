@@ -46,6 +46,7 @@ use this library."
 %include "audio.swg"
 %include "read.swg"
 %include "track.swg"
+%include "cdtext.swg"
 
 /* In the presence of the exception handling, the order is important. 
    The below use %exception.

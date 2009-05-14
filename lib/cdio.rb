@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # $Id: cdio.rb,v 1.21 2008/05/02 13:05:40 karl Exp $
 #
-#  Copyright (C) 2006, 2007, 2008 Rocky Bernstein <rocky@gnu.org>
+#  Copyright (C) 2006, 2007, 2008, 2009 Rocky Bernstein <rocky@gnu.org>
 #
 #  This program is free software: you can redistribute it and/or modify
 #  it under the terms of the GNU General Public License as published by
@@ -62,7 +62,7 @@
 # that die-hard libcdio C users who are very familiar with that
 # interface could prefer that.
 # 
-
+# require 'rubygems'; require 'ruby-debug'; Debugger.start
 require "rubycdio"
 
 module Cdio
@@ -886,7 +886,7 @@ module Cdio
     end
     
     def cdtext
-      return CDText(Rubycdio::get_cdtext(@device, @track))
+      return CDText(Rubycdio::cdtext(@device, @track))
     end
 
     # Returns: bool
@@ -1009,6 +1009,9 @@ module Cdio
       return rbcdio.cdtext_get(key, @_cdtext)
     end
 
+    def is_keyword(key)
+      return rbcdio.cdtext_is_keyword(key, @_cdtext)
+    end
 
     #
     #  set(self, key, string)->None

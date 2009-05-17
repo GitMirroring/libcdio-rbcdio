@@ -1,19 +1,19 @@
-= rubycdio
+= rbcdio
 == Version
 :include:VERSION
 
 == Overview
-rubycdio is a Ruby interface to the CD Input and Control library
+rbcdio is a Ruby interface to the CD Input and Control library
 (libcdio).  You can get the source from rubyforge http://rubyforge.org/projects/rbcdio/ or at the same place as libcdio:
   ftp://ftp.gnu.org:/pub/gnu/libcdio
 
-The rubycdio (and libcdio) libraries encapsulate CD-ROM reading and
+The rbcdio (and libcdio) libraries encapsulate CD-ROM reading and
 control. Ruby programs wishing to be oblivious of the OS- and
 device-dependent properties of a CD-ROM can use this library.
 
 == Requirements
 
-I've only tested rcdio on Ruby 1.8.4 - 1.8.6
+I've tested rcdio on Ruby 1.8.4 - 1.8.7 and 1.9.1
 
 You'll need a C compiler so the extension can be compiled when it is
 installed. You'll also need libcdio
@@ -33,10 +33,10 @@ What is in rubycdio is incomplete; over time it may grow to completion
 depending on various factors: e.g. interest, whether others help out.
 
 Sections of libcdio that are currently missing are the (SCSI) MMC
-commands, the cdparanoia library, CD-Text handling. Of the audio
-controls, I put in those things that didn't require any thought. The
-ISO 9660 library is pretty complete, except file "stat" information
-which is at present is pretty minimal.
+commands, and the cdparanoia library. Of the audio controls, I put in
+those things that didn't require any thought. The ISO 9660 library is
+pretty complete, except file "stat" information which is at present is
+pretty minimal.
 
 That said, what's in there is very usable. It contains probably more
 access capabilities than what most media players that don't issue MMC
@@ -73,4 +73,3 @@ Standalone documentation is missing although many of the methods,
 classes and functions have some document strings. See also the
 programs in the example directory.
 
-$Id: README,v 1.8 2007/10/13 17:11:45 rocky Exp $

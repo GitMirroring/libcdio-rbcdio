@@ -1,3 +1,7 @@
+0.04
+- Add Access to CDText 
+- Works now on Ruby 1.9 
+
 0.03
 - Switch license to GPL V3. Make "make install work".
 

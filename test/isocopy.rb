@@ -1,5 +1,4 @@
 #!/usr/bin/env ruby
-# $Id: isocopy.rb,v 1.4 2006/12/09 09:59:49 rocky Exp $
 
 # Unit test of ISO 9660 file extraction.
 

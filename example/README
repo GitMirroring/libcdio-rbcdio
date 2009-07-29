@@ -7,10 +7,14 @@ libcdio supports Disc Images as well as a realCD-ROM, a CDRWIN
 (BIN/CUE), cdrdao (TOC) or Nero NRG disc image can be played as
 well. Run --help to get a list of options
 
-== cdchagne.rb
+== cdchange.rb
 
 A program to test if a CD has been changed since the last
 change test.
+
+== cdtext.rb
+
+A Program to show using cdtext. Similar to examples/cdtext.c from libcdio.
 
 == device.rb
 
@@ -48,5 +52,3 @@ A program to show using ISO9660::IFS to extract a file.
 
 A program to list track numbers and logical sector numbers of a
 Compact Disc.
-
-$Id: README,v 1.4 2007/10/13 23:00:18 rocky Exp $

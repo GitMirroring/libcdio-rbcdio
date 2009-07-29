@@ -1,3 +1,4 @@
 Claudio Bustos Navarrete's cdio bindings for libcdio were a great
 source of information and guidance for Rubyisms and how to get this
 done.
+Thomas Vander Stichele added some CDText via the pycdio port

@@ -29,7 +29,7 @@ http://www.cygwin.com/ml/cygwin/2005-10/msg00259.html )
 libcdio is rather large and yet may still grow a bit. (UDF support in
 libcdio may be on the horizon.)
 
-What is in rubycdio is incomplete; over time it may grow to completion
+What is in rbcdio is incomplete; over time it may grow to completion
 depending on various factors: e.g. interest, whether others help out.
 
 Sections of libcdio that are currently missing are the (SCSI) MMC

@@ -26,6 +26,11 @@ task :install => :gem do
   end
 end
 
+desc 'Create a GNU-style ChangeLog via git2cl'
+task :ChangeLog do
+  system('git log --pretty --numstat --summary | git2cl > ChangeLog')
+end
+
 require 'rake/testtask'
 desc "Test everything."
 Rake::TestTask.new('test') do |t|

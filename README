@@ -14,7 +14,6 @@ device-dependent properties of a CD-ROM can use this library.
 == Requirements
 
 I've tested rbcdio on Ruby 1.8.4 - 1.8.7 and 1.9.x
-
 You'll need a C compiler so the extension can be compiled when it is
 installed. You'll also need libcdio
 (http://www.gnu.org/software/libcdio) and it's header files installed.

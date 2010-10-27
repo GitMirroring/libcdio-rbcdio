@@ -85,6 +85,12 @@ EXTRA_DIST = $(CDIO_SRC) $(CDIO_C) $(ISO_SRC) $(ISO_C) $(CDIO_EXTCONF) \
 
 all-am: $(RUBYCDIO) $(RUBYISO9660)
 
+package: 
+	rake package
+
+gem: 
+	rake gem
+
 doc: rdoc
 
 rdoc:

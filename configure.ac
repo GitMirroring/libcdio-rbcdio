@@ -18,7 +18,7 @@
 ## Note: the version number (the 2nd parameter in AC_INIT) 
 ## is picked up inside the Python debugger script.
 
-AC_INIT([rbcdio],[0.04],[libcdio-rubycdio-devel@gnu.org])
+AC_INIT([rbcdio],[0.05],[libcdio-rubycdio-devel@gnu.org])
 
 AC_REVISION([$Id: configure.ac,v 1.8 2008/09/22 20:26:24 rocky Exp $])dnl
 

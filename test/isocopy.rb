@@ -17,35 +17,39 @@ CD_IMAGE_PATH = File.join(mypath, '..', 'data')
 class ISO9660Tests < Test::Unit::TestCase
 
     def test_fs()
-
-        local_filename="COPYING"
-        cd_image_fname = File.join(CD_IMAGE_PATH, 'isofs-m1.cue')
-        cd = ISO9660::FS::new(cd_image_fname)
-        assert(cd != nil, "Open CD image %s" % cd_image_fname)
-        statbuf = cd.stat("/" + local_filename)
+      cd_image_fname = File.join(CD_IMAGE_PATH, 'isofs-m1.cue')
+      cd = ISO9660::FS::new(cd_image_fname)
+      assert(cd != nil, "Open CD image %s" % cd_image_fname)
+      statbuf = cd.stat('/copying')
+      if nil == statbuf 
+        statbuf = cd.stat('/COPYING') 
+        expected_fn = 'COPYING'
+      else
+        expected_fn = 'COPYING.;1'
+      end
+      
+      good_stat = { 'lsn' => 26, 'filename' => expected_fn, 'type' => 1, 
+        'secsize' => 9, 'size' => 17992 }
+      
+      assert_equal(good_stat, statbuf, 'CD 9660 file stats')
+      
+      # Get file
+      buf_all =[]
+      blocks = (statbuf['size'].to_f / Rubycdio::ISO_BLOCKSIZE).ceil()
+      for i in 0 .. blocks - 1
+        lsn = statbuf['lsn'] + i
+        size, buf = cd.read_data_blocks(lsn)
         
-        good_stat = { 'lsn' => 26, 'filename' => 'COPYING', 'type' => 1, 
-                      'secsize' => 9, 'size' => 17992 }
-        
-        assert_equal(statbuf, good_stat, 'CD 9660 file stats')
-    
-        # Get file
-        buf_all =[]
-        blocks = (statbuf['size'].to_f / Rubycdio::ISO_BLOCKSIZE).ceil()
-        for i in 0 .. blocks - 1
-            lsn = statbuf['lsn'] + i
-            size, buf = cd.read_data_blocks(lsn)
-            
-            assert_equal( true, size >= 0,
-                          "Error reading ISO 9660 file %d" % lsn )
-            buf_all << buf
-        end
-
-        length=statbuf['size'];
-        test_file_contents=buf_all.join('')[0..length-1]
-        assert_equal(FILE_CONTENTS, test_file_contents,
-                     'File contents comparison')
-        cd.close()
+        assert_equal( true, size >= 0,
+                      "Error reading ISO 9660 file %d" % lsn )
+        buf_all << buf
+      end
+      
+      length=statbuf['size'];
+      test_file_contents=buf_all.join('')[0..length-1]
+      assert_equal(FILE_CONTENTS, test_file_contents,
+                   'File contents comparison')
+      cd.close()
     end
 end
 

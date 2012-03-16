@@ -1,4 +1,4 @@
-# Copyright (C) 2006, 2007, 2008 Rocky Bernstein <rocky@gnu.org>
+# Copyright (C) 2006, 2007, 2008, 2012 Rocky Bernstein <rocky@gnu.org>
 
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -19,8 +19,6 @@
 ## is picked up inside the Python debugger script.
 
 AC_INIT([rbcdio],[0.05],[libcdio-rubycdio-devel@gnu.org])
-
-AC_REVISION([$Id: configure.ac,v 1.8 2008/09/22 20:26:24 rocky Exp $])dnl
 
 ##
 ## In maintainer mode we produce a ChangeLog
@@ -152,4 +150,9 @@ AC_CONFIG_FILES([VERSION])
 AC_OUTPUT
 chmod +x test/*.rb
 chmod +x example/*.rb
+if pkg-config --atleast-version=0.84 libcdio ; then
+   cp swig/cdtext_new.swg swig/cdtext.swg
+else
+   cp swig/cdtext_old.swg swig/cdtext.swg
+fi
 

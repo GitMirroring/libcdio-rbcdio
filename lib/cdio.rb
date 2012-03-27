@@ -831,6 +831,12 @@ module Cdio
       drc = Rubycdio::set_speed(@cd, speed)
       possibly_raise_exception__(drc)
     end
+
+    if Rubycdio::VERSION_NUM > 83
+      def cdtext
+        return CDText.new(Rubycdio::get_cdtext(@cd))
+      end
+    end
   end # Device
 
   # = CD Input and control track class
@@ -885,8 +891,10 @@ module Cdio
       end
     end
     
-    def cdtext
-      return CDText.new(Rubycdio::get_cdtext(@device, @track))
+    if Rubycdio::VERSION_NUM <= 83
+      def cdtext
+        return CDText.new(Rubycdio::get_cdtext(@device, @track))
+      end
     end
 
     # Returns: bool
@@ -1005,12 +1013,14 @@ module Cdio
     #
     #  Get the value associatied with key.
     # 
-    def get(key)
-      return Rubycdio::cdtext_get(key, @_cdtext)
-    end
-
-    def is_keyword(key)
-      return Rubycdio::cdtext_is_keyword(key, @_cdtext)
+    if Rubycdio::VERSION_NUM <= 83
+      def get(key)
+        return Rubycdio::cdtext_get(key, @_cdtext)
+      end
+    else
+      def get(key,track)
+        return Rubycdio::cdtext_get(@_cdtext, key, track)
+      end
     end
 
     #
@@ -1018,8 +1028,12 @@ module Cdio
     #
     #  Set the value associatied with key.
     #
-    def set( key, string)
-        return Rubycdio::cdtext_set(key, string, @_cdtext)
+    if Rubycdio::VERSION_NUM <= 83
+      def set( key, string)
+          return Rubycdio::cdtext_set(key, string, @_cdtext)
+      end
+    else
+
     end
 
 

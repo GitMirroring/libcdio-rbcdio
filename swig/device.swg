@@ -72,7 +72,6 @@ using CD reading/control operations for the current device.
 ");
 void cdio_destroy(CdIo_t *p_cdio);
 
-#if LIBCDIO_VERSION_NUM > 76
 /* cdio_driver_errmsg first appears in 0.77 code 
 */
 %rename cdio_driver_errmsg driver_errmsg;
@@ -81,35 +80,7 @@ void cdio_destroy(CdIo_t *p_cdio);
   @return the string information about drc
 */
 const char *cdio_driver_errmsg(driver_return_code_t drc);
-#else
-const char *driver_errmsg(driver_return_code_t drc);
-%inline %{
-const char *
-driver_errmsg(driver_return_code_t drc)
-{
-  switch(drc) {
-  case DRIVER_OP_SUCCESS: 
-    return "driver operation was successful";
-  case DRIVER_OP_ERROR:
-    return "driver I/O error";
-  case DRIVER_OP_UNSUPPORTED:
-    return "driver operatation not supported";
-  case DRIVER_OP_UNINIT:
-    return "driver not initialized";
-  case DRIVER_OP_NOT_PERMITTED:
-    return "driver operatation not permitted";
-  case DRIVER_OP_BAD_PARAMETER:
-    return "bad parameter passed";
-  case DRIVER_OP_BAD_POINTER:
-    return "bad pointer to memory area";
-  case DRIVER_OP_NO_DRIVER:
-    return "driver not available";
-  default:
-    return "unknown or bad driver return status";
-  }
-}
-%}
-#endif /* LIBCDIO_VERSION_NUM > 76 */
+
 %feature("autodoc",
 "eject_media(cdio)->return_code
 
@@ -315,14 +286,11 @@ driver_return_code_t cdio_get_last_session (CdIo_t *p_cdio,
 %feature("autodoc",
 "have_driver(driver_id) -> int
 
-Return 1 if we have driver driver_id, 0 if not and -1 
-if driver id is out of range.");
+Return 1 if we have driver driver_id and 0 if not.");
 %inline %{
 int
 have_driver (unsigned int driver_id)
 {
-  if (driver_id < CDIO_MIN_DRIVER || driver_id > CDIO_MAX_DRIVER)
-    return -1;
   if (cdio_have_driver(driver_id)) return 1;
   return 0;
 }
@@ -376,16 +344,6 @@ bool cdio_is_device(const char *psz_source,
 bool 
 is_device(const char *psz_source, driver_id_t driver_id)
 {
-#if LIBCDIO_VERSION_NUM <= 76
-/* There is a bug in the 0.76 code when driver_id==DRIVER_UNKNOWN
-   or DRIVER_DEVICE, so here we'll use code from compat.swg.
-*/
-  if (DRIVER_UNKNOWN == driver_id || DRIVER_DEVICE == driver_id) {
-    char *psz_drive = cdio_get_default_device_driver(&driver_id);
-    /* We don't need the psz_drive, just the driver_id */
-    free(psz_drive); 
-  }
-#endif /* LIBCDIO_VERSION_NUM <= 76 */
   return cdio_is_device(psz_source, driver_id);
 }
 %}

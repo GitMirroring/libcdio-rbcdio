@@ -27,14 +27,11 @@ else
   require 'rubygems'
 end
 require "cdio"
+require "rubycdio"
 
-def print_cdtext_track_info(device, track, message)
-  print message
-  t = device.track(track)
-  cdt = t.cdtext()
-  
-  for i in 0.upto(Rubycdio::MAX_CDTEXT_FIELDS) do
-    value = cdt.get(i)
+def print_cdtext_track_info(text)
+  for i in 0.upto(Rubycdio::MAX_CDTEXT_FIELDS-1) do
+    value = text.get(i)
     # value can be empty but exist, compared to NULL values
     if value.nil?
       puts "\t%s: %s" % [Rubycdio::cdtext_field2str(i), value]
@@ -64,7 +61,18 @@ i_tracks = d.num_tracks()
 t = d.first_track()
 i_first_track = t.track
 
-print_cdtext_track_info(d, 0, 'CD-Text for Disc:')
+if Rubycdio::VERSION_NUM <= 83
+  text = d.track(0).cdtext()
+else
+  text = d.cdtext()
+end
+
+print "CD-Text for Disc:"
+print_cdtext_track_info(text)
 for i in i_first_track.upto(i_tracks + i_first_track) do
-  print_cdtext_track_info(d, i, 'CD-Text for Track %d:' % i)
+  if Rubycdio::VERSION_NUM <= 83
+    text = d.track(i).cdtext()
+  end
+  print "CD-Text for Track %d:" %i
+  print_cdtext_track_info(text)
 end

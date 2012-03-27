@@ -30,12 +30,6 @@ use this library."
 #include <cdio/cd_types.h>
 %}
 
-#include <cdio/cdio.h> 
-#include <cdio/audio.h>
-#include <cdio/cdtext.h>
-
-%include "compat.swg"
-
 %include "typemaps.i"
 
 /* Various libcdio constants and typedefs */

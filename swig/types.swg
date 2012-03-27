@@ -1,7 +1,6 @@
 /* -*- c -*-
-  $Id: types.swg,v 1.3 2008/05/02 13:05:41 karl Exp $
 
-  Copyright (C) 2006, 2008 Rocky Bernstein <rocky@gnu.org>
+  Copyright (C) 2006, 2008, 2011 Rocky Bernstein <rocky@gnu.org>
 
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
@@ -25,21 +24,18 @@
    SWIG to understand say that a lsn_t is an int.
 */
 
+%include "inttypes.i"
+
 #ifdef NEED_LONG
 #define LONG long
 #else 
 #define LONG
 #endif
 
-#define uint32_t LONG unsigned int
-#define uint16_t LONG unsigned int
-#define int32_t  LONG int
-#define uint8_t  unsigned char
-
+typedef int cdio_read_mode_t;
 typedef long int my_ssize_t;
 typedef unsigned int driver_id_t;
 typedef int lsn_t;
-typedef int int16_t;
 typedef int lba_t;
 typedef unsigned int track_t;
 typedef long int driver_return_code_t;

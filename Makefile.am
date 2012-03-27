@@ -29,15 +29,14 @@ ISO_EXTCONF = $(top_builddir)/ext/iso9660/extconf.rb
 CDIO_SRC = $(top_srcdir)/swig/rubycdio.swg   \
 	$(top_srcdir)/swig/Makefile          \
 	$(top_srcdir)/swig/audio.swg         \
-	$(top_srcdir)/swig/compat.swg        \
 	$(top_srcdir)/swig/device.swg        \
 	$(top_srcdir)/swig/device_const.swg  \
 	$(top_srcdir)/swig/disc.swg          \
 	$(top_srcdir)/swig/read.swg          \
-	$(top_srcdir)/swig/types.swg 
+	$(top_srcdir)/swig/types.swg         \
+	$(top_srcdir)/swig/cdtext.swg
 
 ISO_SRC = $(top_srcdir)/swig/rubyiso9660.swg  \
-	  $(top_srcdir)/swig/compat.swg       \
 	  $(top_srcdir)/swig/types.swg 
 
 TEST_FILES =              \

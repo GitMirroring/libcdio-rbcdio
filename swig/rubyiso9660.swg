@@ -30,13 +30,8 @@ equivalant standard is called ECMA-119."
 #include <cdio/version.h>
 %}
 
-#include <time.h>
-#include <cdio/iso9660.h>
-#include <cdio/version.h>
-
 /* Various libcdio constants and typedefs */
 %include "types.swg"
-%include "compat.swg"
 
 %include "typemaps.i"
 /*%include "cstring.i"*/

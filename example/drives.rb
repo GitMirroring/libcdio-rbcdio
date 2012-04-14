@@ -1,5 +1,4 @@
 #!/usr/bin/env ruby
-# $Id: drives.rb,v 1.11 2008/11/30 15:47:05 rocky Exp $
 #
 #  Program to list CD drives and analyze the media type in them
 

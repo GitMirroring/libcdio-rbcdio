@@ -1,5 +1,4 @@
 #!/usr/bin/env ruby
-# $Id: iso3.rb,v 1.9 2008/05/02 13:05:39 karl Exp $
 #
 # A program to show using ISO9660::IFS to extract a file
 # from an ISO-9660 image.

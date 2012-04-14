@@ -1,5 +1,4 @@
 #!/usr/bin/env ruby
-# $Id: tracks.rb,v 1.12 2008/05/02 13:05:40 karl Exp $
 #
 # A program to show CD information
 

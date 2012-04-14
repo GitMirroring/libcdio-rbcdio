@@ -1,5 +1,4 @@
 #!/usr/bin/env ruby
-# $Id: device.rb,v 1.12 2008/05/02 13:05:39 karl Exp $
 #
 # A Program to show CD-ROM device information
 

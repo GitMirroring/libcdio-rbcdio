@@ -1,5 +1,4 @@
 #!/usr/bin/env ruby
-# $Id: audio.rb,v 1.11 2008/05/02 13:05:39 karl Exp $
 #
 # A program to show use of audio controls. See cdda-player from the
 # libcdio distribution for a more complete program.

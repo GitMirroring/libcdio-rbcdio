@@ -19,6 +19,8 @@
 ## is picked up inside the Python debugger script.
 
 AC_INIT([rbcdio],[0.05],[libcdio-rubycdio-devel@gnu.org])
+AM_INIT_AUTOMAKE
+AC_CONFIG_MACRO_DIR([m4])
 
 ##
 ## In maintainer mode we produce a ChangeLog
@@ -32,7 +34,6 @@ AC_PREREQ(2.53)
 
 AC_ARG_PROGRAM
 AC_PROG_CC
-AM_INIT_AUTOMAKE
 
 #
 # There are a number of compiler warnings that gcc produces via SWIG code.
@@ -150,9 +151,12 @@ AC_CONFIG_FILES([VERSION])
 AC_OUTPUT
 chmod +x test/*.rb
 chmod +x example/*.rb
+
 if pkg-config --atleast-version=0.84 libcdio ; then
+   echo "libcdio version > 0.83"
    cp swig/cdtext_new.swg swig/cdtext.swg
 else
+   echo "libcdio version <= 0.83"
    cp swig/cdtext_old.swg swig/cdtext.swg
 fi
 

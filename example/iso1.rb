@@ -1,5 +1,4 @@
 #!/usr/bin/env ruby
-# $Id: iso1.rb,v 1.11 2008/05/02 13:05:39 karl Exp $
 #
 # A simple program to show using libiso9660 to list files in a directory of
 # an ISO-9660 image.

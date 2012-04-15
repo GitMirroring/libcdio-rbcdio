@@ -18,7 +18,7 @@
 ## Note: the version number (the 2nd parameter in AC_INIT) 
 ## is picked up inside the Python debugger script.
 
-AC_INIT([rbcdio],[0.05],[libcdio-rubycdio-devel@gnu.org])
+AC_INIT([rbcdio],[0.06dev],[libcdio-rubycdio-devel@gnu.org])
 AM_INIT_AUTOMAKE
 AC_CONFIG_MACRO_DIR([m4])
 

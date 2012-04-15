@@ -1,7 +1,5 @@
 #!/usr/bin/env ruby
-# $Id: cdio.rb,v 1.21 2008/05/02 13:05:40 karl Exp $
-#
-#  Copyright (C) 2006, 2007, 2008, 2009 Rocky Bernstein <rocky@gnu.org>
+#  Copyright (C) 2006, 2007, 2008, 2009, 2012 Rocky Bernstein <rocky@gnu.org>
 #
 #  This program is free software: you can redistribute it and/or modify
 #  it under the terms of the GNU General Public License as published by
@@ -16,7 +14,7 @@
 #  You should have received a copy of the GNU General Public License
 #  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-# Author::    Rocky Bernstein  (mailto:rocky@gnu.org)
+# Author::    Rocky Bernstein  (mailto:rockyb@rubyforge.org)
 #
 # = cdio
 # Module for CD Input and Control library.

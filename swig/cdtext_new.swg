@@ -1,5 +1,6 @@
 /* -*- c -*-
   Copyright (C) 2009, Thomas Vander Stichele <thomas at apestaart dot org>
+  Copyright (C) 2012, Rocky Bernstein  rockyb@rubyforge.org
 
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
@@ -165,6 +166,7 @@
 %constant int CDTEXT_LANGUAGE_ARABIC       = CDTEXT_LANGUAGE_ARABIC;
 %constant int CDTEXT_LANGUAGE_AMHARIC      = CDTEXT_LANGUAGE_AMHARIC;
 
+%constant int MIN_CDTEXT_FIELDS            = 0;
 %constant int MAX_CDTEXT_FIELDS            = MAX_CDTEXT_FIELDS;
 
 typedef int cdtext_field_t;

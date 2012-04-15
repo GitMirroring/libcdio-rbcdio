@@ -16,9 +16,7 @@
 #  You should have received a copy of the GNU General Public License
 #  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-# require 'rubygems'; require 'ruby-debug'; Debugger.start
-
-mypath = File.dirname(__FILE__)
+# require 'rubygems'; require 'trepanning'
 
 mypath  = File.expand_path(File.dirname(__FILE__))
 
@@ -28,7 +26,7 @@ end
 %w(cdio rubycdio).each {|f| require f}
 
 def print_cdtext_track_info(text, track)
-  for i in 0.upto(Rubycdio::MAX_CDTEXT_FIELDS-1) do
+  for i in Rubycdio::MIN_CDTEXT_FIELDS.upto(Rubycdio::MAX_CDTEXT_FIELDS-1) do
     if Rubycdio::VERSION_NUM <= 83
       value = text.get(i)
     else
@@ -68,7 +66,6 @@ if Rubycdio::VERSION_NUM <= 83
   text = d.track(0).cdtext()
 else
   text = d.cdtext()
-  puts text
 end
 
 print "CD-Text for Disc:"

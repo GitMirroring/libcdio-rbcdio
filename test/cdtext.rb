@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 
-# Unit test for cdtext.
+# Unit test for CD-Text
 
 require 'test/unit'
 mypath  = File.expand_path(File.dirname(__FILE__))
@@ -15,11 +15,11 @@ class CDTextTests < Test::Unit::TestCase
   # Test keywords
   def test_keyword
     if Rubycdio::VERSION_NUM <= 83
-      assert_equal(Rubycdio.cdtext_field2str(Rubycdio::CDTEXT_PERFORMER),
-                 "PERFORMER")
+      assert_equal("PERFORMER",
+                   Rubycdio.cdtext_field2str(Rubycdio::CDTEXT_PERFORMER))
     else
-      assert_equal(Rubycdio.cdtext_field2str(Rubycdio::CDTEXT_FIELD_PERFORMER),
-                 "PERFORMER")
+      assert_equal("PERFORMER",
+                   Rubycdio.cdtext_field2str(Rubycdio::CDTEXT_FIELD_PERFORMER))
     end
   end
   
@@ -30,22 +30,22 @@ class CDTextTests < Test::Unit::TestCase
 
     if Rubycdio::VERSION_NUM <= 83
       disctext = device.track(0).cdtext()
-      assert_equal(disctext.get(Rubycdio::CDTEXT_PERFORMER), 'Performer')
-      assert_equal(disctext.get(Rubycdio::CDTEXT_TITLE), 'CD Title')
-      assert_equal(disctext.get(Rubycdio::CDTEXT_DISCID), 'XY12345')
+      assert_equal('Performer', disctext.get(Rubycdio::CDTEXT_PERFORMER))
+      assert_equal('CD Title', disctext.get(Rubycdio::CDTEXT_TITLE))
+      assert_equal('XY12345', disctext.get(Rubycdio::CDTEXT_DISCID))
 
       track1text = device.track(1).cdtext()
-      assert_equal(track1text.get(Rubycdio::CDTEXT_PERFORMER), 'Performer')
-      assert_equal(track1text.get(Rubycdio::CDTEXT_TITLE), 'Track Title')
+      assert_equal('Performer', track1text.get(Rubycdio::CDTEXT_PERFORMER))
+      assert_equal('Track Title', track1text.get(Rubycdio::CDTEXT_TITLE))
     else
       text = device.cdtext()
-      assert_equal(text.get(Rubycdio::CDTEXT_FIELD_PERFORMER, 0), 'Performer')
-      assert_equal(text.get(Rubycdio::CDTEXT_FIELD_TITLE, 0), 'CD Title')
-      assert_equal(text.get(Rubycdio::CDTEXT_FIELD_DISCID, 0), 'XY12345')
+      assert_equal('Performer', text.get(Rubycdio::CDTEXT_FIELD_PERFORMER, 0))
+      assert_equal('CD Title', text.get(Rubycdio::CDTEXT_FIELD_TITLE, 0))
+      assert_equal('XY12345', text.get(Rubycdio::CDTEXT_FIELD_DISCID, 0))
 
       print text.get(Rubycdio::CDTEXT_FIELD_PERFORMER, 0)
-      assert_equal(text.get(Rubycdio::CDTEXT_FIELD_PERFORMER, 1), 'Performer')
-      assert_equal(text.get(Rubycdio::CDTEXT_FIELD_TITLE, 1), 'Track Title')
+      assert_equal('Performer', text.get(Rubycdio::CDTEXT_FIELD_PERFORMER, 1))
+      assert_equal('Track Title', text.get(Rubycdio::CDTEXT_FIELD_TITLE, 1))
     end
   end
 end

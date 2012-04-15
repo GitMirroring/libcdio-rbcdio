@@ -20,29 +20,32 @@
 
 mypath = File.dirname(__FILE__)
 
-if (File::exists?(mypath + "/../lib/cdio.rb"))
-  $: << File.dirname(__FILE__) + '/../lib'
-  $: << File.dirname(__FILE__) + '/../ext/cdio'
-else
-  require 'rubygems'
-end
-require "cdio"
-require "rubycdio"
+mypath  = File.expand_path(File.dirname(__FILE__))
 
-def print_cdtext_track_info(text)
+%w(lib ext/cdio).each do |d|
+  $: << File.join(mypath, '..', d)
+end
+%w(cdio rubycdio).each {|f| require f}
+
+def print_cdtext_track_info(text, track)
   for i in 0.upto(Rubycdio::MAX_CDTEXT_FIELDS-1) do
-    value = text.get(i)
+    if Rubycdio::VERSION_NUM <= 83
+      value = text.get(i)
+    else
+      value = text.get(i, track)
+    end
     # value can be empty but exist, compared to NULL values
-    if value.nil?
+    unless value.nil?
       puts "\t%s: %s" % [Rubycdio::cdtext_field2str(i), value]
     end
   end
+  puts
 end
 
-if ARGV[0]
+if ARGV.size > 0 
   begin
-    drive_name = sys.argv[1]
-    d = Cdio::Device(sys.argv[1])
+    drive_name = ARGV[0]
+    d = Cdio::Device.new(drive_name)
   rescue IOError
     puts "Problem opening CD-ROM: %s" % drive_name
    exit 1
@@ -65,14 +68,16 @@ if Rubycdio::VERSION_NUM <= 83
   text = d.track(0).cdtext()
 else
   text = d.cdtext()
+  puts text
 end
 
 print "CD-Text for Disc:"
-print_cdtext_track_info(text)
-for i in i_first_track.upto(i_tracks + i_first_track) do
+print_cdtext_track_info(text, 0)
+
+for i in i_first_track.upto(i_tracks + i_first_track -1) do
   if Rubycdio::VERSION_NUM <= 83
     text = d.track(i).cdtext()
   end
   print "CD-Text for Track %d:" %i
-  print_cdtext_track_info(text)
+  print_cdtext_track_info(text, i)
 end

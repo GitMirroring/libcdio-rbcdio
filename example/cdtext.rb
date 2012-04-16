@@ -26,7 +26,7 @@ end
 %w(cdio rubycdio).each {|f| require f}
 
 def print_cdtext_track_info(text, track)
-  for i in Rubycdio::MIN_CDTEXT_FIELDS.upto(Rubycdio::MAX_CDTEXT_FIELDS-1) do
+  for i in Rubycdio::MIN_CDTEXT_FIELD.upto(Rubycdio::MAX_CDTEXT_FIELDS-1) do
     if Rubycdio::VERSION_NUM <= 83
       value = text.get(i)
     else
